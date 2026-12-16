@@ -1,6 +1,7 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
   import { FormSplit } from "$lib/components/templates/form-split";
+  import * as Alert from "$lib/components/ui/alert";
   import { Button } from "$lib/components/ui/button";
   import * as Form from "$lib/components/ui/form";
   import { Input } from "$lib/components/ui/input";
@@ -10,6 +11,7 @@
   import { channels } from "$lib/stores/channels";
   import { tenants } from "$lib/stores/tenants";
   import type { TChannelWithFullAgents, TSlotTemplate } from "$lib/types/channel";
+  import { TriangleAlert } from "@lucide/svelte";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
@@ -45,6 +47,10 @@
   let isSubmitting = $state(false);
 
   const { form: formData, enhance } = form;
+
+  let hasMixedDurations = $derived(
+    new Set($formData.slotTemplates.map((template) => template.duration)).size > 1,
+  );
 
   const onAddSlotTemplate = () => {
     $formData.slotTemplates = [
@@ -88,6 +94,19 @@
     </Form.Field>
   </FormSplit>
   <div class="mt-6 flex flex-col items-end gap-4">
+    {#if hasMixedDurations}
+      <div class="flex flex-col gap-3 md:grid md:grid-cols-3 md:gap-20">
+        <div class="md:col-start-2 md:col-span-2">
+          <Alert.Root>
+            <TriangleAlert />
+            <Alert.Title>{m["channels.edit.slotTemplates.mixedDurations.title"]()}</Alert.Title>
+            <Alert.Description>
+              {m["channels.edit.slotTemplates.mixedDurations.description"]()}
+            </Alert.Description>
+          </Alert.Root>
+        </div>
+      </div>
+    {/if}
     <Form.Button size="lg" type="submit" isLoading={isSubmitting} disabled={isSubmitting}>
       {m["channels.edit.action"]()}
     </Form.Button>
