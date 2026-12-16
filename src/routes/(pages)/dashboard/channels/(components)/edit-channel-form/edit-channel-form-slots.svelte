@@ -87,15 +87,6 @@
             onRemove={onRemoveSlotTemplate}
           />
         {/each}
-        {#if hasMixedDurations}
-          <Alert.Root>
-            <TriangleAlert />
-            <Alert.Title>{m["channels.edit.slotTemplates.mixedDurations.title"]()}</Alert.Title>
-            <Alert.Description>
-              {m["channels.edit.slotTemplates.mixedDurations.description"]()}
-            </Alert.Description>
-          </Alert.Root>
-        {/if}
         <Button variant="outline" onclick={onAddSlotTemplate}>
           {m["components.slotTemplate.add_template"]()}
         </Button>
@@ -103,6 +94,19 @@
     </Form.Field>
   </FormSplit>
   <div class="mt-6 flex flex-col items-end gap-4">
+    {#if hasMixedDurations}
+      <div class="flex flex-col gap-3 md:grid md:grid-cols-3 md:gap-20">
+        <div class="md:col-start-2 md:col-span-2">
+          <Alert.Root>
+            <TriangleAlert />
+            <Alert.Title>{m["channels.edit.slotTemplates.mixedDurations.title"]()}</Alert.Title>
+            <Alert.Description>
+              {m["channels.edit.slotTemplates.mixedDurations.description"]()}
+            </Alert.Description>
+          </Alert.Root>
+        </div>
+      </div>
+    {/if}
     <Form.Button size="lg" type="submit" isLoading={isSubmitting} disabled={isSubmitting}>
       {m["channels.edit.action"]()}
     </Form.Button>
