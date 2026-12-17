@@ -886,6 +886,7 @@ export class AppointmentService {
         and(
           eq(tenantSchema.channel.id, appointmentData.channelId),
           eq(tenantSchema.channel.isPublic, true),
+          eq(tenantSchema.channel.archived, false),
         ),
       )
       .limit(1);
@@ -1069,6 +1070,7 @@ export class AppointmentService {
         .where(
           and(
             eq(tenantSchema.channel.id, clientData.channelId),
+            eq(tenantSchema.channel.isPublic, true),
             eq(tenantSchema.channel.archived, false),
           ),
         )
