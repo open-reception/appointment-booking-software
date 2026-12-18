@@ -1,9 +1,9 @@
-import type { Handle } from "@sveltejs/kit";
-import { SessionService } from "$lib/server/auth/session-service";
-import { UniversalLogger } from "$lib/logger";
-import { AuthorizationService } from "$lib/server/auth/authorization-service";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { SessionService } from "#lib/server/auth/session-service.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { AuthorizationService } from "#lib/server/auth/authorization-service.ts";
 import { getAccessToken } from "./utils/accessToken";
-import type { SelectUser } from "$lib/server/db/central-schema";
+import type { SelectUser } from "#lib/server/db/central-schema.ts";
 
 const logger = new UniversalLogger().setContext("AuthHandle");
 

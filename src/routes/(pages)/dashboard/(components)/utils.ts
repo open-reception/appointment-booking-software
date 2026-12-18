@@ -1,9 +1,9 @@
 import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-import { ROUTES } from "$lib/const/routes";
-import type { TAppointment } from "$lib/types/appointments";
-import type { TEmailAppointmentReminder } from "$lib/types/emails";
+import { ROUTES } from "#lib/const/routes.ts";
+import type { TAppointment } from "#lib/types/appointments.ts";
+import type { TEmailAppointmentReminder } from "#lib/types/emails.ts";
 
 export const getNextAppointments = async (tenant: string) => {
   if (!browser) return [];

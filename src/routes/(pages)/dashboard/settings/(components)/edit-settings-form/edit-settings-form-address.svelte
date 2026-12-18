@@ -1,12 +1,12 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { FormSplit } from "$lib/components/templates/form-split";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TTenantSettings } from "$lib/types/tenant";
+  import { FormSplit } from "#lib/components/templates/form-split/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TTenantSettings } from "#lib/types/tenant.ts";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";

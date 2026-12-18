@@ -1,13 +1,18 @@
 import { json } from "@sveltejs/kit";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { verifyRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
-import { normalizeEmail } from "$lib/utils";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { verifyRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
+import { normalizeEmail } from "#lib/utils.ts";
 
 // Register OpenAPI documentation
 registerOpenAPIRoute("/auth/register", "POST", {

@@ -1,5 +1,5 @@
-import { browser } from "$app/environment";
-import type { TStaff } from "$lib/types/staff";
+import { browser } from "$app/env";
+import type { TStaff } from "#lib/types/staff.ts";
 import { writable } from "svelte/store";
 import { auth } from "./auth";
 

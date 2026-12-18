@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
-  import { Button } from "$lib/components/ui/button";
+  import { browser } from "$app/env";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import {
     Dialog,
     DialogContent,
     DialogFooter,
     DialogHeader,
     DialogTitle,
-  } from "$lib/components/ui/dialog";
+  } from "#lib/components/ui/dialog/index.ts";
   import type { CropperImage } from "cropperjs";
   import { onDestroy } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";

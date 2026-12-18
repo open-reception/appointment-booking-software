@@ -1,14 +1,14 @@
 import { eq, and, gt, lt } from "drizzle-orm";
-import { db } from "$lib/server/db";
-import { user, userSession } from "$lib/server/db/central-schema";
+import { db } from "#lib/server/db/index.ts";
+import { user, userSession } from "#lib/server/db/central-schema.ts";
 import type {
   SelectUser,
   InsertUserSession,
   SelectUserSession,
-} from "$lib/server/db/central-schema";
+} from "#lib/server/db/central-schema.ts";
 import { generateTokens, verifyRefreshToken, verifyAccessToken } from "./jwt-utils";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError, NotFoundError } from "$lib/server/utils/errors";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
 
 const logger = new UniversalLogger().setContext("AuthService");
 

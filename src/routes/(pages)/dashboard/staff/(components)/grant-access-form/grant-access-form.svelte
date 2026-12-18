@@ -1,14 +1,14 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { CenterLoadingState, CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { InlineCode } from "$lib/components/ui/inline-code";
-  import { TranslationWithComponent } from "$lib/components/ui/translation-with-component";
-  import { Text } from "$lib/components/ui/typography";
-  import type { ClientTunnelResponse } from "$lib/server/services/appointment-service";
-  import { auth } from "$lib/stores/auth";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
-  import type { TStaff } from "$lib/types/users";
+  import { CenterLoadingState, CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { InlineCode } from "#lib/components/ui/inline-code/index.ts";
+  import { TranslationWithComponent } from "#lib/components/ui/translation-with-component/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+  import type { TStaff } from "#lib/types/users.ts";
   import { TriangleAlert } from "@lucide/svelte";
   import StopIcon from "@lucide/svelte/icons/octagon-x";
   import { toast } from "svelte-sonner";

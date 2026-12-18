@@ -1,10 +1,10 @@
-import { dev } from "$app/environment";
-import { UniversalLogger } from "$lib/logger";
-import { sendConfirmationEmail } from "$lib/server/email/email-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { InviteService } from "$lib/server/services/invite-service";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { NotFoundError, ValidationError } from "$lib/server/utils/errors";
+import { dev } from "$app/env";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { sendConfirmationEmail } from "#lib/server/email/email-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { InviteService } from "#lib/server/services/invite-service.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import { NotFoundError, ValidationError } from "#lib/server/utils/errors.ts";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import type { RequestHandler } from "./$types";

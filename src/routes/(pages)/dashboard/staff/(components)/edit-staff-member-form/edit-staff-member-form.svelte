@@ -1,16 +1,16 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import * as Select from "$lib/components/ui/select";
-  import type { TStaff } from "$lib/types/users";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import type { TStaff } from "#lib/types/users.ts";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
   import RolePermissions from "../role-permissions.svelte";
   import { roles } from "../utils";
-  import { auth } from "$lib/stores/auth";
+  import { auth } from "#lib/stores/auth.ts";
 
   let { entity, done }: { entity: TStaff; done: () => void } = $props();
 

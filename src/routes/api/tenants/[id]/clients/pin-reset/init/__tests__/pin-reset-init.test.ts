@@ -3,18 +3,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 
 // Mock dependencies
-vi.mock("$lib/server/services/client-pin-reset-service", () => ({
+vi.mock("#lib/server/services/client-pin-reset-service.ts", () => ({
   ClientPinResetService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-import { ClientPinResetService } from "$lib/server/services/client-pin-reset-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { ClientPinResetService } from "#lib/server/services/client-pin-reset-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 describe("POST /api/tenants/[id]/clients/pin-reset/init", () => {
   const tenantId = "12345678-1234-4234-8234-123456789012";

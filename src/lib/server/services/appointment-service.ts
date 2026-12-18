@@ -1,6 +1,6 @@
-import { ERRORS } from "$lib/errors";
-import logger from "$lib/logger";
-import type { AppointmentResponse } from "$lib/types/appointment";
+import { ERRORS } from "#lib/errors.ts";
+import logger from "#lib/logger/index.ts";
+import type { AppointmentResponse } from "#lib/types/appointment.ts";
 import {
   and,
   asc,
@@ -38,9 +38,9 @@ import { challengeThrottleService } from "./challenge-throttle";
 import { NotificationService } from "./notification-service";
 import { ScheduleService } from "./schedule-service";
 import { TenantAdminService } from "./tenant-admin-service";
-import { ensureItemIsWithinDeadlines } from "$lib/utils/deadlines";
+import { ensureItemIsWithinDeadlines } from "#lib/utils/deadlines.ts";
 import type { Deadlines } from "../schema/channels";
-import { localToUTC } from "$lib/utils/datetime";
+import { localToUTC } from "#lib/utils/datetime.ts";
 
 export interface ClientTunnelData {
   tunnelId: string;

@@ -2,7 +2,7 @@ import { getTenantDb } from "../db";
 import * as tenantSchema from "../db/tenant-schema";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { eq, lt } from "drizzle-orm";
-import { UniversalLogger } from "$lib/logger";
+import { UniversalLogger } from "#lib/logger/index.ts";
 import { NotFoundError, ValidationError } from "../utils/errors";
 import { addMinutes } from "date-fns";
 

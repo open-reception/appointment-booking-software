@@ -1,12 +1,12 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { Badge } from "$lib/components/ui/badge";
-  import { Button, buttonVariants } from "$lib/components/ui/button";
-  import * as Popover from "$lib/components/ui/popover";
-  import { ScrollArea } from "$lib/components/ui/scroll-area";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { notifications as notificationsStore } from "$lib/stores/notifications";
-  import { cn } from "$lib/utils";
+  import { Badge } from "#lib/components/ui/badge/index.ts";
+  import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+  import * as Popover from "#lib/components/ui/popover/index.ts";
+  import { ScrollArea } from "#lib/components/ui/scroll-area/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { notifications as notificationsStore } from "#lib/stores/notifications.ts";
+  import { cn } from "#lib/utils.ts";
   import { Bell, Check, CheckCheck, X } from "@lucide/svelte/icons";
   import { toast } from "svelte-sonner";
   import NotificationItem from "./notification-item.svelte";

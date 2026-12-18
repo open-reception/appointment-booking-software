@@ -1,6 +1,6 @@
 import { ml_kem768 } from "@noble/post-quantum/ml-kem";
 import { randomBytes } from "@noble/hashes/utils";
-import type { EncryptedData } from "$lib/client/appointment-crypto";
+import type { EncryptedData } from "#lib/client/appointment-crypto.ts";
 
 /**
  * Type alias for cryptographic buffer operations

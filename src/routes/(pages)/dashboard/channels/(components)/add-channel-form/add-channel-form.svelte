@@ -1,17 +1,17 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { LanguageTabs } from "$lib/components/ui/language-tabs";
-  import { Textarea } from "$lib/components/ui/textarea";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { LanguageTabs } from "#lib/components/ui/language-tabs/index.ts";
+  import { Textarea } from "#lib/components/ui/textarea/index.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
   import { toast } from "svelte-sonner";
   import { get } from "svelte/store";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from "./schema";
-  import { Text } from "$lib/components/ui/typography";
+  import { Text } from "#lib/components/ui/typography/index.ts";
 
   let { done }: { done: () => void } = $props();
 

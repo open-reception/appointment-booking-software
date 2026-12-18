@@ -5,7 +5,7 @@ import { CentralDatabaseMigrationService } from "./central-database-migration-se
 import { InviteService } from "./invite-service";
 import { SessionService } from "../auth/session-service";
 import { ClientPinResetService } from "./client-pin-reset-service";
-import { UniversalLogger } from "$lib/logger";
+import { UniversalLogger } from "#lib/logger/index.ts";
 import { AppointmentService } from "./appointment-service";
 import { ScheduleService } from "./schedule-service";
 import { redactDbUrl } from "../utils/url";

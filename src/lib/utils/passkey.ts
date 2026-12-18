@@ -1,7 +1,7 @@
 import { m } from "$i18n/messages";
-import type { PasskeyState } from "$lib/components/ui/passkey/state.svelte";
-import logger from "$lib/logger";
-import { normalizeEmail } from "$lib/utils";
+import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";
+import logger from "#lib/logger/index.ts";
+import { normalizeEmail } from "#lib/utils.ts";
 import { toast } from "svelte-sonner";
 
 type WebAuthnAllowCredential = {
@@ -367,7 +367,7 @@ export const getPasskeyFormData = async ({
 
   // Generate Kyber keypair BEFORE passkey registration
   // This keypair will be used to create the dbShard after PRF output is available
-  const { KyberCrypto } = await import("$lib/crypto/utils");
+  const { KyberCrypto } = await import("#lib/crypto/utils.ts");
   const kyberKeyPair: { publicKey: Uint8Array; privateKey: Uint8Array } | undefined =
     KyberCrypto.generateKeyPair();
 

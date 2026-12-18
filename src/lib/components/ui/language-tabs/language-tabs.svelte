@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Tabs from "$lib/components/ui/tabs";
-  import { translatedLocales } from "$lib/const/locales";
-  import { tenants } from "$lib/stores/tenants";
+  import * as Tabs from "#lib/components/ui/tabs/index.ts";
+  import { translatedLocales } from "#lib/const/locales.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
   import type { Snippet } from "svelte";
   import { Separator } from "../separator";
 

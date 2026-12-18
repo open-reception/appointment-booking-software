@@ -1,6 +1,6 @@
 import { m } from "$i18n/messages";
 import { getLocale } from "$i18n/runtime";
-import type { TCalendarSlot } from "$lib/types/calendar";
+import type { TCalendarSlot } from "#lib/types/calendar.ts";
 import {
   CalendarDate,
   getLocalTimeZone,

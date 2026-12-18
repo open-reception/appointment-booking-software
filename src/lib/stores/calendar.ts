@@ -1,6 +1,6 @@
-import type { AppointmentData } from "$lib/client/appointment-crypto";
-import { openDialog } from "$lib/components/ui/responsive-dialog";
-import type { TCalendarItem, TCalendarSlot } from "$lib/types/calendar";
+import type { AppointmentData } from "#lib/client/appointment-crypto.ts";
+import { openDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+import type { TCalendarItem, TCalendarSlot } from "#lib/types/calendar.ts";
 import { writable } from "svelte/store";
 
 export type CurAppointmentItem = {

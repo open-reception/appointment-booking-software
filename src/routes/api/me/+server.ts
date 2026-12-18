@@ -2,16 +2,16 @@
  * API Route: Dashboard User manages their own account
  */
 
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { UserService } from "$lib/server/services/user-service";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
 import {
   AuthenticationError,
   BackendError,
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";

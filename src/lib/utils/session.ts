@@ -1,7 +1,7 @@
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-import { ROUTES } from "$lib/const/routes";
-import { auth } from "$lib/stores/auth";
+import { ROUTES } from "#lib/const/routes.ts";
+import { auth } from "#lib/stores/auth.ts";
 
 export const refreshSession = async () => {
   if (!auth.isAuthenticated()) return;

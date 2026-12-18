@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { CenteredCard } from "$lib/components/layouts";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
   import { m } from "$i18n/messages";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { PageWithClaim } from "$lib/components/ui/page";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
   import { CircleX } from "@lucide/svelte/icons";
-  import { ROUTES } from "$lib/const/routes";
-  import { Button } from "$lib/components/ui/button";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   let description = "";
   switch (page.status) {

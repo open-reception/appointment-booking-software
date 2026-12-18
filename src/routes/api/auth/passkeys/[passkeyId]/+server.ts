@@ -1,7 +1,7 @@
 import { json, type RequestEvent } from "@sveltejs/kit";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
 import {
   NotFoundError,
   ValidationError,
@@ -9,11 +9,11 @@ import {
   BackendError,
   InternalError,
   logError,
-} from "$lib/server/utils/errors";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { getTenantDb } from "$lib/server/db";
-import { clientTunnelStaffKeyShare } from "$lib/server/db/tenant-schema";
+} from "#lib/server/utils/errors.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { clientTunnelStaffKeyShare } from "#lib/server/db/tenant-schema.ts";
 import { and, eq } from "drizzle-orm";
 
 // Register OpenAPI documentation for DELETE

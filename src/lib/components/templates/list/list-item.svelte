@@ -1,11 +1,11 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { Badge, type BadgeVariant } from "$lib/components/ui/badge";
-  import * as ButtonGroup from "$lib/components/ui/button-group";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
-  import { Text } from "$lib/components/ui/typography";
-  import { cn } from "$lib/utils";
+  import { Badge, type BadgeVariant } from "#lib/components/ui/badge/index.ts";
+  import * as ButtonGroup from "#lib/components/ui/button-group/index.ts";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { cn } from "#lib/utils.ts";
   import EllipsisIcon from "@lucide/svelte/icons/ellipsis";
   import { type Component, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";

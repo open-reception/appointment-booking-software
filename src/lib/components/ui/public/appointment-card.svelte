@@ -1,10 +1,10 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import * as Card from "$lib/components/ui/card";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { publicStore } from "$lib/stores/public";
-  import { cn } from "$lib/utils";
-  import { toDisplayDateTime } from "$lib/utils/datetime";
+  import * as Card from "#lib/components/ui/card/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { publicStore } from "#lib/stores/public.ts";
+  import { cn } from "#lib/utils.ts";
+  import { toDisplayDateTime } from "#lib/utils/datetime.ts";
   import { Calendar, Eye, FileText, User } from "@lucide/svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { resest } from "../../../../routes/(pages)/(clients)/book-appointment/[[id]]/(components)/utils";

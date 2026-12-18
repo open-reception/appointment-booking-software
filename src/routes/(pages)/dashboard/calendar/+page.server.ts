@@ -1,7 +1,7 @@
-import { ROUTES } from "$lib/const/routes.js";
-import { logger } from "$lib/logger";
-import type { SelectAppointmentProgress } from "$lib/server/db/tenant-schema.js";
-import { getCurrentTranslation } from "$lib/utils/localizations.js";
+import { ROUTES } from "#lib/const/routes.js";
+import { logger } from "#lib/logger/index.ts";
+import type { SelectAppointmentProgress } from "#lib/server/db/tenant-schema.js";
+import { getCurrentTranslation } from "#lib/utils/localizations.js";
 import { redirect } from "@sveltejs/kit";
 import { CALENDAR_ZOOM_STEPS } from "./(components)/utils.js";
 import type { CalendarView } from "./types.js";

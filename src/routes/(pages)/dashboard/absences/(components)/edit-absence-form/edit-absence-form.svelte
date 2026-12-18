@@ -1,23 +1,23 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { CheckboxWithLabel } from "$lib/components/ui/checkbox-with-label";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { InputDateTime } from "$lib/components/ui/input-date-time";
-  import { RadioCards } from "$lib/components/ui/radio-cards";
-  import * as Select from "$lib/components/ui/select";
-  import { times } from "$lib/components/ui/slot-template/utils";
-  import { agents as agentsStore } from "$lib/stores/agents";
-  import { auth } from "$lib/stores/auth";
-  import type { TAbsence } from "$lib/types/absence";
-  import { cn } from "$lib/utils";
+  import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { InputDateTime } from "#lib/components/ui/input-date-time/index.ts";
+  import { RadioCards } from "#lib/components/ui/radio-cards/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { times } from "#lib/components/ui/slot-template/utils.ts";
+  import { agents as agentsStore } from "#lib/stores/agents.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import type { TAbsence } from "#lib/types/absence.ts";
+  import { cn } from "#lib/utils.ts";
   import {
     timeLocalWithoutOffsetToUTC,
     timeUTCToLocalWithoutOffset,
     toInputDateTime,
     toWeekdaysLabel,
     weekdays,
-  } from "$lib/utils/datetime";
+  } from "#lib/utils/datetime.ts";
   import { toast } from "svelte-sonner";
   import { SvelteDate } from "svelte/reactivity";
   import { superForm } from "sveltekit-superforms";

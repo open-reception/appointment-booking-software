@@ -1,17 +1,17 @@
-import { EMAIL_TYPE } from "$lib/const/email";
-import { ERRORS } from "$lib/errors";
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
+import { EMAIL_TYPE } from "#lib/const/email.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   AuthenticationError,
   BackendError,
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";

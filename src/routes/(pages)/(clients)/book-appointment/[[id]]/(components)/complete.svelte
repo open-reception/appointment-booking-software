@@ -1,16 +1,16 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { publicStore } from "$lib/stores/public.js";
+  import { publicStore } from "#lib/stores/public.js";
   import { CalendarPlus, Check } from "@lucide/svelte/icons";
 
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { Button } from "$lib/components/ui/button";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes.js";
-  import { downloadIcsForClient, tenantAddressToIcsLocation } from "$lib/utils/ics";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.js";
+  import { downloadIcsForClient, tenantAddressToIcsLocation } from "#lib/utils/ics.ts";
   import { resest } from "./utils";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { toast } from "svelte-sonner";
 
   const tenant = $derived($publicStore.tenant);

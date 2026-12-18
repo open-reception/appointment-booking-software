@@ -1,6 +1,6 @@
 import type { Component } from "svelte";
 import SidebarLayout from "./root.svelte";
-import type { UserRole } from "$lib/server/auth/authorization-service";
+import type { UserRole } from "#lib/server/auth/authorization-service.ts";
 
 export { SidebarLayout };
 

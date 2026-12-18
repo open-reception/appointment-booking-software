@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { setLocale } from "$i18n/runtime";
-  import { Toaster } from "$lib/components/ui/sonner/index.js";
-  import * as Tooltip from "$lib/components/ui/tooltip/index.js";
+  import { Toaster } from "#lib/components/ui/sonner/index.js";
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js";
   import { ModeWatcher, setMode } from "mode-watcher";
   import "../app.css";
 

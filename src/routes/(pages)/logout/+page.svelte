@@ -1,13 +1,13 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { CenterLoadingState, CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { PageWithClaim } from "$lib/components/ui/page";
-  import { Skeleton } from "$lib/components/ui/skeleton";
-  import { ROUTES } from "$lib/const/routes.js";
-  import { auth } from "$lib/stores/auth.js";
-  import { staffCrypto } from "$lib/stores/staff-crypto.js";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { CenterLoadingState, CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { ROUTES } from "#lib/const/routes.js";
+  import { auth } from "#lib/stores/auth.js";
+  import { staffCrypto } from "#lib/stores/staff-crypto.js";
   import { TriangleAlert } from "@lucide/svelte";
   import Check from "@lucide/svelte/icons/check";
   import { onMount } from "svelte";

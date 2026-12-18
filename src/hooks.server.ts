@@ -1,4 +1,4 @@
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 import { sequence } from "@sveltejs/kit/hooks";
 import { startupHandle } from "./server-hooks/startupHandle";
 import { corsHandle } from "./server-hooks/corsHandle";
@@ -8,7 +8,7 @@ import { secHeaderHandle } from "./server-hooks/secHeaderHandle";
 import { apiAuthHandle } from "./server-hooks/apiAuthHandle";
 import { authGuard } from "./server-hooks/authGuard";
 import { i18nHandle } from "./server-hooks/i18nHandle";
-import { building } from "$app/environment";
+import { building } from "$app/env";
 
 type Error = {
   message?: string;

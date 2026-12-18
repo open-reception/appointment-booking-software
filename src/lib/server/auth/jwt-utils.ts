@@ -1,7 +1,7 @@
 import { SignJWT, decodeJwt, jwtVerify, type JWTPayload } from "jose";
-import { env } from "$env/dynamic/private";
-import type { SelectUser } from "$lib/server/db/central-schema";
-import { UniversalLogger } from "$lib/logger";
+import { BUILDING, JWT_SECRET } from "$app/env/private";
+import type { SelectUser } from "#lib/server/db/central-schema.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
 
 const logger = new UniversalLogger().setContext("JWT");
 
@@ -10,11 +10,11 @@ export interface JWTTokens {
   refreshToken: string;
 }
 
-if (!env.BUILDING && !env.JWT_SECRET) {
+if (!BUILDING && !JWT_SECRET) {
   throw Error("Mandatory ENV variable JWT_SECRET is missing!");
 }
 
-const JWT_SECRET = new TextEncoder().encode(env.JWT_SECRET);
+const JWT_SECRET = new TextEncoder().encode(JWT_SECRET);
 const ACCESS_TOKEN_EXPIRES = "15m"; // 15 minutes
 const REFRESH_TOKEN_EXPIRES = "7d"; // 7 days
 

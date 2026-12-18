@@ -4,8 +4,8 @@ import { DELETE } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/logger", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("$lib/logger")>();
+vi.mock("#lib/logger/index.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("#lib/logger/index.ts")>();
   return {
     ...actual,
     logger: {
@@ -19,7 +19,7 @@ vi.mock("$lib/logger", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/server/services/appointment-service");
+vi.mock("#lib/server/services/appointment-service.ts");
 
 const mockTenantId = "tenant-123";
 const mockAppointmentId = "appointment-456";
@@ -50,7 +50,7 @@ describe("DELETE /api/tenants/[id]/appointments/[appointmentId]/delete-by-client
   };
 
   it("should delete appointment successfully with valid authentication", async () => {
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
 
     const mockService = {
       deleteAppointmentByClient: vi.fn().mockResolvedValue(undefined),
@@ -164,8 +164,8 @@ describe("DELETE /api/tenants/[id]/appointments/[appointmentId]/delete-by-client
   });
 
   it("should handle NotFoundError when challenge is invalid", async () => {
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
-    const { NotFoundError } = await import("$lib/server/utils/errors");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+    const { NotFoundError } = await import("#lib/server/utils/errors.ts");
 
     const mockService = {
       deleteAppointmentByClient: vi
@@ -183,8 +183,8 @@ describe("DELETE /api/tenants/[id]/appointments/[appointmentId]/delete-by-client
   });
 
   it("should handle ValidationError when appointment doesn't belong to client", async () => {
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
-    const { ValidationError } = await import("$lib/server/utils/errors");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+    const { ValidationError } = await import("#lib/server/utils/errors.ts");
 
     const mockService = {
       deleteAppointmentByClient: vi
@@ -202,7 +202,7 @@ describe("DELETE /api/tenants/[id]/appointments/[appointmentId]/delete-by-client
   });
 
   it("should handle service errors gracefully", async () => {
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
 
     const mockService = {
       deleteAppointmentByClient: vi.fn().mockRejectedValue(new Error("Database error")),

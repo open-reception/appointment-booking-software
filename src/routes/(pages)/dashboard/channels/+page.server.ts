@@ -1,5 +1,5 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";
@@ -7,8 +7,8 @@ import { formSchema as addFormSchema } from "./(components)/add-channel-form";
 import { formSchema as editFormSchema } from "./(components)/edit-channel-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-channel-form";
 import { formSchema as pauseFormSchema } from "./(components)/pause-channel-form";
-import type { TChannel } from "$lib/types/channel";
-import { getCurrentTranslation, removeEmptyTranslations } from "$lib/utils/localizations";
+import type { TChannel } from "#lib/types/channel.ts";
+import { getCurrentTranslation, removeEmptyTranslations } from "#lib/utils/localizations.ts";
 
 const log = logger.setContext(import.meta.filename);
 

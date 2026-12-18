@@ -1,7 +1,7 @@
 import { readFile } from "fs/promises";
 import { join } from "path";
 import type { EmailRecipient } from "./mailer";
-import type { SelectTenant } from "$lib/server/db/central-schema";
+import type { SelectTenant } from "#lib/server/db/central-schema.ts";
 
 /** Supported template languages */
 export type Language = "de" | "en";

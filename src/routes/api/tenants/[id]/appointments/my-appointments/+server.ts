@@ -8,7 +8,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 import {
   AuthenticationError,
   AuthorizationError,
@@ -16,16 +16,16 @@ import {
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { getTenantDb } from "$lib/server/db";
-import { clientAppointmentTunnel } from "$lib/server/db/tenant-schema";
+} from "#lib/server/utils/errors.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { clientAppointmentTunnel } from "#lib/server/db/tenant-schema.ts";
 import { eq } from "drizzle-orm";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import {
   EXISTING_CLIENT_BOOKING_SCOPE,
   verifyBookingAccessToken,
-} from "$lib/server/auth/booking-access-token";
+} from "#lib/server/auth/booking-access-token.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/appointments/my-appointments", "GET", {

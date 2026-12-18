@@ -1,10 +1,15 @@
 import { json } from "@sveltejs/kit";
-import { ScheduleService } from "$lib/server/services/schedule-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { ScheduleService } from "#lib/server/services/schedule-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/calendar", "GET", {

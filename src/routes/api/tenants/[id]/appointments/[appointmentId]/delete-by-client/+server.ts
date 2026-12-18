@@ -8,10 +8,15 @@
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { logger } from "#lib/logger/index.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 const requestSchema = z.object({
   emailHash: z.string().min(1),

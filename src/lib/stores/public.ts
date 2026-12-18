@@ -1,5 +1,5 @@
-import type { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
-import type { TPublicTenant, TPublicAppointment, TPublicChannel } from "$lib/types/public";
+import type { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
+import type { TPublicTenant, TPublicAppointment, TPublicChannel } from "#lib/types/public.ts";
 import { writable } from "svelte/store";
 
 interface PublicState {

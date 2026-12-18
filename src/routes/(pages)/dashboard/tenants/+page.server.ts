@@ -1,16 +1,16 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";
 import { formSchema as addFormSchema } from "./(components)/add-tenant-form";
 import { formSchema as editFormSchema } from "./(components)/edit-tenant-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-tenant-form";
-import type { TTenant } from "$lib/types/tenant";
-import { env } from "$env/dynamic/private";
+import type { TTenant } from "#lib/types/tenant.ts";
+import { ALLOW_FEATURE_FLAGS } from "$app/env/private";
 
 const log = logger.setContext(import.meta.filename);
-const hasFeatureFlags = env.ALLOW_FEATURE_FLAGS === "true";
+const hasFeatureFlags = ALLOW_FEATURE_FLAGS === "true";
 
 export const load = async (event) => {
   const list = event
@@ -35,12 +35,7 @@ export const load = async (event) => {
       }
     });
 
-  return {
-    streamed: {
-      list,
-      hasFeatureFlags,
-    },
-  };
+  return { streamed: { list, hasFeatureFlags } };
 };
 
 export const actions: Actions = {
@@ -99,7 +94,7 @@ export const actions: Actions = {
             email: form.data.email,
             name: form.data.email.split("@")[0],
             role: "TENANT_ADMIN",
-            tenantId: tenantId,
+            tenantId,
           }),
         });
 

@@ -1,5 +1,5 @@
 import { m } from "$i18n/messages";
-import { isToAfterFrom } from "$lib/utils/datetime";
+import { isToAfterFrom } from "#lib/utils/datetime.ts";
 import { z } from "zod";
 
 export const formSchema = z

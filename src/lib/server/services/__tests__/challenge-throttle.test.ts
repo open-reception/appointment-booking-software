@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock dependencies BEFORE importing the service
-vi.mock("$lib/server/db", () => {
+vi.mock("#lib/server/db/index.ts", () => {
   return {
     centralDb: {
       select: vi.fn(),
@@ -13,7 +13,7 @@ vi.mock("$lib/server/db", () => {
   };
 });
 
-vi.mock("$lib/logger", () => {
+vi.mock("#lib/logger/index.ts", () => {
   const mockLogger = {
     info: vi.fn(),
     warn: vi.fn(),
@@ -36,7 +36,7 @@ describe("ChallengeThrottleService", () => {
     vi.clearAllMocks();
 
     // Get the mocked centralDb module
-    const dbModule = await vi.importMock("$lib/server/db");
+    const dbModule = await vi.importMock("#lib/server/db/index.ts");
     mockCentralDb = dbModule.centralDb;
   });
 

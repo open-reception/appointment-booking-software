@@ -1,7 +1,7 @@
 import { json, type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
-import { centralDb } from "$lib/server/db";
-import { tenant, userSession } from "$lib/server/db/central-schema";
+import { centralDb } from "#lib/server/db/index.ts";
+import { tenant, userSession } from "#lib/server/db/central-schema.ts";
 import { eq } from "drizzle-orm";
 import {
   BackendError,
@@ -9,13 +9,13 @@ import {
   logError,
   NotFoundError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { UserService } from "$lib/server/services/user-service";
-import { generateAccessToken } from "$lib/server/auth/jwt-utils";
-import { UniversalLogger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+} from "#lib/server/utils/errors.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { generateAccessToken } from "#lib/server/auth/jwt-utils.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 const logger = new UniversalLogger().setContext("AdminTenantSwitch");
 

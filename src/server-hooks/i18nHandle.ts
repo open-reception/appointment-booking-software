@@ -1,6 +1,6 @@
+import type { Handle } from "@sveltejs/kit/hooks";
 import { cookieName, extractLocaleFromHeader, setLocale, type Locale } from "$i18n/runtime";
 import { paraglideMiddleware } from "$i18n/server";
-import type { Handle } from "@sveltejs/kit";
 
 /**
  * SvelteKit server hook that handles i18n localization

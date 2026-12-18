@@ -1,6 +1,6 @@
-import { supportedLocales } from "$lib/const/locales";
-import logger from "$lib/logger";
-import { isToAfterFrom } from "$lib/utils/datetime";
+import { supportedLocales } from "#lib/const/locales.ts";
+import logger from "#lib/logger/index.ts";
+import { isToAfterFrom } from "#lib/utils/datetime.ts";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { getTenantDb } from "../db";

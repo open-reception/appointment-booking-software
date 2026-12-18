@@ -1,7 +1,7 @@
-import { ERRORS } from "$lib/errors";
-import logger from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { InternalError, logError, NotFoundError } from "$lib/server/utils/errors";
+import { ERRORS } from "#lib/errors.ts";
+import logger from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { InternalError, logError, NotFoundError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { getTenantIdByDomain } from "../utils";

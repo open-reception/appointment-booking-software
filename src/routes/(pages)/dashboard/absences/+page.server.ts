@@ -1,12 +1,12 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";
 import { formSchema as addFormSchema } from "./(components)/add-absence-form";
 import { formSchema as editFormSchema } from "./(components)/edit-absence-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-absence-form";
-import type { TAbsence } from "$lib/types/absence";
+import type { TAbsence } from "#lib/types/absence.ts";
 
 const log = logger.setContext(import.meta.filename);
 

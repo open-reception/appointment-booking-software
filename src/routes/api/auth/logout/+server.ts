@@ -1,8 +1,8 @@
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { SessionService } from "$lib/server/auth/session-service";
-import { UniversalLogger } from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { SessionService } from "#lib/server/auth/session-service.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
 
 const logger = new UniversalLogger().setContext("AuthLogoutAPI");
 

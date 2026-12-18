@@ -1,12 +1,12 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { InputCroppedImageBlob } from "$lib/components/ui/input-cropped-image-blob";
-  import { LanguageTabs } from "$lib/components/ui/language-tabs";
-  import { Textarea } from "$lib/components/ui/textarea";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { InputCroppedImageBlob } from "#lib/components/ui/input-cropped-image-blob/index.ts";
+  import { LanguageTabs } from "#lib/components/ui/language-tabs/index.ts";
+  import { Textarea } from "#lib/components/ui/textarea/index.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
   import ItemIcon from "@lucide/svelte/icons/user-star";
   import { toast } from "svelte-sonner";
   import { get } from "svelte/store";

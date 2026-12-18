@@ -1,13 +1,13 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { LanguageTabs } from "$lib/components/ui/language-tabs";
-  import { Textarea } from "$lib/components/ui/textarea";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TChannelWithFullAgents } from "$lib/types/channel";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { LanguageTabs } from "#lib/components/ui/language-tabs/index.ts";
+  import { Textarea } from "#lib/components/ui/textarea/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TChannelWithFullAgents } from "#lib/types/channel.ts";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { get } from "svelte/store";

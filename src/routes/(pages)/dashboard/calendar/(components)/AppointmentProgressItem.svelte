@@ -1,7 +1,7 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { type SelectAppointmentProgress } from "$lib/server/db/tenant-schema";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { type SelectAppointmentProgress } from "#lib/server/db/tenant-schema.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import AppointmentProgressIcon from "./AppointmentProgressIcon.svelte";
 
   let {

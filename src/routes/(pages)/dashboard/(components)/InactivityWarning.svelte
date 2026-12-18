@@ -1,10 +1,14 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { openDialog, closeDialog, ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import {
+    openDialog,
+    closeDialog,
+    ResponsiveDialog,
+  } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
 
   $effect(() => {
     if ($auth.isInactive) {

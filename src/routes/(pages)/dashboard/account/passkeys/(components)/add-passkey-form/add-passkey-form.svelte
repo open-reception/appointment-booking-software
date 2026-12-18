@@ -1,23 +1,23 @@
 <script lang="ts">
   import { invalidate } from "$app/navigation";
   import { m } from "$i18n/messages.js";
-  import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { Label } from "$lib/components/ui/label";
-  import { Passkey } from "$lib/components/ui/passkey";
-  import type { PasskeyState } from "$lib/components/ui/passkey/state.svelte";
-  import logger from "$lib/logger";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import { getPasskeyFormData } from "$lib/utils/passkey";
+  import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Passkey } from "#lib/components/ui/passkey/index.ts";
+  import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";
+  import logger from "#lib/logger/index.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { getPasskeyFormData } from "#lib/utils/passkey.ts";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { writable, type Writable } from "svelte/store";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { superForm } from "sveltekit-superforms/client";
   import { formSchema } from "./schema";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
 
   let account = $derived($auth.user);
   let tenantId: string | undefined = $derived($tenants.currentTenant?.id);

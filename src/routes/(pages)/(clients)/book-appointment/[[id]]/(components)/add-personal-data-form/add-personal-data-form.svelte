@@ -1,12 +1,12 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Alert from "$lib/components/ui/alert";
-  import { CheckboxWithLabel } from "$lib/components/ui/checkbox-with-label";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { Text } from "$lib/components/ui/typography";
-  import { publicStore } from "$lib/stores/public";
-  import type { TPublicAppointment } from "$lib/types/public";
+  import * as Alert from "#lib/components/ui/alert/index.ts";
+  import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { publicStore } from "#lib/stores/public.ts";
+  import type { TPublicAppointment } from "#lib/types/public.ts";
   import { Lock } from "@lucide/svelte";
   import { get } from "svelte/store";
   import { superForm } from "sveltekit-superforms";

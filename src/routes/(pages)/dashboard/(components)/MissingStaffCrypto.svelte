@@ -1,13 +1,13 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { Passkey } from "$lib/components/ui/passkey";
-  import type { PasskeyState } from "$lib/components/ui/passkey/state.svelte";
-  import { closeDialog, ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import logger from "$lib/logger";
-  import { auth } from "$lib/stores/auth";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
-  import { arrayBufferToBase64, fetchChallenge, getCredential } from "$lib/utils/passkey";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Passkey } from "#lib/components/ui/passkey/index.ts";
+  import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";
+  import { closeDialog, ResponsiveDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+  import logger from "#lib/logger/index.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+  import { arrayBufferToBase64, fetchChallenge, getCredential } from "#lib/utils/passkey.ts";
   import { toast } from "svelte-sonner";
   import type { Writable } from "svelte/store";
   import { writable } from "svelte/store";

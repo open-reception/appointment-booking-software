@@ -1,20 +1,20 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { GET } from "../+server";
-import { ScheduleService } from "$lib/server/services/schedule-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { ScheduleService } from "#lib/server/services/schedule-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 // Mock the ScheduleService
-vi.mock("$lib/server/services/schedule-service", () => ({
+vi.mock("#lib/server/services/schedule-service.ts", () => ({
   ScheduleService: {
     forTenant: vi.fn(),
   },
 }));
 
 // Mock checkPermission
-vi.mock("$lib/server/utils/permissions");
+vi.mock("#lib/server/utils/permissions.ts");
 
 // Mock logger
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),

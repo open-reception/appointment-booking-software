@@ -1,5 +1,5 @@
-import type { SelectChannel } from "$lib/server/db/tenant-schema";
-import type { SlotTemplateRequest } from "$lib/server/services/channel-service";
+import type { SelectChannel } from "#lib/server/db/tenant-schema.ts";
+import type { SlotTemplateRequest } from "#lib/server/services/channel-service.ts";
 
 export type TNewSlotTemplate = SlotTemplateRequest;
 export type TSlotTemplate = TNewSlotTemplate & { id: string };

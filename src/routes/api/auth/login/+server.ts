@@ -1,15 +1,15 @@
 import { json } from "@sveltejs/kit";
-import { SessionService } from "$lib/server/auth/session-service";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import { ValidationError, NotFoundError } from "$lib/server/utils/errors";
-import { verifyPassphrase } from "$lib/server/utils/passphrase";
+import { SessionService } from "#lib/server/auth/session-service.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
+import { verifyPassphrase } from "#lib/server/utils/passphrase.ts";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { UniversalLogger } from "$lib/logger";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { env } from "$env/dynamic/private";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import { NODE_ENV } from "$app/env/private";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
 
 const logger = new UniversalLogger().setContext("AuthLoginAPI");
 
@@ -183,7 +183,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
     }
 
     // Production-only: Validate subdomain for non-global admins
-    if (env.NODE_ENV === "production") {
+    if (NODE_ENV === "production") {
       const hostname = url.hostname;
 
       // Global admins can login from anywhere
@@ -198,7 +198,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
                 userId: user.id,
                 email: user.email,
                 expectedDomain: tenant?.domain,
-                hostname: hostname,
+                hostname,
                 tenantId: user.tenantId,
               });
               return json({ error: "Unknown user does for tenant" }, { status: 401 });

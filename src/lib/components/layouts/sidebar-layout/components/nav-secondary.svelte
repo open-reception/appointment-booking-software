@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Sidebar from "$lib/components/ui/sidebar/index.js";
-  import { Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
-  import { isCurrentSection } from "$lib/utils/routes";
+  import * as Sidebar from "#lib/components/ui/sidebar/index.js";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { isCurrentSection } from "#lib/utils/routes.ts";
   import DocsIcon from "@lucide/svelte/icons/book-open-text";
   import ExternalLinkIcon from "@lucide/svelte/icons/external-link";
   import SettingsIcon from "@lucide/svelte/icons/settings-2";
   import StaffIcon from "@lucide/svelte/icons/users";
-  import { auth } from "$lib/stores/auth";
+  import { auth } from "#lib/stores/auth.ts";
   import { m } from "$i18n/messages";
   import type { NavItem } from "..";
 

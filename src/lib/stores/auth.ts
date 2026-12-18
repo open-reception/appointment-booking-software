@@ -1,9 +1,9 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-import type { SupportedLocale } from "$lib/const/locales";
-import { ROUTES } from "$lib/const/routes";
-import type { UserRole } from "$lib/server/auth/authorization-service";
+import type { SupportedLocale } from "#lib/const/locales.ts";
+import { ROUTES } from "#lib/const/routes.ts";
+import type { UserRole } from "#lib/server/auth/authorization-service.ts";
 import { get, writable } from "svelte/store";
 
 export interface PasskeyAuthData {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { type TAppointmentFilter, type TCalendar } from "$lib/types/calendar";
-  import { getWeekDays } from "$lib/utils/datetime";
+  import { type TAppointmentFilter, type TCalendar } from "#lib/types/calendar.ts";
+  import { getWeekDays } from "#lib/utils/datetime.ts";
   import { CalendarDate } from "@internationalized/date";
   import CalendarDay from "./CalendarDay.svelte";
   import CalendarLegend from "./CalendarLegend.svelte";

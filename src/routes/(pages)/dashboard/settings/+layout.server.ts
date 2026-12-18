@@ -1,6 +1,6 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
-import type { TTenantSettings } from "$lib/types/tenant";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
+import type { TTenantSettings } from "#lib/types/tenant.ts";
 import { redirect } from "@sveltejs/kit";
 
 const log = logger.setContext(import.meta.filename);

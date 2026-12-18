@@ -1,5 +1,5 @@
 import { page } from "$app/state";
-import { ROUTES } from "$lib/const/routes";
+import { ROUTES } from "#lib/const/routes.ts";
 
 export const isCurrentSection = (sectionPath: string): boolean => {
   // Select home when on dashboard main

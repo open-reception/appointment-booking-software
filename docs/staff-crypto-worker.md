@@ -34,8 +34,8 @@ Browser (Staff App) ↔ StaffCryptoService API ↔ Tenant Database
 When a staff member registers a new passkey, the browser automatically generates crypto keys using the WebAuthn PRF extension:
 
 ```javascript
-import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
-import { generatePasskey, getPRFOutputAfterRegistration } from "$lib/utils/passkey";
+import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
+import { generatePasskey, getPRFOutputAfterRegistration } from "#lib/utils/passkey.ts";
 
 async function registerStaffPasskey(userId, tenantId, email) {
   // 1. Complete WebAuthn passkey registration WITH PRF extension
@@ -246,7 +246,7 @@ GET /api/tenants/{tenantId}/appointments/staff-public-keys
 ### Initialize Crypto System
 
 ```javascript
-import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
+import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
 
 const crypto = new UnifiedAppointmentCrypto();
 ```

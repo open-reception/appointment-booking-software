@@ -1,16 +1,16 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { CheckboxWithLabel } from "$lib/components/ui/checkbox-with-label";
-  import * as Form from "$lib/components/ui/form";
-  import { InputDateTime } from "$lib/components/ui/input-date-time";
-  import RadioCards from "$lib/components/ui/radio-cards/radio-cards.svelte";
-  import * as Select from "$lib/components/ui/select";
-  import { times } from "$lib/components/ui/slot-template/utils";
-  import { Text } from "$lib/components/ui/typography";
-  import { agents as agentsStore } from "$lib/stores/agents";
-  import { auth } from "$lib/stores/auth";
-  import { cn } from "$lib/utils";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { InputDateTime } from "#lib/components/ui/input-date-time/index.ts";
+  import RadioCards from "#lib/components/ui/radio-cards/radio-cards.svelte";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { times } from "#lib/components/ui/slot-template/utils.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { agents as agentsStore } from "#lib/stores/agents.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { cn } from "#lib/utils.ts";
   import {
     getDefaultEndTime,
     getDefaultStartTime,
@@ -18,7 +18,7 @@
     timeUTCToLocalWithoutOffset,
     toWeekdaysLabel,
     weekdays,
-  } from "$lib/utils/datetime";
+  } from "#lib/utils/datetime.ts";
   import StopIcon from "@lucide/svelte/icons/octagon-x";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";

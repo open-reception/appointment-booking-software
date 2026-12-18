@@ -1,10 +1,10 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { LocalizedText } from "$lib/components/ui/public";
-  import { Text } from "$lib/components/ui/typography";
-  import { publicStore } from "$lib/stores/public.js";
-  import type { TPublicAppointment, TPublicChannel } from "$lib/types/public.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { LocalizedText } from "#lib/components/ui/public/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { publicStore } from "#lib/stores/public.js";
+  import type { TPublicAppointment, TPublicChannel } from "#lib/types/public.js";
 
   const {
     channels,

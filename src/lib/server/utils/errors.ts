@@ -1,5 +1,5 @@
-import { ERRORS } from "$lib/errors";
-import type { UniversalLogger } from "$lib/logger";
+import { ERRORS } from "#lib/errors.ts";
+import type { UniversalLogger } from "#lib/logger/index.ts";
 import { json } from "@sveltejs/kit";
 
 export const logError =

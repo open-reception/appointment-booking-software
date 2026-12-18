@@ -1,4 +1,4 @@
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 import { fail, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";

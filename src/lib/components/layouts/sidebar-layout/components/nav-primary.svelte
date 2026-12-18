@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Sidebar from "$lib/components/ui/sidebar/index.js";
-  import { Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { isCurrentSection } from "$lib/utils/routes";
+  import * as Sidebar from "#lib/components/ui/sidebar/index.js";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { isCurrentSection } from "#lib/utils/routes.ts";
   import TenantsIcon from "@lucide/svelte/icons/tickets";
   import CalendarIcon from "@lucide/svelte/icons/calendar";
   import HomeIcon from "@lucide/svelte/icons/house";

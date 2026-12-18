@@ -1,7 +1,7 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import type { TStaff } from "$lib/types/users";
-  import { cn } from "$lib/utils";
+  import type { TStaff } from "#lib/types/users.ts";
+  import { cn } from "#lib/utils.ts";
   import { Circle, CircleCheckBig } from "@lucide/svelte/icons";
   import { permissions } from "./utils";
 

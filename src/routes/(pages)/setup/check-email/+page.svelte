@@ -1,10 +1,10 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { PageWithClaim } from "$lib/components/ui/page";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
-  import { CenterState } from "$lib/components/templates/empty-state";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
   import MailPlus from "@lucide/svelte/icons/mail-plus";
   import { superForm, type Infer, type SuperValidated } from "sveltekit-superforms/client";
   import { formSchema, type FormSchema } from "./schema";
@@ -12,8 +12,8 @@
   import { page } from "$app/state";
   import { onMount } from "svelte";
   import { goto } from "$app/navigation";
-  import { ROUTES } from "$lib/const/routes";
-  import { Input } from "$lib/components/ui/input";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
   import { resolve } from "$app/paths";
 
   let { data }: { data: { form: SuperValidated<Infer<FormSchema>> } } = $props();

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { m } from "$i18n/messages.js";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { Button } from "$lib/components/ui/button";
-  import * as Form from "$lib/components/ui/form";
-  import type { EventReporter } from "$lib/components/ui/form/form-root.svelte";
-  import { ROUTES } from "$lib/const/routes";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
+  import { ROUTES } from "#lib/const/routes.ts";
   import ClientLoginForm from "./client-login-form.svelte";
 
   const formId = "client-login-form";

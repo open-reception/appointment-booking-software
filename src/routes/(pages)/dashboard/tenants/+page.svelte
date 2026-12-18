@@ -1,16 +1,20 @@
 <script lang="ts">
   import { invalidate } from "$app/navigation";
   import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import EmptyState from "$lib/components/templates/empty-state/center-state.svelte";
-  import { List, ListItem } from "$lib/components/templates/list";
-  import { LoadingList } from "$lib/components/templates/loading";
-  import { Button } from "$lib/components/ui/button";
-  import { ResponsiveDialog, closeDialog, openDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES } from "$lib/const/routes";
-  import { tenants as tenantsStore } from "$lib/stores/tenants";
-  import { type TTenant } from "$lib/types/tenant";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import EmptyState from "#lib/components/templates/empty-state/center-state.svelte";
+  import { List, ListItem } from "#lib/components/templates/list/index.ts";
+  import { LoadingList } from "#lib/components/templates/loading/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import {
+    ResponsiveDialog,
+    closeDialog,
+    openDialog,
+  } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { tenants as tenantsStore } from "#lib/stores/tenants.ts";
+  import { type TTenant } from "#lib/types/tenant.ts";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import SelectIcon from "@lucide/svelte/icons/plug-zap";
   import PlusIcon from "@lucide/svelte/icons/plus";

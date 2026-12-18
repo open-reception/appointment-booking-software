@@ -1,6 +1,6 @@
-import type { SelectAppointmentProgress } from "$lib/server/db/tenant-schema";
-import type { ClientTunnelResponse } from "$lib/server/services/appointment-service";
-import type { CalendarAgent, DaySchedule } from "$lib/server/services/schedule-service";
+import type { SelectAppointmentProgress } from "#lib/server/db/tenant-schema.ts";
+import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
+import type { CalendarAgent, DaySchedule } from "#lib/server/services/schedule-service.ts";
 
 export type AppointmentStatus = "available" | "booked" | "reserved" | "rejected";
 export type TAppointmentFilter = "all" | AppointmentStatus;

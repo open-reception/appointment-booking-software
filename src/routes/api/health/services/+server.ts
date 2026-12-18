@@ -1,8 +1,8 @@
 import { json } from "@sveltejs/kit";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import { sql } from "drizzle-orm";
 import os from "os";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 registerOpenAPIRoute("/health/services", "GET", {
   summary: "Get service health status",

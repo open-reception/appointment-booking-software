@@ -1,6 +1,6 @@
-import logger from "$lib/logger";
-import { generateRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
-import { removeAuthCookies } from "$lib/server/utils/cookies";
+import logger from "#lib/logger/index.ts";
+import { generateRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
+import { removeAuthCookies } from "#lib/server/utils/cookies.ts";
 import type { Actions, PageServerLoad } from "./$types";
 import type { Error, Success } from "./types";
 

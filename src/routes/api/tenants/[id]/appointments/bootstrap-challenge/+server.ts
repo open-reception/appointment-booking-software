@@ -1,16 +1,21 @@
 import { json, type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { randomBytes } from "node:crypto";
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { challengeStore } from "$lib/server/services/challenge-store";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
-import { BackendError, InternalError, ValidationError, logError } from "$lib/server/utils/errors";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
+import {
+  BackendError,
+  InternalError,
+  ValidationError,
+  logError,
+} from "#lib/server/utils/errors.ts";
 import {
   createBootstrapBinding,
   NEW_CLIENT_BOOTSTRAP_DIFFICULTY,
-} from "$lib/server/services/bootstrap-challenge";
-import type { BootstrapChallengeResponse } from "$lib/types/appointment";
+} from "#lib/server/services/bootstrap-challenge.ts";
+import type { BootstrapChallengeResponse } from "#lib/types/appointment.ts";
 
 const requestSchema = z.object({
   tunnelId: z.string().uuid(),

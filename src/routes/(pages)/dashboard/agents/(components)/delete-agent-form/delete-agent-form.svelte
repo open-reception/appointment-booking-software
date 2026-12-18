@@ -1,17 +1,17 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { InlineCode } from "$lib/components/ui/inline-code";
-  import { Input } from "$lib/components/ui/input";
-  import { TranslationWithComponent } from "$lib/components/ui/translation-with-component";
-  import { Text } from "$lib/components/ui/typography";
-  import type { TAgent } from "$lib/types/agent";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { InlineCode } from "#lib/components/ui/inline-code/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { TranslationWithComponent } from "#lib/components/ui/translation-with-component/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import type { TAgent } from "#lib/types/agent.ts";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { z } from "zod";
   import { formSchema } from ".";
-  import { auth } from "$lib/stores/auth";
+  import { auth } from "#lib/stores/auth.ts";
 
   let { entity, done }: { entity: TAgent; done: () => void } = $props();
 

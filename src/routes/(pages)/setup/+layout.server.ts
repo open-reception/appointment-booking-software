@@ -1,5 +1,5 @@
-import { ROUTES } from "$lib/const/routes.js";
-import { UserService } from "$lib/server/services/user-service";
+import { ROUTES } from "#lib/const/routes.js";
+import { UserService } from "#lib/server/services/user-service.ts";
 import { redirect } from "@sveltejs/kit";
 
 export const load = async (event) => {

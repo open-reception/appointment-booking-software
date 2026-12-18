@@ -1,22 +1,22 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-import { ROUTES } from "$lib/const/routes";
-import type { SelectAppointmentProgress } from "$lib/server/db/tenant-schema";
-import type { AppointmentWithKeyShare } from "$lib/server/services/schedule-service";
-import { auth } from "$lib/stores/auth";
-import { calendarStore } from "$lib/stores/calendar";
-import { staffCrypto } from "$lib/stores/staff-crypto";
-import type { TCalendar, TCalendarItem } from "$lib/types/calendar";
-import type { TChannel } from "$lib/types/channel";
-import { serverAppointmentStatusToUiFilterStatus } from "$lib/utils/appointments";
+import { ROUTES } from "#lib/const/routes.ts";
+import type { SelectAppointmentProgress } from "#lib/server/db/tenant-schema.ts";
+import type { AppointmentWithKeyShare } from "#lib/server/services/schedule-service.ts";
+import { auth } from "#lib/stores/auth.ts";
+import { calendarStore } from "#lib/stores/calendar.ts";
+import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+import type { TCalendar, TCalendarItem } from "#lib/types/calendar.ts";
+import type { TChannel } from "#lib/types/channel.ts";
+import { serverAppointmentStatusToUiFilterStatus } from "#lib/utils/appointments.ts";
 import {
   getWeekStartsOn,
   isInThePast,
   isToday,
   localToUTCWithoutDST,
   timeUTCToLocalWithoutOffset,
-} from "$lib/utils/datetime";
+} from "#lib/utils/datetime.ts";
 import {
   getLocalTimeZone,
   parseAbsolute,
@@ -202,38 +202,45 @@ export const getOperatingHours = (channels: TChannel[], calendar: TCalendar | un
       }
       return hour;
     });
+
   const earliestAppointmentStartHour = (calendar?.calendar || [])
     .map((day) =>
       Array.from(
         Object.values(day.channels)
           .map((it) =>
             it.appointments.map(
-              (a) =>
+              (
+                a,
+
                 // @ts-expect-error appointmentDate is not typed correctly
-                parseAbsolute(a.appointmentDate, getLocalTimeZone()).hour,
+              ) => parseAbsolute(a.appointmentDate, getLocalTimeZone()).hour,
             ),
           )
           .flat(),
       ),
     )
     .flat();
+
   const lastAppointmentEndHour = (calendar?.calendar || [])
     .map((day) =>
       Array.from(
         Object.values(day.channels)
           .map((it) =>
             it.appointments.map(
-              (a) =>
+              (
+                a,
+
                 // @ts-expect-error appointmentDate is not typed correctly
-                parseAbsolute(a.appointmentDate, getLocalTimeZone()).add({
-                  minutes: a.duration,
-                }).hour,
+              ) =>
+                parseAbsolute(a.appointmentDate, getLocalTimeZone()).add({ minutes: a.duration })
+                  .hour,
             ),
           )
           .flat(),
       ),
     )
     .flat();
+
   return {
     from: Math.min(...earliestSlotStartHour, ...earliestAppointmentStartHour),
     to: Math.max(...lastSlotEndHour, ...lastAppointmentEndHour),

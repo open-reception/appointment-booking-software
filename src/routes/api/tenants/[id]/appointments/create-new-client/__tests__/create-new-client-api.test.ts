@@ -2,17 +2,17 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
-import { NotFoundError, ConflictError } from "$lib/server/utils/errors";
-import { ERRORS } from "$lib/errors";
+import { NotFoundError, ConflictError } from "#lib/server/utils/errors.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 // Mock dependencies
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     debug: vi.fn(),
     info: vi.fn(),
@@ -21,7 +21,7 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-vi.mock("$lib/server/auth/booking-access-token", () => ({
+vi.mock("#lib/server/auth/booking-access-token.ts", () => ({
   NEW_CLIENT_BOOTSTRAP_SCOPE: "appointments:new-client-bootstrap",
   verifyBookingAccessToken: vi.fn(),
   consumeBookingAccessToken: vi.fn(),
@@ -94,10 +94,10 @@ describe("Create New Client API Route", () => {
 
   describe("Success Cases", () => {
     it("should return 200 when service successfully creates appointment", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { logger } = await import("$lib/logger");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { logger } = await import("#lib/logger/index.ts");
       const { verifyBookingAccessToken, consumeBookingAccessToken } = await import(
-        "$lib/server/auth/booking-access-token"
+        "#lib/server/auth/booking-access-token.ts"
       );
 
       // Mock successful service response
@@ -127,8 +127,8 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 200 with CONFIRMED status when service returns it", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       const mockAppointment = {
         id: "appointment-123",
@@ -167,7 +167,7 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 422 for invalid request data", async () => {
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
       const invalidBody = {
         tunnelId: mockTunnelId,
         // Missing required fields
@@ -184,7 +184,7 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 422 for missing tenant ID", async () => {
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
       vi.mocked(verifyBookingAccessToken).mockResolvedValue(validTokenPayload as any);
 
       const event = createMockRequestEvent(validRequestBody, {
@@ -199,7 +199,7 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 500 for invalid JSON in request", async () => {
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
       vi.mocked(verifyBookingAccessToken).mockResolvedValue(validTokenPayload as any);
 
       const event = {
@@ -220,9 +220,9 @@ describe("Create New Client API Route", () => {
 
   describe("Service Errors", () => {
     it("should return 409 when service throws ConflictError for no authorized users", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { logger } = await import("$lib/logger");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { logger } = await import("#lib/logger/index.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       // Mock service to throw ConflictError (should return 409)
       const mockService = {
@@ -252,8 +252,8 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 409 when selected agent is double-booked", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       const mockService = {
         createNewClientWithAppointment: vi
@@ -272,8 +272,8 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 500 for service initialization errors", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       // Mock service initialization failure
       vi.mocked(AppointmentService.forTenant).mockRejectedValue(
@@ -290,8 +290,8 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 404 when service throws NotFoundError", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       const mockService = {
         createNewClientWithAppointment: vi
@@ -312,9 +312,9 @@ describe("Create New Client API Route", () => {
 
   describe("Logging", () => {
     it("should log appointment creation attempts", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { logger } = await import("$lib/logger");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { logger } = await import("#lib/logger/index.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       const mockService = {
         createNewClientWithAppointment: vi.fn().mockResolvedValue({
@@ -336,8 +336,8 @@ describe("Create New Client API Route", () => {
     });
 
     it("should log errors when service fails", async () => {
-      const { AppointmentService } = await import("$lib/server/services/appointment-service");
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
       const mockService = {
         createNewClientWithAppointment: vi.fn().mockRejectedValue(new Error("Service error")),
@@ -353,7 +353,7 @@ describe("Create New Client API Route", () => {
     });
 
     it("should return 403 when token binding does not match request", async () => {
-      const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+      const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
       vi.mocked(verifyBookingAccessToken).mockResolvedValue({
         ...validTokenPayload,
         clientPublicKey: "other-client-key",

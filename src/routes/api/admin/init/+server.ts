@@ -1,17 +1,17 @@
 import { json } from "@sveltejs/kit";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import {
   BackendError,
   ConflictError,
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { ERRORS } from "$lib/errors";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 // Register OpenAPI documentation
 registerOpenAPIRoute("/admin/init", "POST", {

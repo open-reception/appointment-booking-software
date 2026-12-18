@@ -1,8 +1,8 @@
-import { logger } from "$lib/logger";
-import { centralDb, getTenantDb } from "$lib/server/db";
-import { user } from "$lib/server/db/central-schema";
-import { clientTunnelStaffKeyShare } from "$lib/server/db/tenant-schema";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { logger } from "#lib/logger/index.ts";
+import { centralDb, getTenantDb } from "#lib/server/db/index.ts";
+import { user } from "#lib/server/db/central-schema.ts";
+import { clientTunnelStaffKeyShare } from "#lib/server/db/tenant-schema.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import {
   AuthenticationError,
   AuthorizationError,
@@ -10,8 +10,8 @@ import {
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { and, eq } from "drizzle-orm";

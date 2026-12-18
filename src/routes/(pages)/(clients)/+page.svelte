@@ -1,11 +1,11 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { Button } from "$lib/components/ui/button";
-  import { LocalizedText } from "$lib/components/ui/public/index.js";
-  import { Skeleton } from "$lib/components/ui/skeleton/index";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { LocalizedText } from "#lib/components/ui/public/index.js";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { Globe } from "@lucide/svelte";
 
   const { data } = $props();

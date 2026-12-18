@@ -1,5 +1,5 @@
-import Confirmation from "$lib/emails/Confirmation.svelte";
-import { renderOutputToHtml } from "$lib/emails/utils";
+import Confirmation from "#lib/emails/Confirmation.svelte";
+import { renderOutputToHtml } from "#lib/emails/utils.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { render } from "svelte/server";
 

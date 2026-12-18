@@ -1,16 +1,21 @@
 import { json, type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
-import { getTenantDb } from "$lib/server/db";
-import { clientAppointmentTunnel } from "$lib/server/db/tenant-schema";
-import type { ChallengeResponse } from "$lib/types/appointment";
+import { logger } from "#lib/logger/index.ts";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { clientAppointmentTunnel } from "#lib/server/db/tenant-schema.ts";
+import type { ChallengeResponse } from "#lib/types/appointment.ts";
 import { eq } from "drizzle-orm";
 import { randomBytes } from "crypto";
-import { KyberCrypto, BufferUtils } from "$lib/crypto/utils";
-import { challengeStore } from "$lib/server/services/challenge-store";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
+import { KyberCrypto, BufferUtils } from "#lib/crypto/utils.ts";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
 
 const requestSchema = z.object({
   emailHash: z.string(),

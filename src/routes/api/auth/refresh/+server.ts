@@ -1,10 +1,10 @@
 import { json } from "@sveltejs/kit";
-import { SessionService } from "$lib/server/auth/session-service";
+import { SessionService } from "#lib/server/auth/session-service.ts";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { UniversalLogger } from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
 import { isBefore, subMinutes } from "date-fns";
-import { decodeAccessToken } from "$lib/server/auth/jwt-utils";
+import { decodeAccessToken } from "#lib/server/auth/jwt-utils.ts";
 
 const logger = new UniversalLogger().setContext("AuthRefreshAPI");
 const REFRESH_OFFSET = 10;

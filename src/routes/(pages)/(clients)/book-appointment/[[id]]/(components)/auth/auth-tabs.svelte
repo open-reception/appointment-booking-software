@@ -1,8 +1,8 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import * as Tabs from "$lib/components/ui/tabs";
-  import { Text } from "$lib/components/ui/typography";
-  import type { TPublicAppointment } from "$lib/types/public.js";
+  import * as Tabs from "#lib/components/ui/tabs/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import type { TPublicAppointment } from "#lib/types/public.js";
   import BookAppointmentLoginForm from "./book-appointment-login-form.svelte";
   import BookAppointmentRegisterForm from "./book-appointment-register-form.svelte";
 

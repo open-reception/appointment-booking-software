@@ -1,11 +1,11 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import * as Card from "$lib/components/ui/card";
-  import { channels as channelsStore } from "$lib/stores/channels";
-  import type { TAppointmentFilter, TCalendarMode } from "$lib/types/calendar";
-  import { toDisplayDateTime } from "$lib/utils/datetime";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Card from "#lib/components/ui/card/index.ts";
+  import { channels as channelsStore } from "#lib/stores/channels.ts";
+  import type { TAppointmentFilter, TCalendarMode } from "#lib/types/calendar.ts";
+  import { toDisplayDateTime } from "#lib/utils/datetime.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { X } from "@lucide/svelte";
 
   let {

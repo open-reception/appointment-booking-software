@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { LocalizedText } from "$lib/components/ui/public";
-  import { Skeleton } from "$lib/components/ui/skeleton";
-  import { Text } from "$lib/components/ui/typography";
-  import { publicStore } from "$lib/stores/public.js";
-  import type { TPublicAgent, TPublicAppointment } from "$lib/types/public.js";
-  import { cn } from "$lib/utils";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { LocalizedText } from "#lib/components/ui/public/index.ts";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { publicStore } from "#lib/stores/public.js";
+  import type { TPublicAgent, TPublicAppointment } from "#lib/types/public.js";
+  import { cn } from "#lib/utils.ts";
   import UnknownItemIcon from "@lucide/svelte/icons/user-star";
 
   const {

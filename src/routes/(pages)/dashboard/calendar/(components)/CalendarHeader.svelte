@@ -1,14 +1,14 @@
 <script lang="ts">
   import { m } from "$i18n/messages";
   import { getLocale } from "$i18n/runtime";
-  import CalendarWeekWorkdays from "$lib/assets/custom-icons/calendar-week-workdays.svelte";
-  import CalendarWeek from "$lib/assets/custom-icons/calendar-week.svelte";
-  import { Button, buttonVariants } from "$lib/components/ui/button";
-  import * as ButtonGroup from "$lib/components/ui/button-group";
-  import * as Popover from "$lib/components/ui/popover/index.js";
-  import { auth } from "$lib/stores/auth";
-  import type { TAppointmentFilter, TCalendarMode } from "$lib/types/calendar";
-  import { cn } from "$lib/utils";
+  import CalendarWeekWorkdays from "#lib/assets/custom-icons/calendar-week-workdays.svelte";
+  import CalendarWeek from "#lib/assets/custom-icons/calendar-week.svelte";
+  import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+  import * as ButtonGroup from "#lib/components/ui/button-group/index.ts";
+  import * as Popover from "#lib/components/ui/popover/index.js";
+  import { auth } from "#lib/stores/auth.ts";
+  import type { TAppointmentFilter, TCalendarMode } from "#lib/types/calendar.ts";
+  import { cn } from "#lib/utils.ts";
   import {
     CalendarDate,
     getLocalTimeZone,

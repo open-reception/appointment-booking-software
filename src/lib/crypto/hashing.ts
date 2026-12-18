@@ -8,7 +8,7 @@
 
 import type { CryptoBuffer } from "./utils";
 import { BufferUtils } from "./utils";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 
 /**
  * Configuration options for Argon2 hashing

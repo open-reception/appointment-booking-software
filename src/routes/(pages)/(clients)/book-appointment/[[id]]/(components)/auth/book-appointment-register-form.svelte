@@ -1,12 +1,12 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
-  import * as Alert from "$lib/components/ui/alert";
-  import * as Form from "$lib/components/ui/form";
-  import InputOtpCustomized from "$lib/components/ui/input-top-customized/input-otp-customized.svelte";
-  import { publicStore } from "$lib/stores/public";
-  import { pinThrottleStore } from "$lib/stores/pin-throttle";
-  import type { TPublicAppointment } from "$lib/types/public";
+  import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
+  import * as Alert from "#lib/components/ui/alert/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import InputOtpCustomized from "#lib/components/ui/input-top-customized/input-otp-customized.svelte";
+  import { publicStore } from "#lib/stores/public.ts";
+  import { pinThrottleStore } from "#lib/stores/pin-throttle.ts";
+  import type { TPublicAppointment } from "#lib/types/public.ts";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";

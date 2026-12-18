@@ -1,6 +1,6 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
-import type { RedactedPasskey, RedactedPasskeyHydrated } from "$lib/types/passkeys.js";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
+import type { RedactedPasskey, RedactedPasskeyHydrated } from "#lib/types/passkeys.js";
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";

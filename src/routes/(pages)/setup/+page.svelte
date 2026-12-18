@@ -1,10 +1,10 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { EmptyLayout } from "$lib/components/layouts";
-  import { Button } from "$lib/components/ui/button";
-  import { PageWithClaim } from "$lib/components/ui/page";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes.js";
+  import { EmptyLayout } from "#lib/components/layouts/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.js";
 </script>
 
 <svelte:head>

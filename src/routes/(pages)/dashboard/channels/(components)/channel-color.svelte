@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { TChannelWithFullAgents } from "$lib/types/channel";
-  import { cn } from "$lib/utils";
+  import type { TChannelWithFullAgents } from "#lib/types/channel.ts";
+  import { cn } from "#lib/utils.ts";
 
   let { entity }: { entity: TChannelWithFullAgents } = $props();
 </script>

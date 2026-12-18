@@ -1,10 +1,10 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import * as Select from "$lib/components/ui/select";
-  import { supportedLocales, translatedLocales, type SupportedLocale } from "$lib/const/locales";
-  import { auth } from "$lib/stores/auth";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { supportedLocales, translatedLocales, type SupportedLocale } from "#lib/const/locales.ts";
+  import { auth } from "#lib/stores/auth.ts";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";

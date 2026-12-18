@@ -1,8 +1,9 @@
-import { redirect, type Handle } from "@sveltejs/kit";
-import { SessionService } from "$lib/server/auth/session-service";
-import { AuthorizationService } from "$lib/server/auth/authorization-service";
+import { redirect } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { SessionService } from "#lib/server/auth/session-service.ts";
+import { AuthorizationService } from "#lib/server/auth/authorization-service.ts";
 import { getAccessToken } from "./utils/accessToken";
-import { ROUTES } from "$lib/const/routes";
+import { ROUTES } from "#lib/const/routes.ts";
 
 export const authGuard: Handle = async ({ event, resolve }) => {
   const { url } = event;

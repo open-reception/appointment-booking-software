@@ -1,11 +1,11 @@
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError, NotFoundError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ClientPinResetService } from "$lib/server/services/client-pin-reset-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ClientPinResetService } from "#lib/server/services/client-pin-reset-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 const logger = new UniversalLogger().setContext("ClientPinResetInitAPI");
 

@@ -1,12 +1,12 @@
 import { json, type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 import {
   consumeBookingAccessToken,
   NEW_CLIENT_BOOTSTRAP_SCOPE,
   verifyBookingAccessToken,
-} from "$lib/server/auth/booking-access-token";
-import { AppointmentService } from "$lib/server/services/appointment-service";
+} from "#lib/server/auth/booking-access-token.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 import {
   AuthenticationError,
   AuthorizationError,
@@ -14,8 +14,8 @@ import {
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+} from "#lib/server/utils/errors.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 const requestSchema = z.object({
   tunnelId: z.string(),

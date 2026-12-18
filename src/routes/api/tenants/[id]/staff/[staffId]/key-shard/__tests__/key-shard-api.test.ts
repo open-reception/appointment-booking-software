@@ -4,7 +4,7 @@ import { GET } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/logger", () => {
+vi.mock("#lib/logger/index.ts", () => {
   const mockLogger = {
     setContext: vi.fn(() => ({
       info: vi.fn(() => undefined),
@@ -29,23 +29,23 @@ const mockStaffCryptoService = {
   getStaffCryptoForPasskey: vi.fn(),
 };
 
-vi.mock("$lib/server/services/staff-crypto.service", () => ({
+vi.mock("#lib/server/services/staff-crypto.service.ts", () => ({
   StaffCryptoService: vi.fn(function () {
     return mockStaffCryptoService;
   }),
 }));
 
-vi.mock("$lib/server/auth/webauthn-service", () => ({
+vi.mock("#lib/server/auth/webauthn-service.ts", () => ({
   WebAuthnService: {
     getCurrentPasskey: vi.fn(async () => undefined),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(() => true),
 }));
 
-vi.mock("$lib/server/utils/errors", () => {
+vi.mock("#lib/server/utils/errors.ts", () => {
   class MockBackendError extends Error {
     constructor(
       message: string,
@@ -87,7 +87,7 @@ vi.mock("$lib/server/utils/errors", () => {
   };
 });
 
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 
 describe("Staff Key Shard API Route", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

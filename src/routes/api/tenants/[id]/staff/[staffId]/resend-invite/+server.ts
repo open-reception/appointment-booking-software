@@ -1,9 +1,14 @@
-import { ERRORS } from "$lib/errors";
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { UserService } from "$lib/server/services/user-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { ERRORS } from "#lib/errors.ts";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 

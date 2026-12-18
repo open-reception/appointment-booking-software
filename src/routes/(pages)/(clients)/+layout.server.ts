@@ -1,6 +1,6 @@
-import logger from "$lib/logger";
-import type { TPublicChannel, TPublicTenant } from "$lib/types/public";
-import { getCurrentTranslation } from "$lib/utils/localizations";
+import logger from "#lib/logger/index.ts";
+import type { TPublicChannel, TPublicTenant } from "#lib/types/public.ts";
+import { getCurrentTranslation } from "#lib/utils/localizations.ts";
 import type { LayoutServerLoad } from "./$types";
 
 const log = logger.setContext(import.meta.filename);

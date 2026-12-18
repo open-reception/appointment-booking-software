@@ -1,7 +1,7 @@
 import { getLocale } from "$i18n/runtime";
-import type { supportedLocales } from "$lib/const/locales";
-import type { TPublicTenant } from "$lib/types/public";
-import type { TTenant } from "$lib/types/tenant";
+import type { supportedLocales } from "#lib/const/locales.ts";
+import type { TPublicTenant } from "#lib/types/public.ts";
+import type { TTenant } from "#lib/types/tenant.ts";
 
 export const removeEmptyTranslations = (object: { [key: string]: string } | undefined) => {
   if (!object) return object;

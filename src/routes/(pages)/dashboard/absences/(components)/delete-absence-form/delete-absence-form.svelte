@@ -1,11 +1,11 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { Text } from "$lib/components/ui/typography";
-  import { agents as agentsStore } from "$lib/stores/agents";
-  import { auth } from "$lib/stores/auth";
-  import type { TAbsence } from "$lib/types/absence";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { agents as agentsStore } from "#lib/stores/agents.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import type { TAbsence } from "#lib/types/absence.ts";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";

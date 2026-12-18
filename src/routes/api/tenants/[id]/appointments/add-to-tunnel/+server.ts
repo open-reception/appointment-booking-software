@@ -1,17 +1,17 @@
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 import {
   EXISTING_CLIENT_BOOKING_SCOPE,
   consumeBookingAccessToken,
   verifyBookingAccessToken,
-} from "$lib/server/auth/booking-access-token";
+} from "#lib/server/auth/booking-access-token.ts";
 import {
   sendAppointmentCreatedEmail,
   sendAppointmentRequestEmail,
-} from "$lib/server/email/email-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { NotificationService } from "$lib/server/services/notification-service";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
+} from "#lib/server/email/email-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { NotificationService } from "#lib/server/services/notification-service.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   AuthenticationError,
   AuthorizationError,
@@ -19,8 +19,8 @@ import {
   InternalError,
   ValidationError,
   logError,
-} from "$lib/server/utils/errors";
-import type { AppointmentResponse } from "$lib/types/appointment";
+} from "#lib/server/utils/errors.ts";
+import type { AppointmentResponse } from "#lib/types/appointment.ts";
 import { json, type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 

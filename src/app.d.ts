@@ -1,6 +1,6 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
-import type { SelectUser } from "$lib/server/db/central-schema";
+import type { SelectUser } from "#lib/server/db/central-schema.ts";
 import type { Locale } from "$i18n/runtime";
 
 interface SessionInfo {

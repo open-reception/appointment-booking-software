@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { cn } from "$lib/utils";
+  import { cn } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import { HorizontalPagePadding } from "../../ui/page";
-  import { Card } from "$lib/components/ui/card";
+  import { Card } from "#lib/components/ui/card/index.ts";
 
   let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();
 </script>

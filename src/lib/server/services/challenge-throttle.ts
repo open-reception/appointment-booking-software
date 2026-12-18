@@ -7,10 +7,10 @@
  * - Passkey challenges (auth): Fixed delay after 3 attempts (1 minute)
  */
 
-import { centralDb } from "$lib/server/db";
-import { challengeThrottle } from "$lib/server/db/central-schema";
+import { centralDb } from "#lib/server/db/index.ts";
+import { challengeThrottle } from "#lib/server/db/central-schema.ts";
 import { eq, lt, sql, and } from "drizzle-orm";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 
 export type ThrottleType = "pin" | "passkey" | "passphrase";
 

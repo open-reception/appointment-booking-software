@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as Form from "$lib/components/ui/form";
+  import * as Form from "#lib/components/ui/form/index.ts";
   import { m } from "$i18n/messages.js";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { PageWithClaim } from "$lib/components/ui/page";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
   import ResendConfirmationForm from "./resend-confirmation-form.svelte";
-  import type { EventReporter } from "$lib/components/ui/form/form-root.svelte";
+  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
 
   const { data } = $props();
 

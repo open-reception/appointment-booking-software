@@ -47,17 +47,20 @@
  * ```
  */
 
-import type { BootstrapChallengeResponse, BootstrapVerifyResponse } from "$lib/types/appointment";
-import { OptimizedArgon2 } from "$lib/crypto/hashing";
+import type {
+  BootstrapChallengeResponse,
+  BootstrapVerifyResponse,
+} from "#lib/types/appointment.ts";
+import { OptimizedArgon2 } from "#lib/crypto/hashing.ts";
 import {
   AESCrypto,
   BufferUtils,
   encryptedDataToString,
   KyberCrypto,
   ShamirSecretSharing,
-} from "$lib/crypto/utils";
-import type { ClientTunnelResponse } from "$lib/server/services/appointment-service";
-import { pinThrottleStore } from "$lib/stores/pin-throttle";
+} from "#lib/crypto/utils.ts";
+import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
+import { pinThrottleStore } from "#lib/stores/pin-throttle.ts";
 
 // Type definitions for unified cryptography
 interface ClientKeyPair {
@@ -982,7 +985,7 @@ export class UnifiedAppointmentCrypto {
    */
   private async getPRFOutputFromSession(staffId: string, passkeyId: string): Promise<ArrayBuffer> {
     // Import auth store dynamically to avoid circular dependencies
-    const { auth } = await import("$lib/stores/auth");
+    const { auth } = await import("#lib/stores/auth.ts");
 
     // Get PRF output from session storage (set during login)
     const passkeyAuthData = auth.getPasskeyAuthData();

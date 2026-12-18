@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock dependencies before importing the actual modules
-vi.mock("$lib/server/services/tenant-admin-service", () => ({
+vi.mock("#lib/server/services/tenant-admin-service.ts", () => ({
   TenantAdminService: {
     getTenantById: vi.fn(),
     createTenant: vi.fn(),
@@ -10,7 +10,7 @@ vi.mock("$lib/server/services/tenant-admin-service", () => ({
   },
 }));
 
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
@@ -22,7 +22,7 @@ vi.mock("@sveltejs/kit", () => ({
   })),
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -43,7 +43,7 @@ vi.mock("$lib/logger", () => ({
   })),
 }));
 
-vi.mock("$lib/server/auth/authorization-service", () => ({
+vi.mock("#lib/server/auth/authorization-service.ts", () => ({
   AuthorizationService: {
     requireGlobalAdmin: vi.fn(),
     requireRole: vi.fn(),
@@ -71,7 +71,7 @@ describe("Tenant API Routes", () => {
     it("should update tenant metadata successfully", async () => {
       // Dynamic import to avoid module loading issues
       const { PUT } = await import("./[id]/+server.js");
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       const mockTenantService = {
         updateTenantData: vi.fn().mockResolvedValue({
@@ -147,7 +147,7 @@ describe("Tenant API Routes", () => {
   describe("GET /api/tenants/123/config", () => {
     it("should get tenant configuration successfully", async () => {
       const { GET } = await import("./[id]/config/+server.js");
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       const mockConfig = {
         brandColor: "#E11E15",
@@ -203,7 +203,7 @@ describe("Tenant API Routes", () => {
   describe("PUT /api/tenants/123/config", () => {
     it("should update tenant configuration successfully", async () => {
       const { PUT } = await import("./[id]/config/+server.js");
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       const mockTenantService = {
         updateTenantConfig: vi.fn().mockResolvedValue([
@@ -247,8 +247,8 @@ describe("Tenant API Routes", () => {
 
     it("should handle validation errors", async () => {
       const { PUT } = await import("./[id]/config/+server.js");
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
-      const { ValidationError } = await import("$lib/server/utils/errors");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
+      const { ValidationError } = await import("#lib/server/utils/errors.ts");
 
       const mockTenantService = {
         updateTenantConfig: vi
@@ -284,8 +284,8 @@ describe("Tenant API Routes", () => {
 
     it("should handle tenant not found", async () => {
       const { PUT } = await import("./[id]/config/+server.js");
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
-      const { NotFoundError } = await import("$lib/server/utils/errors");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
+      const { NotFoundError } = await import("#lib/server/utils/errors.ts");
 
       vi.mocked(TenantAdminService.getTenantById).mockRejectedValue(
         new NotFoundError("Tenant not found"),

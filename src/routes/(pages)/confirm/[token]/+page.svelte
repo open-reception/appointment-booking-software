@@ -3,11 +3,11 @@
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { m } from "$i18n/messages.js";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { PageWithClaim } from "$lib/components/ui/page";
-  import { ROUTES } from "$lib/const/routes";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { Ban, Check, Drum } from "@lucide/svelte";
   import type { Error, Success } from "./types.js";
 

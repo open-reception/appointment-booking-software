@@ -1,6 +1,6 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
-import type { TChannelWithFullAgents } from "$lib/types/channel";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
+import type { TChannelWithFullAgents } from "#lib/types/channel.ts";
 import { redirect } from "@sveltejs/kit";
 
 const log = logger.setContext(import.meta.filename);

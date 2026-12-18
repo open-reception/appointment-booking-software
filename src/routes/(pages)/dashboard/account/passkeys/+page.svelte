@@ -1,17 +1,21 @@
 <script lang="ts">
   import { invalidate } from "$app/navigation";
   import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import EmptyState from "$lib/components/templates/empty-state/center-state.svelte";
-  import { List, ListItem } from "$lib/components/templates/list";
-  import { LoadingList } from "$lib/components/templates/loading";
-  import { PageHeadline } from "$lib/components/templates/page-headline";
-  import { Button } from "$lib/components/ui/button";
-  import { closeDialog, openDialog, ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES } from "$lib/const/routes";
-  import type { RedactedPasskeyHydrated } from "$lib/types/passkeys";
-  import { toDisplayDateTime } from "$lib/utils/datetime";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import EmptyState from "#lib/components/templates/empty-state/center-state.svelte";
+  import { List, ListItem } from "#lib/components/templates/list/index.ts";
+  import { LoadingList } from "#lib/components/templates/loading/index.ts";
+  import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import {
+    closeDialog,
+    openDialog,
+    ResponsiveDialog,
+  } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import type { RedactedPasskeyHydrated } from "#lib/types/passkeys.ts";
+  import { toDisplayDateTime } from "#lib/utils/datetime.ts";
   import { getLocalTimeZone } from "@internationalized/date";
   import { Key, OctagonX, Pen, PlusIcon, Trash2 } from "@lucide/svelte";
   import { AddPasskeyForm } from "./(components)/add-passkey-form";

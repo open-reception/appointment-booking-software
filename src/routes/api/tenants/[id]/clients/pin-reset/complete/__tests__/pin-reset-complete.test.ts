@@ -3,13 +3,13 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 
 // Mock dependencies
-vi.mock("$lib/server/services/client-pin-reset-service", () => ({
+vi.mock("#lib/server/services/client-pin-reset-service.ts", () => ({
   ClientPinResetService: {
     forTenant: vi.fn(),
   },
 }));
 
-import { ClientPinResetService } from "$lib/server/services/client-pin-reset-service";
+import { ClientPinResetService } from "#lib/server/services/client-pin-reset-service.ts";
 
 describe("POST /api/tenants/[id]/clients/pin-reset/complete", () => {
   const tenantId = "12345678-1234-4234-8234-123456789012";

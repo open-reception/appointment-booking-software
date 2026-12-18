@@ -4,7 +4,7 @@ import { SessionService } from "../session-service";
 import * as jwtUtils from "../jwt-utils";
 
 // Mock dependencies
-vi.mock("$lib/server/db", () => ({
+vi.mock("#lib/server/db/index.ts", () => ({
   db: {
     select: vi.fn(),
     update: vi.fn(),
@@ -49,7 +49,7 @@ describe("SessionService.validateTokenWithDB", () => {
   });
 
   it("should return user, sessionId and exp for valid token", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
 
     // Mock JWT verification
     const mockTokenData = {
@@ -103,7 +103,7 @@ describe("SessionService.validateTokenWithDB", () => {
   });
 
   it("should return null for non-existent session", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
 
     const mockTokenData = {
       sessionId: "non-existent-session",
@@ -130,7 +130,7 @@ describe("SessionService.validateTokenWithDB", () => {
   });
 
   it("should return null for inactive user", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
 
     const mockTokenData = {
       sessionId: "session-id",

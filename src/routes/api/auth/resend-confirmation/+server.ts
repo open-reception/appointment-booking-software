@@ -1,9 +1,9 @@
 import { json } from "@sveltejs/kit";
-import { UserService } from "$lib/server/services/user-service";
-import { NotFoundError } from "$lib/server/utils/errors";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { NotFoundError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
 
 // Register OpenAPI documentation
 registerOpenAPIRoute("/auth/resend-confirmation", "POST", {

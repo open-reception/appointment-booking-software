@@ -1,20 +1,20 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { m } from "$i18n/messages";
   import { getLocale } from "$i18n/runtime";
-  import { Button } from "$lib/components/ui/button";
-  import * as Calendar from "$lib/components/ui/calendar";
-  import Day from "$lib/components/ui/calendar-custom/day.svelte";
-  import * as Card from "$lib/components/ui/card";
-  import { ScrollArea } from "$lib/components/ui/scroll-area";
-  import { Text } from "$lib/components/ui/typography";
-  import { publicStore } from "$lib/stores/public.js";
-  import type { TPublicAppointment, TPublicSchedule, TPublicSlot } from "$lib/types/public.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Calendar from "#lib/components/ui/calendar/index.ts";
+  import Day from "#lib/components/ui/calendar-custom/day.svelte";
+  import * as Card from "#lib/components/ui/card/index.ts";
+  import { ScrollArea } from "#lib/components/ui/scroll-area/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { publicStore } from "#lib/stores/public.js";
+  import type { TPublicAppointment, TPublicSchedule, TPublicSlot } from "#lib/types/public.js";
   import {
     localToUTC,
     timeUTCToLocalWithoutOffset,
     utcToLocalWithoutDST,
-  } from "$lib/utils/datetime";
+  } from "#lib/utils/datetime.ts";
   import {
     CalendarDate,
     fromDate,
@@ -29,7 +29,7 @@
   import type { DateMatcher } from "bits-ui";
   import type { OnChangeFn } from "vaul-svelte";
   import { fetchSchedule } from "./utils";
-  import { debounce } from "$lib/utils";
+  import { debounce } from "#lib/utils.ts";
 
   const {
     channel,

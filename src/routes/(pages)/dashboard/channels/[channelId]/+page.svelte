@@ -1,18 +1,22 @@
 <script lang="ts">
   import { invalidate } from "$app/navigation";
   import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { LoadingItemGroup } from "$lib/components/templates/loading";
-  import { PageHeadline } from "$lib/components/templates/page-headline";
-  import { GroupItem } from "$lib/components/ui/group-item";
-  import * as Item from "$lib/components/ui/item";
-  import { closeDialog, openDialog, ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import { getChannelRoute, ROUTES } from "$lib/const/routes";
-  import { channels } from "$lib/stores/channels";
-  import { tenants } from "$lib/stores/tenants";
-  import { type TChannelWithFullAgents } from "$lib/types/channel";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { LoadingItemGroup } from "#lib/components/templates/loading/index.ts";
+  import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
+  import { GroupItem } from "#lib/components/ui/group-item/index.ts";
+  import * as Item from "#lib/components/ui/item/index.ts";
+  import {
+    closeDialog,
+    openDialog,
+    ResponsiveDialog,
+  } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { getChannelRoute, ROUTES } from "#lib/const/routes.ts";
+  import { channels } from "#lib/stores/channels.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { Pause, Play, SquarePen } from "@lucide/svelte";
   import {
     EditChannelFormAgents,

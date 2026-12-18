@@ -1,12 +1,12 @@
 import type { RequestHandler } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
 import { z } from "zod";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError, NotFoundError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ClientPinResetService } from "$lib/server/services/client-pin-reset-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { env } from "$env/dynamic/private";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ClientPinResetService } from "#lib/server/services/client-pin-reset-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { PUBLIC_APP_URL } from "$app/env/private";
 
 const logger = new UniversalLogger().setContext("ClientPinResetRequestAPI");
 
@@ -163,7 +163,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     );
 
     // Construct reset URL
-    const baseUrl = env.PUBLIC_APP_URL || "http://localhost:5173";
+    const baseUrl = PUBLIC_APP_URL || "http://localhost:5173";
     const resetUrl = `${baseUrl}/reset-pin/${token}`;
 
     logger.debug("PIN reset token created for email", {
@@ -190,7 +190,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      logger.warn("Validation error in PIN reset request", { error: error });
+      logger.warn("Validation error in PIN reset request", { error });
       return json({ error: "Invalid request data", details: error }, { status: 400 });
     }
 

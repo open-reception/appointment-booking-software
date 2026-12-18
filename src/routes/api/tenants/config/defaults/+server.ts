@@ -1,8 +1,8 @@
 import { json } from "@sveltejs/kit";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
 
 // Register OpenAPI documentation
 registerOpenAPIRoute("/tenants/config/defaults", "GET", {

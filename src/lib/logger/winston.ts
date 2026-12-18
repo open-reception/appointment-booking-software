@@ -1,5 +1,5 @@
 import winston from "winston";
-import { dev } from "$app/environment";
+import { dev } from "$app/env";
 
 const customFormat = winston.format.combine(
   winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),

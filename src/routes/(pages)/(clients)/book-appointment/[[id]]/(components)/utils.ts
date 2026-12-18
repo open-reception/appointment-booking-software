@@ -1,9 +1,9 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-import { ROUTES } from "$lib/const/routes";
-import { publicStore } from "$lib/stores/public";
-import type { TPublicAppointment, TPublicSchedule } from "$lib/types/public";
+import { ROUTES } from "#lib/const/routes.ts";
+import { publicStore } from "#lib/stores/public.ts";
+import type { TPublicAppointment, TPublicSchedule } from "#lib/types/public.ts";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { get } from "svelte/store";
 

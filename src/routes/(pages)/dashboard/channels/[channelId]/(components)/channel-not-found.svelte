@@ -1,9 +1,9 @@
 <script lang="ts">
   import { m } from "$i18n/messages.js";
-  import { EmptyLayout } from "$lib/components/layouts";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { ROUTES } from "$lib/const/routes";
+  import { EmptyLayout } from "#lib/components/layouts/index.ts";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { Ban } from "@lucide/svelte";
 </script>
 

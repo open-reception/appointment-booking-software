@@ -1,5 +1,5 @@
 import { m } from "$i18n/messages";
-import { INSECURE_PINS } from "$lib/const/pin";
+import { INSECURE_PINS } from "#lib/const/pin.ts";
 import { z } from "zod/v4";
 
 export const formSchemaRegister = z.object({
