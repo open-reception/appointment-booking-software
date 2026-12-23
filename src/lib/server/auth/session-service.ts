@@ -58,7 +58,6 @@ export class SessionService {
       throw new ValidationError("User account is inactive");
     }
 
-    // @Hendrik
     const sessionId = randomUUID();
     const tokens = await generateTokens(userData, sessionId, passkeyId);
 

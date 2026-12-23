@@ -882,7 +882,6 @@ export class UnifiedAppointmentCrypto {
       encrypted.set(authTag, ciphertext.length);
 
       const decrypted = await crypto.subtle.decrypt(
-        // @Hendrik
         { name: "AES-GCM", iv: new Uint8Array(appointmentIv) },
         tunnelKey,
         encrypted,
