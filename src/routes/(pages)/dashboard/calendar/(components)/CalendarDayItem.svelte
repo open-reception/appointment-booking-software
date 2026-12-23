@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { type TCalendarItem } from "$lib/types/calendar";
-  import { cn } from "$lib/utils";
-  import { getContrastColor } from "$lib/utils/color";
+  import { type TCalendarItem } from "#lib/types/calendar.ts";
+  import { cn } from "#lib/utils.ts";
+  import { getContrastColor } from "#lib/utils/color.ts";
   import { tv } from "tailwind-variants";
   import AppointmentPreview from "./AppointmentPreview.svelte";
   import SlotPreview from "./SlotPreview.svelte";

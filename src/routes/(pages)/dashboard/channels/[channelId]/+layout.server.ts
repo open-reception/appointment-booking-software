@@ -1,7 +1,8 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
-import type { TChannelWithFullAgents } from "$lib/types/channel";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
+import type { TChannelWithFullAgents } from "#lib/types/channel.ts";
 import { redirect } from "@sveltejs/kit";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
@@ -10,7 +11,7 @@ export const load = async (event) => {
 
   if (!event.locals.user?.tenantId) {
     log.error("User trying to access channel, but has no tenantId");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   const channelId = event.params.channelId;
@@ -25,7 +26,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {

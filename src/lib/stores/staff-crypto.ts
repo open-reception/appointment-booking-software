@@ -1,5 +1,5 @@
 import { get, writable } from "svelte/store";
-import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
+import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
 import { auth } from "./auth";
 
 interface StaffCryptoState {

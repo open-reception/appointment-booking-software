@@ -3,14 +3,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { GET } from "./+server";
 
 // Mock dependencies
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: {
     adminExists: vi.fn(),
     getAdminCount: vi.fn(),
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -20,7 +20,7 @@ vi.mock("$lib/logger", () => ({
 }));
 
 // Import after mocking
-import { UserService } from "$lib/server/services/user-service";
+import { UserService } from "#lib/server/services/user-service.ts";
 
 describe("GET /api/admin/exists", () => {
   beforeEach(() => {

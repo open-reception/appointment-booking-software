@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Label } from "$lib/components/ui/label/index.js";
-  import * as RadioGroup from "$lib/components/ui/radio-group/index.js";
+  import { Label } from "#lib/components/ui/label/index.js";
+  import * as RadioGroup from "#lib/components/ui/radio-group/index.js";
   import { RadioGroup as RadioGroupPrimitive } from "bits-ui";
   import { Text } from "../typography";
-  import { cn } from "$lib/utils";
+  import { cn } from "#lib/utils.ts";
   import type { Component } from "svelte";
 
   type Props = RadioGroupPrimitive.RootProps & {

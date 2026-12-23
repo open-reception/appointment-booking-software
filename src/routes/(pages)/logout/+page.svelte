@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { CenterLoadingState, CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { PageWithClaim } from "$lib/components/ui/page";
-  import { Skeleton } from "$lib/components/ui/skeleton";
-  import { ROUTES } from "$lib/const/routes.js";
-  import { auth } from "$lib/stores/auth.js";
-  import { staffCrypto } from "$lib/stores/staff-crypto.js";
+  import { m } from "#i18n/messages.js";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { CenterLoadingState, CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { ROUTES } from "#lib/const/routes.js";
+  import { auth } from "#lib/stores/auth.js";
+  import { staffCrypto } from "#lib/stores/staff-crypto.js";
+  import { resolve } from "$app/paths";
   import { TriangleAlert } from "@lucide/svelte";
   import Check from "@lucide/svelte/icons/check";
   import { onMount } from "svelte";
@@ -51,7 +52,7 @@
 
 <PageWithClaim isWithLanguageSwitch>
   {#snippet left()}
-    <Button href={ROUTES.MAIN} size="sm" variant="link">{m["home"]()}</Button>
+    <Button href={resolve(ROUTES.MAIN)} size="sm" variant="link">{m["home"]()}</Button>
   {/snippet}
   <CenteredCard.Root>
     <CenteredCard.Main>
@@ -87,7 +88,7 @@
             {m["logout.retry"]()}
           </Button>
         {/if}
-        <Button size="lg" class="w-full" href={ROUTES.LOGIN}>
+        <Button size="lg" class="w-full" href={resolve(ROUTES.LOGIN)}>
           {m["logout.action"]()}
         </Button>
       {/if}

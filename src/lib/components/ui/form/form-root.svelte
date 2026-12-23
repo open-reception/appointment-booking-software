@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from "$lib/utils.js";
+  import { cn } from "#lib/utils.js";
   import type { Action } from "svelte/action";
   import type { HTMLAttributes } from "svelte/elements";
 

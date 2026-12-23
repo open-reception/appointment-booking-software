@@ -1,10 +1,15 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { type RequestHandler } from "@sveltejs/kit";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import { z } from "zod";
-import logger from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { checkPermission } from "$lib/server/utils/permissions";
+import logger from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 const requestSchema = z.object({
   clientEmail: z.string().email().optional(),
@@ -133,7 +138,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       tenantId,
       appointmentId,
     });
-    return json({ success: true });
+    return Response.json({ success: true });
   } catch (error) {
     logError(log)("Error denying appointment", error);
 

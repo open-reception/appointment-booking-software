@@ -1,6 +1,6 @@
-import logger from "$lib/logger";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
+import logger from "#lib/logger/index.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import { fail } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";

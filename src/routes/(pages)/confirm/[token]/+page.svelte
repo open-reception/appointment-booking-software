@@ -2,12 +2,12 @@
   import { enhance } from "$app/forms";
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { PageWithClaim } from "$lib/components/ui/page";
-  import { ROUTES } from "$lib/const/routes";
+  import { m } from "#i18n/messages.js";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { Ban, Check, Drum } from "@lucide/svelte";
   import type { Error, Success } from "./types.js";
 
@@ -80,7 +80,7 @@
           <CenteredCard.ActionHint>
             {m["setup.confirm.success.hint"]()}
           </CenteredCard.ActionHint>
-          <Button size="lg" class="w-full" href={ROUTES.LOGIN}>
+          <Button size="lg" class="w-full" href={resolve(ROUTES.LOGIN)}>
             {m["setup.confirm.success.action"]()}
           </Button>
         {:else}
@@ -103,7 +103,7 @@
           </Button>
         {/if}
       {:else}
-        <Button size="lg" class="w-full" href={ROUTES.RESEND_CONFIRMATION}>
+        <Button size="lg" class="w-full" href={resolve(ROUTES.RESEND_CONFIRMATION)}>
           {m["confirm.error.action"]()}
         </Button>
       {/if}

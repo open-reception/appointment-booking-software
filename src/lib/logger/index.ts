@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let winstonLogger: any = undefined;

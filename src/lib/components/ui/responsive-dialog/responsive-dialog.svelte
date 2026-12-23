@@ -28,14 +28,18 @@
 </script>
 
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import type { ListItemAction } from "$lib/components/templates/list/list-item.svelte";
-  import { buttonVariants, type ButtonVariant, type ButtonSize } from "$lib/components/ui/button";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import * as Dialog from "$lib/components/ui/dialog";
-  import * as Drawer from "$lib/components/ui/drawer";
-  import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
-  import { cn } from "$lib/utils";
+  import { m } from "#i18n/messages.js";
+  import type { ListItemAction } from "#lib/components/templates/list/list-item.svelte";
+  import {
+    buttonVariants,
+    type ButtonVariant,
+    type ButtonSize,
+  } from "#lib/components/ui/button/index.ts";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import * as Dialog from "#lib/components/ui/dialog/index.ts";
+  import * as Drawer from "#lib/components/ui/drawer/index.ts";
+  import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
+  import { cn } from "#lib/utils.ts";
   import { Ellipsis, X } from "@lucide/svelte";
   import Loader from "@lucide/svelte/icons/loader-2";
   import { onDestroy, type Snippet } from "svelte";

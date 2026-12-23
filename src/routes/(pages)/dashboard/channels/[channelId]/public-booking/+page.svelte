@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { LoadingDetail } from "$lib/components/templates/loading";
-  import { PageHeadline } from "$lib/components/templates/page-headline";
-  import { getChannelRoute, ROUTES } from "$lib/const/routes";
-  import { type TChannelWithFullAgents } from "$lib/types/channel";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { LoadingDetail } from "#lib/components/templates/loading/index.ts";
+  import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
+  import { getChannelRoute, ROUTES } from "#lib/const/routes.ts";
+  import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import ChannelNotFound from "../(components)/channel-not-found.svelte";
   import {
     EditChannelFormPublicBooking,

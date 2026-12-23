@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Popover from "$lib/components/ui/popover/index.js";
-  import { cn } from "$lib/utils";
+  import * as Popover from "#lib/components/ui/popover/index.js";
+  import { cn } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { OnChangeFn } from "vaul-svelte";
   import { Checkbox } from "../checkbox";

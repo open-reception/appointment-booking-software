@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import type { SupportedLocale } from "$lib/const/locales";
-  import type { SelectTenant } from "$lib/server/db/central-schema";
-  import { type SelectAppointment } from "$lib/server/db/tenant-schema";
-  import { getChannelName, type SelectClient } from "$lib/server/email/email-service";
-  import type { ChannelWithRelations } from "$lib/server/services/channel-service";
+  import { m } from "#i18n/messages.js";
+  import type { SupportedLocale } from "#lib/const/locales.ts";
+  import type { SelectTenant } from "#lib/server/db/central-schema.ts";
+  import { type SelectAppointment } from "#lib/server/db/tenant-schema.ts";
+  import { getChannelName, type SelectClient } from "#lib/server/email/email-service.ts";
+  import type { ChannelWithRelations } from "#lib/server/services/channel-service.ts";
   import EmailHeadline from "./components/EmailHeadline.svelte";
   import EmailLayout from "./components/EmailLayout.svelte";
   import EmailText from "./components/EmailText.svelte";

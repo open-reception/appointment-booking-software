@@ -3,10 +3,10 @@ import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";
 import type { Actions, PageServerLoad } from "./$types";
 import { formSchema } from "./schema";
-import type { WebAuthnCredential } from "$lib/server/auth/webauthn-service";
-import type { TUser } from "$lib/types/user";
-import logger from "$lib/logger";
-import { removeAuthCookies } from "$lib/server/utils/cookies";
+import type { WebAuthnCredential } from "#lib/server/auth/webauthn-service.ts";
+import type { TUser } from "#lib/types/user.ts";
+import logger from "#lib/logger/index.ts";
+import { removeAuthCookies } from "#lib/server/utils/cookies.ts";
 
 const log = logger.setContext(import.meta.filename);
 

@@ -1,11 +1,15 @@
-import { json } from "@sveltejs/kit";
-import { NotificationService } from "$lib/server/services/notification-service";
-import { ValidationError, logError, BackendError, InternalError } from "$lib/server/utils/errors";
+import { NotificationService } from "#lib/server/services/notification-service.ts";
+import {
+  ValidationError,
+  logError,
+  BackendError,
+  InternalError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 // Register OpenAPI documentation for DELETE
 registerOpenAPIRoute("/tenants/{id}/notifications/{notificationId}", "DELETE", {
@@ -188,7 +192,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       notificationId,
     });
 
-    return json({
+    return Response.json({
       message: "Notification deleted successfully",
     });
   } catch (error) {
@@ -239,7 +243,7 @@ export const PUT: RequestHandler = async ({ params, locals }) => {
       notificationId,
     });
 
-    return json({
+    return Response.json({
       message: "Notification marked as read successfully",
     });
   } catch (error) {

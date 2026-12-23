@@ -1,16 +1,16 @@
 <script lang="ts">
+  import { m } from "#i18n/messages.js";
+  import { FormSplit } from "#lib/components/templates/form-split/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TTenantSettings } from "#lib/types/tenant.ts";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
-  import { FormSplit } from "$lib/components/templates/form-split";
-  import { Button } from "$lib/components/ui/button";
-  import { CheckboxWithLabel } from "$lib/components/ui/checkbox-with-label";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import * as Select from "$lib/components/ui/select";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TTenantSettings } from "$lib/types/tenant";
   import { ChevronRight } from "@lucide/svelte";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
@@ -60,7 +60,7 @@
 
 <Form.Root
   {enhance}
-  action={`${ROUTES.DASHBOARD.SETTINGS.MAIN}?/edit`}
+  action={`${resolve(ROUTES.DASHBOARD.SETTINGS.MAIN)}?/edit`}
   class="flex flex-col gap-10"
 >
   <Form.Field {form} name="id" class="hidden">

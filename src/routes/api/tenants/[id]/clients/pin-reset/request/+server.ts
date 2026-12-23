@@ -1,12 +1,11 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError, NotFoundError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ClientPinResetService } from "$lib/server/services/client-pin-reset-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { env } from "$env/dynamic/private";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ClientPinResetService } from "#lib/server/services/client-pin-reset-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { PUBLIC_APP_URL } from "$app/env/private";
 
 const logger = new UniversalLogger().setContext("ClientPinResetRequestAPI");
 
@@ -163,7 +162,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     );
 
     // Construct reset URL
-    const baseUrl = env.PUBLIC_APP_URL || "http://localhost:5173";
+    const baseUrl = PUBLIC_APP_URL || "http://localhost:5173";
     const resetUrl = `${baseUrl}/reset-pin/${token}`;
 
     logger.debug("PIN reset token created for email", {
@@ -183,28 +182,28 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       resetUrl,
     });
 
-    return json({
+    return Response.json({
       message: "PIN reset token created - provide reset URL to client",
       emailHash: validatedData.emailHash.slice(0, 8),
       resetUrl, // Return URL so staff can manually send it to client
     });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      logger.warn("Validation error in PIN reset request", { error: error });
-      return json({ error: "Invalid request data", details: error }, { status: 400 });
+      logger.warn("Validation error in PIN reset request", { error });
+      return Response.json({ error: "Invalid request data", details: error }, { status: 400 });
     }
 
     if (error instanceof NotFoundError) {
       logger.warn("Client or tenant not found for PIN reset", { tenantId });
-      return json({ error: error.message }, { status: 404 });
+      return Response.json({ error: error.message }, { status: 404 });
     }
 
     if (error instanceof ValidationError) {
       logger.warn("Validation error in PIN reset request", { error: error.message });
-      return json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: 400 });
     }
 
     logger.error("Unexpected error in PIN reset request", { error: String(error), tenantId });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

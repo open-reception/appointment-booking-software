@@ -1,17 +1,18 @@
 <script lang="ts">
-  import { replaceState } from "$app/navigation";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { Button } from "$lib/components/ui/button";
-  import { closeDialog, ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { calendarStore } from "$lib/stores/calendar";
-  import { channels as channelsStore } from "$lib/stores/channels";
-  import { sidebar } from "$lib/stores/sidebar";
-  import type { TAppointmentFilter, TCalendarMode } from "$lib/types/calendar";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { closeDialog, ResponsiveDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { calendarStore } from "#lib/stores/calendar.ts";
+  import { channels as channelsStore } from "#lib/stores/channels.ts";
+  import { sidebar } from "#lib/stores/sidebar.ts";
+  import type { TAppointmentFilter, TCalendarMode } from "#lib/types/calendar.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { getLocalTimeZone, today, type CalendarDate } from "@internationalized/date";
   import { SlidersHorizontal } from "@lucide/svelte";
   import { createQuery, useQueryClient } from "@tanstack/svelte-query";
@@ -62,7 +63,7 @@
           channels,
           history.state["sveltekit:states"].appointmentId,
           () => {
-            replaceState("", {});
+            goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
           },
         );
       }, 100);
@@ -91,7 +92,7 @@
           channels,
           history.state["sveltekit:states"].appointmentId,
           () => {
-            replaceState("", {});
+            goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
           },
         );
       }
@@ -102,7 +103,7 @@
     if (history.state["sveltekit:states"]?.date) {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { date, ...rest } = history.state["sveltekit:states"];
-      replaceState("", rest);
+      goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true, state: rest });
     }
   });
 
@@ -134,6 +135,7 @@
       bind:shownAgents
       bind:shownChannels
     />
+
     <CalendarScrollArea {hours} {scale} {shownAgents} bind:isCalendarScrollableRight>
       {#if view === "day"}
         <CalendarLegend day={selectedDate} isLoading={calendar === undefined} bind:scale />

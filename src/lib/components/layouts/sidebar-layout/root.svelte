@@ -1,11 +1,11 @@
 <script lang="ts">
-  import AppSidebar from "$lib/components/layouts/sidebar-layout/components/app-sidebar.svelte";
-  import * as Breadcrumb from "$lib/components/ui/breadcrumb";
-  import { HorizontalPagePadding, PageWithClaim } from "$lib/components/ui/page";
-  import { Separator } from "$lib/components/ui/separator";
-  import * as Sidebar from "$lib/components/ui/sidebar";
+  import AppSidebar from "#lib/components/layouts/sidebar-layout/components/app-sidebar.svelte";
+  import * as Breadcrumb from "#lib/components/ui/breadcrumb/index.ts";
+  import { HorizontalPagePadding, PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { Separator } from "#lib/components/ui/separator/index.ts";
+  import * as Sidebar from "#lib/components/ui/sidebar/index.ts";
   import type { HTMLAttributes } from "svelte/elements";
-  import { sidebar } from "$lib/stores/sidebar";
+  import { sidebar } from "#lib/stores/sidebar.ts";
   import type { Snippet } from "svelte";
   import Notifications from "./components/notifications.svelte";
 

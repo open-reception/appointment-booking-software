@@ -3,20 +3,20 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { RequestEvent } from "@sveltejs/kit";
 import { apiAuthHandle } from "./apiAuthHandle";
 
-vi.mock("$lib/server/auth/session-service", () => ({
+vi.mock("#lib/server/auth/session-service.ts", () => ({
   SessionService: {
     validateTokenWithDB: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/auth/authorization-service", () => ({
+vi.mock("#lib/server/auth/authorization-service.ts", () => ({
   AuthorizationService: {
     hasRole: vi.fn(),
     hasAnyRole: vi.fn(),
   },
 }));
 
-import { SessionService } from "$lib/server/auth/session-service";
+import { SessionService } from "#lib/server/auth/session-service.ts";
 
 function createEvent(path: string, opts?: { bearer?: string; cookieToken?: string }): RequestEvent {
   const headers = new Headers();

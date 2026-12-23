@@ -1,5 +1,4 @@
-import { json } from "@sveltejs/kit";
-import { AgentService } from "$lib/server/services/agent-service";
+import { AgentService } from "#lib/server/services/agent-service.ts";
 import {
   ValidationError,
   NotFoundError,
@@ -7,13 +6,13 @@ import {
   BackendError,
   InternalError,
   ConflictError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
-import { AppointmentService } from "$lib/server/services/appointment-service";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/agents/{agentId}", "GET", {
@@ -320,7 +319,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       agent,
     });
   } catch (error) {
@@ -365,7 +364,7 @@ export const PUT: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Agent updated successfully",
       agent: updatedAgent,
     });
@@ -418,7 +417,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Agent deleted successfully",
     });
   } catch (error) {

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect } from "vitest";
 import { AuthorizationService } from "../authorization-service";
-import { AuthenticationError, AuthorizationError } from "$lib/server/utils/errors";
+import { AuthenticationError, AuthorizationError } from "#lib/server/utils/errors.ts";
 import type { JWTPayload } from "jose";
 
 const mockGlobalAdmin: JWTPayload = {

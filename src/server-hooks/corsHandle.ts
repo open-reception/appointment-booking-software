@@ -1,4 +1,4 @@
-import { type Handle } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
 
 /**
  * SvelteKit server hook that handles CORS for OPTIONS preflight requests

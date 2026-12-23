@@ -1,10 +1,10 @@
-import { times } from "$lib/components/ui/slot-template/utils";
-import type { TAbsence } from "$lib/types/absence";
+import { times } from "#lib/components/ui/slot-template/utils.ts";
+import type { TAbsence } from "#lib/types/absence.ts";
 import {
   timeUTCToLocalWithoutOffset,
   toDisplayDateTime,
   toWeekdaysLabel,
-} from "$lib/utils/datetime";
+} from "#lib/utils/datetime.ts";
 import { getLocalTimeZone } from "@internationalized/date";
 
 export const renderAbsenceTimespan = (item: TAbsence) => {

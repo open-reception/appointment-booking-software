@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
-  import Button from "$lib/components/ui/button/button.svelte";
-  import { ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import { Text } from "$lib/components/ui/typography";
-  import { auth } from "$lib/stores/auth";
-  import { channels as channelsStore } from "$lib/stores/channels";
-  import type { TCalendarModeMove, TCalendarSlot } from "$lib/types/calendar";
-  import { utcToLocalWithoutDST } from "$lib/utils/datetime";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
+  import Button from "#lib/components/ui/button/button.svelte";
+  import { ResponsiveDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { channels as channelsStore } from "#lib/stores/channels.ts";
+  import type { TCalendarModeMove, TCalendarSlot } from "#lib/types/calendar.ts";
+  import { utcToLocalWithoutDST } from "#lib/utils/datetime.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { onMount } from "svelte";
   import { toast } from "svelte-sonner";
   import SelectAgent from "./add-appointment/SelectAgent.svelte";

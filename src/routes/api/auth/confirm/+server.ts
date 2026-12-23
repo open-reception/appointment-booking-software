@@ -1,10 +1,9 @@
-import { json } from "@sveltejs/kit";
-import { UserService } from "$lib/server/services/user-service";
-import { BackendError, InternalError, logError } from "$lib/server/utils/errors";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { BackendError, InternalError, logError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { generateRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { generateRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
 
 // Register OpenAPI documentation
 registerOpenAPIRoute("/auth/confirm", "POST", {
@@ -112,7 +111,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
         "Please save this recovery passphrase in a secure location. It will not be shown again.";
     }
 
-    return json(response, { status: 200 });
+    return Response.json(response, { status: 200 });
   } catch (error) {
     logError(log)("User confirmation error", error);
 

@@ -2,18 +2,17 @@
  * API Route: Dashboard User manages their own account
  */
 
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { UserService } from "$lib/server/services/user-service";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
 import {
   AuthenticationError,
   BackendError,
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 
 const requestSchema = z.object({
@@ -116,7 +115,7 @@ export const PUT: RequestHandler = async ({ request, locals }) => {
       userId: locals.user.id,
     });
 
-    return json({
+    return Response.json({
       name: user.name,
       language: user.language,
     });

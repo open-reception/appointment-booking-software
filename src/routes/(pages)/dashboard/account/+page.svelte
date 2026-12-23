@@ -1,13 +1,13 @@
 <script lang="ts">
+  import { m } from "#i18n/messages.js";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
+  import { GroupItem } from "#lib/components/ui/group-item/index.ts";
+  import * as Item from "#lib/components/ui/item/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { PageHeadline } from "$lib/components/templates/page-headline";
-  import { GroupItem } from "$lib/components/ui/group-item";
-  import * as Item from "$lib/components/ui/item";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
 </script>
 
 <SidebarLayout
@@ -29,7 +29,7 @@
       <!-- <GroupItem
         title={m["account.change-email.title"]()}
         description={m["account.change-email.description"]()}
-        href={resolve(ROUTES.DASHBOARD.ACCOUNT.CHANGE_EMAIL)}
+        href={resolve(resolve(ROUTES.DASHBOARD.ACCOUNT.CHANGE_EMAIL))}
       /> -->
       <GroupItem
         title={m["account.passkeys.title"]()}

@@ -1,37 +1,41 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RequestEvent } from "@sveltejs/kit";
-import { EMAIL_TYPE } from "$lib/const/email";
-import { AuthenticationError, AuthorizationError, ValidationError } from "$lib/server/utils/errors";
+import { EMAIL_TYPE } from "#lib/const/email.ts";
+import {
+  AuthenticationError,
+  AuthorizationError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import { POST } from "../+server";
 
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/tenant-admin-service", () => ({
+vi.mock("#lib/server/services/tenant-admin-service.ts", () => ({
   TenantAdminService: {
     getTenantById: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-vi.mock("$lib/server/openapi", () => ({ registerOpenAPIRoute: vi.fn() }));
+vi.mock("#lib/server/openapi.ts", () => ({ registerOpenAPIRoute: vi.fn() }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     setContext: vi.fn(() => ({ debug: vi.fn(), error: vi.fn() })),
   },
 }));
 
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 describe("Send Email API", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

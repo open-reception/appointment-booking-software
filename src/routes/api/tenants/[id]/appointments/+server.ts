@@ -1,10 +1,14 @@
-import { json } from "@sveltejs/kit";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/appointments", "GET", {
@@ -208,7 +212,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       appointments,
       meta: {
         count: appointments.length,

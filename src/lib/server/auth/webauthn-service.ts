@@ -1,11 +1,11 @@
-import { centralDb as db } from "$lib/server/db";
-import { userPasskey } from "$lib/server/db/central-schema";
+import { centralDb as db } from "#lib/server/db/index.ts";
+import { userPasskey } from "#lib/server/db/central-schema.ts";
 import { eq, desc, and, isNotNull } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
-import { UniversalLogger } from "$lib/logger";
+import { UniversalLogger } from "#lib/logger/index.ts";
 import { verifyAuthenticationResponse, verifyRegistrationResponse } from "@simplewebauthn/server";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
-import { dev } from "$app/environment";
+import { dev } from "$app/env";
 
 const logger = new UniversalLogger().setContext("WebAuthnService");
 

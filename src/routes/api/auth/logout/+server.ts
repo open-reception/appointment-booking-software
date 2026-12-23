@@ -1,8 +1,7 @@
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { SessionService } from "$lib/server/auth/session-service";
-import { UniversalLogger } from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { SessionService } from "#lib/server/auth/session-service.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
 
 const logger = new UniversalLogger().setContext("AuthLogoutAPI");
 
@@ -47,7 +46,7 @@ registerOpenAPIRoute("/auth/logout", "POST", {
 export const POST: RequestHandler = async ({ locals, cookies }) => {
   try {
     if (!locals.user) {
-      return json({ error: "Not authenticated" }, { status: 401 });
+      return Response.json({ error: "Not authenticated" }, { status: 401 });
     }
 
     // Delete the session from database
@@ -65,9 +64,9 @@ export const POST: RequestHandler = async ({ locals, cookies }) => {
 
     logger.info("Logout successful", { userId: locals.user.id });
 
-    return json({ message: "Logout successful" });
+    return Response.json({ message: "Logout successful" });
   } catch (error) {
     logger.error("Logout error:", { error: String(error) });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

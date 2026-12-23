@@ -1,5 +1,4 @@
-import { json } from "@sveltejs/kit";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   ValidationError,
   BackendError,
@@ -7,12 +6,12 @@ import {
   InternalError,
   logError,
   NotFoundError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 // Register OpenAPI documentation for PUT
 registerOpenAPIRoute("/tenants/{id}", "PUT", {
@@ -419,7 +418,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
       updateFields: Object.keys(body),
     });
 
-    return json({
+    return Response.json({
       message: "Tenant metadata updated successfully",
       tenant: {
         id: updatedTenant.id,
@@ -483,7 +482,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       tenant: {
         id: tenantData.id,
         createdAt: tenantData.createdAt,
@@ -542,7 +541,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Tenant deleted successfully",
       result,
     });

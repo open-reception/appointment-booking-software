@@ -1,6 +1,5 @@
-import { ERRORS } from "$lib/errors";
-import type { UniversalLogger } from "$lib/logger";
-import { json } from "@sveltejs/kit";
+import { ERRORS } from "#lib/errors.ts";
+import type { UniversalLogger } from "#lib/logger/index.ts";
 
 export const logError =
   (logger: UniversalLogger) =>
@@ -20,7 +19,8 @@ export class BackendError extends Error {
     super(message);
   }
 
-  public toJson = () => json({ error: this.message, message: this.message }, { status: this.code });
+  public toJson = () =>
+    Response.json({ error: this.message, message: this.message }, { status: this.code });
 }
 
 export class AuthorizationError extends BackendError {

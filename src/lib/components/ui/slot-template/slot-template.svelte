@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { Card } from "$lib/components/ui/card";
-  import * as Form from "$lib/components/ui/form";
-  import * as Select from "$lib/components/ui/select";
-  import type { TNewSlotTemplate, TSlotTemplate } from "$lib/types/channel";
-  import { cn } from "$lib/utils";
+  import { m } from "#i18n/messages.js";
+  import { Card } from "#lib/components/ui/card/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import type { TNewSlotTemplate, TSlotTemplate } from "#lib/types/channel.ts";
+  import { cn } from "#lib/utils.ts";
   import {
     timeLocalWithoutOffsetToUTC,
     timeUTCToLocalWithoutOffset,
     toWeekdaysLabel,
     weekdays,
-  } from "$lib/utils/datetime";
+  } from "#lib/utils/datetime.ts";
   import { Trash } from "@lucide/svelte/icons";
   import type { FsSuperForm } from "formsnap";
   import type { HTMLAttributes } from "svelte/elements";

@@ -1,17 +1,17 @@
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 import {
   EXISTING_CLIENT_BOOKING_SCOPE,
   consumeBookingAccessToken,
   verifyBookingAccessToken,
-} from "$lib/server/auth/booking-access-token";
+} from "#lib/server/auth/booking-access-token.ts";
 import {
   sendAppointmentCreatedEmail,
   sendAppointmentRequestEmail,
-} from "$lib/server/email/email-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { NotificationService } from "$lib/server/services/notification-service";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
+} from "#lib/server/email/email-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { NotificationService } from "#lib/server/services/notification-service.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   AuthenticationError,
   AuthorizationError,
@@ -19,9 +19,9 @@ import {
   InternalError,
   ValidationError,
   logError,
-} from "$lib/server/utils/errors";
-import type { AppointmentResponse } from "$lib/types/appointment";
-import { json, type RequestHandler } from "@sveltejs/kit";
+} from "#lib/server/utils/errors.ts";
+import type { AppointmentResponse } from "#lib/types/appointment.ts";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 
 const requestSchema = z.object({
@@ -356,12 +356,15 @@ export const POST: RequestHandler = async ({ request, params }) => {
       // Don't throw - email failure shouldn't fail the appointment creation
     }
     await consumeBookingAccessToken(tokenPayload);
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to add appointment to tunnel", error);
 
     if (error instanceof z.ZodError) {
-      return json({ error: "Invalid request data", details: error.issues }, { status: 400 });
+      return Response.json(
+        { error: "Invalid request data", details: error.issues },
+        { status: 400 },
+      );
     }
 
     if (error instanceof BackendError) {

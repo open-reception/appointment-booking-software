@@ -1,5 +1,5 @@
-import type { TNewSlotTemplate } from "$lib/types/channel";
-import { timeLocalWithoutOffsetToUTC } from "$lib/utils/datetime";
+import type { TNewSlotTemplate } from "#lib/types/channel.ts";
+import { timeLocalWithoutOffsetToUTC } from "#lib/utils/datetime.ts";
 
 export const DEFAULT_SLOT_TEMPLATE: TNewSlotTemplate = {
   weekdays: 31,

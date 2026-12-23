@@ -7,16 +7,23 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { getTenantDb, centralDb } from "$lib/server/db";
-import { clientAppointmentTunnel, clientTunnelStaffKeyShare } from "$lib/server/db/tenant-schema";
-import { user } from "$lib/server/db/central-schema";
+import { logger } from "#lib/logger/index.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { getTenantDb, centralDb } from "#lib/server/db/index.ts";
+import {
+  clientAppointmentTunnel,
+  clientTunnelStaffKeyShare,
+} from "#lib/server/db/tenant-schema.ts";
+import { user } from "#lib/server/db/central-schema.ts";
 import { and, eq } from "drizzle-orm";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 // Register OpenAPI documentation for POST
 registerOpenAPIRoute("/tenants/{id}/appointments/tunnels/add-staff-key-shares", "POST", {
@@ -267,7 +274,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 
       const wasAlreadyGranted = staffUser[0].confirmationState === "ACCESS_GRANTED";
 
-      return json({
+      return Response.json({
         success: true,
         message: wasAlreadyGranted
           ? "All key shares already exist"
@@ -305,7 +312,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
       skippedCount: duplicateKeyShares.length,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: `Successfully added ${result.length} key shares`,
       added: result.length,

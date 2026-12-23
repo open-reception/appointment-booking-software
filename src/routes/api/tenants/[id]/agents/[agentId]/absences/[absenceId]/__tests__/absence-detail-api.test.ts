@@ -4,13 +4,13 @@ import { GET, PUT, DELETE } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/server/services/agent-service", () => ({
+vi.mock("#lib/server/services/agent-service.ts", () => ({
   AgentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -19,8 +19,8 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-import { AgentService } from "$lib/server/services/agent-service";
-import { ValidationError, NotFoundError, ConflictError } from "$lib/server/utils/errors";
+import { AgentService } from "#lib/server/services/agent-service.ts";
+import { ValidationError, NotFoundError, ConflictError } from "#lib/server/utils/errors.ts";
 
 describe("Agent Absence Detail API Routes", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

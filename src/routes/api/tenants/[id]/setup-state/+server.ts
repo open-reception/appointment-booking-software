@@ -1,12 +1,16 @@
-import { json } from "@sveltejs/kit";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
 import { z } from "zod";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 const setupStateSchema = z.object({
   setupState: z.enum(["SETTINGS", "AGENTS", "CHANNELS", "STAFF", "READY"]),
@@ -122,7 +126,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
     const validation = setupStateSchema.safeParse(body);
     if (!validation.success) {
-      return json({ error: "Invalid setup state" }, { status: 400 });
+      return Response.json({ error: "Invalid setup state" }, { status: 400 });
     }
 
     const tenantService = await TenantAdminService.getTenantById(tenantId);
@@ -133,7 +137,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
       setupState: validation.data.setupState,
     });
 
-    return json({
+    return Response.json({
       message: "Tenant setup state updated successfully",
       tenant: updatedTenant,
     });

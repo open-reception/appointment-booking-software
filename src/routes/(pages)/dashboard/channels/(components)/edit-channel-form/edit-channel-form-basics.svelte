@@ -1,19 +1,20 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { LanguageTabs } from "$lib/components/ui/language-tabs";
-  import { Textarea } from "$lib/components/ui/textarea";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TChannelWithFullAgents } from "$lib/types/channel";
+  import { m } from "#i18n/messages.js";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { LanguageTabs } from "#lib/components/ui/language-tabs/index.ts";
+  import { Textarea } from "#lib/components/ui/textarea/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TChannelWithFullAgents } from "#lib/types/channel.ts";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { get } from "svelte/store";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
+  import { resolve } from "$app/paths";
 
   let { entity, done }: { entity: TChannelWithFullAgents; done: () => void } = $props();
   const tenantLocales = get(tenants).currentTenant?.languages ?? [];
@@ -52,7 +53,7 @@
   const { form: formData, enhance } = form;
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/edit`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/edit`}>
   <Form.Field {form} name="id" class="hidden">
     <Form.Control>
       {#snippet children({ props })}

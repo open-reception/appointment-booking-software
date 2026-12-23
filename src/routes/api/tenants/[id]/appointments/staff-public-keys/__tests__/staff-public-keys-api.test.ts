@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RequestEvent } from "@sveltejs/kit";
 import { GET } from "../+server";
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     info: vi.fn(),
     warn: vi.fn(),
@@ -12,7 +12,7 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-vi.mock("$lib/server/services/staff-crypto.service", () => ({
+vi.mock("#lib/server/services/staff-crypto.service.ts", () => ({
   StaffCryptoService: vi.fn(function () {
     return {
       getStaffPublicKeys: vi.fn(),
@@ -20,12 +20,12 @@ vi.mock("$lib/server/services/staff-crypto.service", () => ({
   }),
 }));
 
-vi.mock("$lib/server/auth/booking-access-token", () => ({
+vi.mock("#lib/server/auth/booking-access-token.ts", () => ({
   verifyBookingAccessToken: vi.fn(),
 }));
 
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
-import { verifyBookingAccessToken } from "$lib/server/auth/booking-access-token";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
+import { verifyBookingAccessToken } from "#lib/server/auth/booking-access-token.ts";
 
 describe("Staff Public Keys API", () => {
   const tenantId = "123e4567-e89b-12d3-a456-426614174000";

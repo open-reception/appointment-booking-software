@@ -1,23 +1,24 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import { FormSplit } from "$lib/components/templates/form-split";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { InputCroppedImageBlob } from "$lib/components/ui/input-cropped-image-blob";
-  import { LanguageTabs } from "$lib/components/ui/language-tabs";
-  import * as Select from "$lib/components/ui/select";
-  import { Textarea } from "$lib/components/ui/textarea";
-  import { supportedLocales, translatedLocales } from "$lib/const/locales";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TTenantSettings } from "$lib/types/tenant";
+  import { m } from "#i18n/messages.js";
+  import { FormSplit } from "#lib/components/templates/form-split/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { InputCroppedImageBlob } from "#lib/components/ui/input-cropped-image-blob/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { LanguageTabs } from "#lib/components/ui/language-tabs/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { Textarea } from "#lib/components/ui/textarea/index.ts";
+  import { supportedLocales, translatedLocales } from "#lib/const/locales.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TTenantSettings } from "#lib/types/tenant.ts";
+  import { resolve } from "$app/paths";
   import DefaultOrgIcon from "@lucide/svelte/icons/landmark";
+  import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from "./schema";
-  import { untrack } from "svelte";
 
   let { entity }: { entity: TTenantSettings } = $props();
 
@@ -64,7 +65,7 @@
 
 <Form.Root
   {enhance}
-  action={`${ROUTES.DASHBOARD.SETTINGS.MAIN}?/edit`}
+  action={`${resolve(ROUTES.DASHBOARD.SETTINGS.MAIN)}?/edit`}
   class="flex flex-col gap-10"
 >
   <Form.Field {form} name="id" class="hidden">
@@ -180,9 +181,9 @@
                 <Textarea {...props} bind:value={$formData.descriptions[locale]} maxlength={200} />
               {/snippet}
             </Form.Control>
-            <Form.Description
-              >{m["settings.general.branding.descriptions.description"]()}</Form.Description
-            >
+            <Form.Description>
+              {m["settings.general.branding.descriptions.description"]()}
+            </Form.Description>
             <Form.FieldErrors />
           </Form.Field>
         {/snippet}

@@ -1,8 +1,7 @@
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { SessionService } from "$lib/server/auth/session-service";
-import { UniversalLogger } from "$lib/logger";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { SessionService } from "#lib/server/auth/session-service.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
 
 const logger = new UniversalLogger().setContext("AuthSessionsAPI");
 
@@ -115,7 +114,7 @@ registerOpenAPIRoute("/auth/sessions", "DELETE", {
 export const GET: RequestHandler = async ({ locals }) => {
   try {
     if (!locals.user) {
-      return json({ error: "Not authenticated" }, { status: 401 });
+      return Response.json({ error: "Not authenticated" }, { status: 401 });
     }
 
     // Get all active sessions for the user from database
@@ -139,17 +138,17 @@ export const GET: RequestHandler = async ({ locals }) => {
       sessionCount: sessions.length,
     });
 
-    return json({ sessions });
+    return Response.json({ sessions });
   } catch (error) {
     logger.error("Get sessions error:", { error: String(error) });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };
 
 export const DELETE: RequestHandler = async ({ locals, cookies }) => {
   try {
     if (!locals.user) {
-      return json({ error: "Not authenticated" }, { status: 401 });
+      return Response.json({ error: "Not authenticated" }, { status: 401 });
     }
 
     // Logout all sessions for the user
@@ -165,9 +164,9 @@ export const DELETE: RequestHandler = async ({ locals, cookies }) => {
 
     logger.info("All sessions logged out", { userId: locals.user.id });
 
-    return json({ message: "Logged out successfully" });
+    return Response.json({ message: "Logged out successfully" });
   } catch (error) {
     logger.error("Logout all sessions error:", { error: String(error) });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

@@ -1,22 +1,22 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
-import { getTenantDb } from "$lib/server/db";
-import { clientAppointmentTunnel } from "$lib/server/db/tenant-schema";
-import type { ChallengeVerificationResponse } from "$lib/types/appointment";
+import { logger } from "#lib/logger/index.ts";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { clientAppointmentTunnel } from "#lib/server/db/tenant-schema.ts";
+import type { ChallengeVerificationResponse } from "#lib/types/appointment.ts";
 import { eq } from "drizzle-orm";
 import { timingSafeEqual } from "crypto";
-import { challengeStore } from "$lib/server/services/challenge-store";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
 import {
   BackendError,
   InternalError,
   logError,
   NotFoundError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
-import { generateBookingAccessToken } from "$lib/server/auth/booking-access-token";
+} from "#lib/server/utils/errors.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
+import { generateBookingAccessToken } from "#lib/server/auth/booking-access-token.ts";
 
 const requestSchema = z.object({
   challengeId: z.string(),
@@ -223,7 +223,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       tunnelId: tunnel.id,
     });
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to verify challenge", error);
 

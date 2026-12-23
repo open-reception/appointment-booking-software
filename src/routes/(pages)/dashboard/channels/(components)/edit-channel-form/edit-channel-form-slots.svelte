@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import { FormSplit } from "$lib/components/templates/form-split";
-  import * as Alert from "$lib/components/ui/alert";
-  import { Button } from "$lib/components/ui/button";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import { SlotTemplate } from "$lib/components/ui/slot-template";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { channels } from "$lib/stores/channels";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TChannelWithFullAgents, TSlotTemplate } from "$lib/types/channel";
+  import { m } from "#i18n/messages.js";
+  import { FormSplit } from "#lib/components/templates/form-split/index.ts";
+  import * as Alert from "#lib/components/ui/alert/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { SlotTemplate } from "#lib/components/ui/slot-template/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { channels } from "#lib/stores/channels.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TChannelWithFullAgents, TSlotTemplate } from "#lib/types/channel.ts";
   import { TriangleAlert } from "@lucide/svelte";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
@@ -18,6 +18,7 @@
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
   import { DEFAULT_SLOT_TEMPLATE } from "../utils";
+  import { resolve } from "$app/paths";
 
   let { entity }: { entity: TChannelWithFullAgents } = $props();
 
@@ -64,7 +65,7 @@
   };
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/edit`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/edit`}>
   <Form.Field {form} name="id" class="hidden">
     <Form.Control>
       {#snippet children({ props })}

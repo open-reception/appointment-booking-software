@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Text } from "$lib/components/ui/typography";
-  import { languageSwitchLocales } from "$lib/const/locales";
-  import { toDisplayDateTime } from "$lib/utils/datetime";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { languageSwitchLocales } from "#lib/const/locales.ts";
+  import { toDisplayDateTime } from "#lib/utils/datetime.ts";
   import { Calendar, Languages, Mail, Phone, Split, User, UserStar } from "@lucide/svelte";
   import type { AppointmentDetailItems } from ".";
   import CopyButton from "./copy-button.svelte";

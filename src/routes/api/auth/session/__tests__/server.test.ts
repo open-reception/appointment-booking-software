@@ -2,10 +2,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { GET } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
-import { mockCookies } from "$lib/tests/const";
+import { mockCookies } from "#lib/tests/const.ts";
 
 // Mock the logger
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   UniversalLogger: class {
     setContext = vi.fn(() => this);
     warn = vi.fn();
@@ -16,7 +16,7 @@ vi.mock("$lib/logger", () => ({
 }));
 
 // Mock OpenAPI registration
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 

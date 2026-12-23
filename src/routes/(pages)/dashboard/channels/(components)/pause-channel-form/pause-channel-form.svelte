@@ -1,20 +1,21 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import { Checkbox } from "$lib/components/ui/checkbox";
-  import * as Form from "$lib/components/ui/form";
-  import { InlineCode } from "$lib/components/ui/inline-code";
-  import { Input } from "$lib/components/ui/input";
-  import { TranslationWithComponent } from "$lib/components/ui/translation-with-component";
-  import { Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import type { TChannelWithFullAgents } from "$lib/types/channel";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { InlineCode } from "#lib/components/ui/inline-code/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { TranslationWithComponent } from "#lib/components/ui/translation-with-component/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import type { TChannelWithFullAgents } from "#lib/types/channel.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
+  import { resolve } from "$app/paths";
 
   let { entity, done }: { entity: TChannelWithFullAgents; done: () => void } = $props();
 
@@ -45,7 +46,7 @@
   const { form: formData, enhance } = form;
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/pause`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/pause`}>
   <Text style="sm" class="text-muted-foreground -mt-2 font-normal">
     <TranslationWithComponent
       translation={$formData.pause

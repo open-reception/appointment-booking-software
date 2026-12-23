@@ -1,15 +1,15 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { Button } from "$lib/components/ui/button";
-  import { HorizontalPagePadding } from "$lib/components/ui/page";
-  import { Separator } from "$lib/components/ui/separator";
+  import { m } from "#i18n/messages.js";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { HorizontalPagePadding } from "#lib/components/ui/page/index.ts";
+  import { Separator } from "#lib/components/ui/separator/index.ts";
   import AppointmentList from "./(components)/appointment-list.svelte";
-  import { Headline } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
-  import { publicStore } from "$lib/stores/public";
+  import { Headline } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { publicStore } from "#lib/stores/public.ts";
 
   const logout = () => {
     $publicStore.crypto?.logoutClient();

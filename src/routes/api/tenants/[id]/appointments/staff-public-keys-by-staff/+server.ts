@@ -1,9 +1,14 @@
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { type RequestHandler } from "@sveltejs/kit";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/appointments/staff-public-keys-by-staff", "GET", {
@@ -112,7 +117,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       staffCount: staffPublicKeys.length,
     });
 
-    return json({ staffPublicKeys });
+    return Response.json({ staffPublicKeys });
   } catch (error) {
     logError(logger)("Failed to fetch staff public keys", error);
     if (error instanceof BackendError) {

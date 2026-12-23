@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.js";
   import type { HTMLAttributes } from "svelte/elements";
   import { useSidebar } from "./context.svelte.js";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
 
   let {
     ref = $bindable(null),

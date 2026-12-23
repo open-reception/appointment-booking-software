@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { Button } from "$lib/components/ui/button";
-  import { AppointmentCard, SideBySide } from "$lib/components/ui/public";
-  import { Skeleton } from "$lib/components/ui/skeleton";
-  import { ROUTES } from "$lib/const/routes";
-  import { publicStore } from "$lib/stores/public.js";
-  import type { TChannel } from "$lib/types/channel";
+  import { m } from "#i18n/messages.js";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { AppointmentCard, SideBySide } from "#lib/components/ui/public/index.ts";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { publicStore } from "#lib/stores/public.js";
+  import type { TChannel } from "#lib/types/channel.ts";
+  import { resolve } from "$app/paths";
   import { CircleX } from "@lucide/svelte/icons";
   import { AddPersonalDataForm } from "./(components)/add-personal-data-form";
   import AuthTabs from "./(components)/auth/auth-tabs.svelte";
@@ -96,7 +97,7 @@
           />
         </CenteredCard.Main>
         <CenteredCard.Action>
-          <Button size="lg" class="w-full" href={ROUTES.LOGIN}>
+          <Button size="lg" class="w-full" href={resolve(ROUTES.LOGIN)}>
             {m["login.action"]()}
           </Button>
         </CenteredCard.Action>
@@ -112,7 +113,7 @@
         />
       </CenteredCard.Main>
       <CenteredCard.Action>
-        <Button size="lg" class="w-full" href={ROUTES.LOGIN}>
+        <Button size="lg" class="w-full" href={resolve(ROUTES.LOGIN)}>
           {m["login.action"]()}
         </Button>
       </CenteredCard.Action>

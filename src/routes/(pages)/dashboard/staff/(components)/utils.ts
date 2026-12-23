@@ -1,6 +1,6 @@
-import { m } from "$i18n/messages";
-import type { ClientTunnelResponse } from "$lib/server/services/appointment-service";
-import type { TStaff } from "$lib/types/users";
+import { m } from "#i18n/messages.js";
+import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
+import type { TStaff } from "#lib/types/users.ts";
 
 export const roles = [
   { label: m["staff.roles.STAFF"](), value: "STAFF" },

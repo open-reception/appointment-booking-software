@@ -1,15 +1,15 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
-  import type { AppointmentData } from "$lib/client/appointment-crypto";
-  import { Button, type ButtonProps } from "$lib/components/ui/button";
-  import { Text } from "$lib/components/ui/typography";
-  import { type SelectAppointmentProgress } from "$lib/server/db/tenant-schema";
-  import { auth } from "$lib/stores/auth";
-  import { calendarStore } from "$lib/stores/calendar";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
-  import { type TCalendarItem } from "$lib/types/calendar";
-  import { cn } from "$lib/utils";
+  import { m } from "#i18n/messages.js";
+  import type { AppointmentData } from "#lib/client/appointment-crypto.ts";
+  import { Button, type ButtonProps } from "#lib/components/ui/button/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { type SelectAppointmentProgress } from "#lib/server/db/tenant-schema.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { calendarStore } from "#lib/stores/calendar.ts";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+  import { type TCalendarItem } from "#lib/types/calendar.ts";
+  import { cn } from "#lib/utils.ts";
   import Loader2Icon from "@lucide/svelte/icons/loader-2";
   import AppointmentProgressIcon from "./AppointmentProgressIcon.svelte";
   import { isShowingAppointmentProgress } from "./utils";

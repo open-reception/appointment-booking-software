@@ -1,5 +1,5 @@
-import type { appointmentStatusEnum } from "$lib/server/db/tenant-schema";
-import type { AppointmentStatus } from "$lib/types/calendar";
+import type { appointmentStatusEnum } from "#lib/server/db/tenant-schema.ts";
+import type { AppointmentStatus } from "#lib/types/calendar.ts";
 
 type BeStatusType = (typeof appointmentStatusEnum.enumValues)[number];
 

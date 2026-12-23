@@ -3,14 +3,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { GET } from "./+server.js";
 
 // Mock the database module
-vi.mock("$lib/server/db", () => ({
+vi.mock("#lib/server/db/index.ts", () => ({
   db: {
     execute: vi.fn(),
   },
 }));
 
 // Mock the OpenAPI registration
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
@@ -36,7 +36,7 @@ describe("/api/health/services", () => {
   });
 
   it("should return healthy status when database connection succeeds", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
     const os = (await import("os")).default;
 
     // Mock successful database connection
@@ -58,7 +58,7 @@ describe("/api/health/services", () => {
   });
 
   it("should return unhealthy database status when connection fails", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
     const os = (await import("os")).default;
 
     // Mock failed database connection
@@ -80,7 +80,7 @@ describe("/api/health/services", () => {
   });
 
   it("should calculate memory in MB correctly", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
     const os = (await import("os")).default;
 
     vi.mocked(db.execute).mockResolvedValue([] as any);
@@ -96,7 +96,7 @@ describe("/api/health/services", () => {
   });
 
   it("should round load average to 2 decimal places", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
     const os = (await import("os")).default;
 
     vi.mocked(db.execute).mockResolvedValue([] as any);
@@ -112,7 +112,7 @@ describe("/api/health/services", () => {
   });
 
   it("should always return core as true", async () => {
-    const { db } = await import("$lib/server/db");
+    const { db } = await import("#lib/server/db/index.ts");
     const os = (await import("os")).default;
 
     vi.mocked(db.execute).mockRejectedValue(new Error("Database error"));

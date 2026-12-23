@@ -1,5 +1,5 @@
-import logger from "$lib/logger";
-import type { TStaffKeyShare } from "$lib/types/staff";
+import logger from "#lib/logger/index.ts";
+import type { TStaffKeyShare } from "#lib/types/staff.ts";
 
 export const getStaffKeyShares = async (
   tenantId: string,

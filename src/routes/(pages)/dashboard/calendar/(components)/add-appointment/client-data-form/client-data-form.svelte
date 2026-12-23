@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import { CheckboxWithLabel } from "$lib/components/ui/checkbox-with-label";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
-  import * as Select from "$lib/components/ui/select";
-  import { languageSwitchLocales } from "$lib/const/locales";
-  import { tenants } from "$lib/stores/tenants";
-  import { getDefaultAppointmentLocale } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { languageSwitchLocales } from "#lib/const/locales.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { getDefaultAppointmentLocale } from "#lib/utils/localizations.ts";
   import { get } from "svelte/store";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";

@@ -11,12 +11,11 @@
  * - This ensures only properly authenticated users can access their key shards
  */
 
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import { logger } from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import { logger } from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import {
   BackendError,
   ValidationError,
@@ -24,8 +23,8 @@ import {
   NotFoundError,
   InternalError,
   logError,
-} from "$lib/server/utils/errors";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+} from "#lib/server/utils/errors.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/staff/{staffId}/key-shard", "GET", {
@@ -217,7 +216,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       passkeyId: staffCrypto.passkeyId,
     });
 
-    return json({
+    return Response.json({
       publicKey: staffCrypto.publicKey,
       privateKeyShare: staffCrypto.privateKeyShare,
       passkeyId: staffCrypto.passkeyId,

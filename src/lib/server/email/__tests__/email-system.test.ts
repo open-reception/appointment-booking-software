@@ -1,18 +1,17 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-// Mock environment variables
-vi.mock("$env/dynamic/private", () => ({
-  env: {
-    SMTP_HOST: "smtp.test.com",
-    SMTP_PORT: "587",
-    SMTP_SECURE: "false",
-    SMTP_USER: "test@example.com",
-    SMTP_PASS: "test-password",
-    SMTP_FROM_NAME: "Test App",
-    SMTP_FROM_EMAIL: "noreply@test.com",
-    DATABASE_URL: "postgresql://test:test@localhost:5432/test",
-  },
+vi.mock("$app/env/private", () => ({
+  SMTP_HOST: "smtp.test.com",
+  SMTP_PORT: "587",
+  SMTP_SECURE: "false",
+  SMTP_USER: "test@example.com",
+  SMTP_PASS: "test-password",
+  SMTP_FROM_EMAIL: "noreply@test.com",
 }));
+
+vi.mock("../../db/tenant-service", () => ({ TenantService: vi.fn() }));
+vi.mock("../../services/agent-service", () => ({ AgentService: vi.fn() }));
+vi.mock("../../services/channel-service", () => ({ ChannelService: vi.fn() }));
 
 // Mock nodemailer
 const mockSendMail = vi.fn();
@@ -46,6 +45,7 @@ const mockCreateTransporter = vi.mocked(nodemailer.createTransport);
 describe("Email System", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockReadFile.mockReset();
     mockSendMail.mockResolvedValue({ messageId: "test-message-id" });
     mockVerify.mockResolvedValue(true);
   });
@@ -81,6 +81,7 @@ describe("Email System", () => {
         subject: "Test Subject",
         html: "<h1>Test HTML</h1>",
         text: "Test Text",
+        attachments: undefined,
       });
     });
 
@@ -306,6 +307,7 @@ describe("Email System", () => {
         subject: "Willkommen bei Open Reception",
         html: "<h1>Willkommen Max Mustermann</h1>",
         text: "Willkommen Max Mustermann",
+        attachments: undefined,
       });
     });
 
@@ -374,6 +376,7 @@ describe("Email System", () => {
         subject: "Welcome to Open Reception",
         html: "<h1>Welcome John Doe</h1>",
         text: "Welcome John Doe",
+        attachments: undefined,
       });
     });
 
@@ -442,13 +445,6 @@ describe("Email System", () => {
     });
 
     it("should send confirmation email in German", async () => {
-      const mockHtml =
-        "<h1>Bestätigungscode: {{confirmationCode}}</h1><p>Gültig für {{expirationMinutes}} Minuten</p>";
-      const mockText =
-        "Bestätigungscode: {{confirmationCode}} - Gültig für {{expirationMinutes}} Minuten";
-
-      mockReadFile.mockResolvedValueOnce(mockHtml).mockResolvedValueOnce(mockText);
-
       const staffUser = {
         id: "test-id",
         hashKey: "test-hash",
@@ -484,17 +480,15 @@ describe("Email System", () => {
         new URL("https://example.com"),
       );
 
-      expect(mockSendMail).toHaveBeenCalled();
+      expect(mockSendMail).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: { name: "Max Mustermann", address: "test@example.com" },
+          html: expect.stringContaining("https://example.com/confirm/ABC123"),
+        }),
+      );
     });
 
     it("should send confirmation email in English", async () => {
-      const mockHtml =
-        "<h1>Confirmation code: {{confirmationCode}}</h1><p>Valid for {{expirationMinutes}} minutes</p>";
-      const mockText =
-        "Confirmation code: {{confirmationCode}} - Valid for {{expirationMinutes}} minutes";
-
-      mockReadFile.mockResolvedValueOnce(mockHtml).mockResolvedValueOnce(mockText);
-
       const staffUser = {
         id: "test-id",
         hashKey: "test-hash",
@@ -530,7 +524,12 @@ describe("Email System", () => {
         new URL("https://example.com"),
       );
 
-      expect(mockSendMail).toHaveBeenCalled();
+      expect(mockSendMail).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: { name: "John Doe", address: "test@example.com" },
+          html: expect.stringContaining("https://example.com/confirm/XYZ789"),
+        }),
+      );
     });
 
     it("should handle confirmation template rendering", async () => {
@@ -566,8 +565,8 @@ describe("Email System", () => {
         expirationMinutes: 15,
       });
 
-      expect(result.html).toBe("<h1>Bestätigungscode: TEST123</h1><p>Gültig für 15 Minuten</p>");
-      expect(result.text).toBe("Bestätigungscode: TEST123 - Gültig für 15 Minuten");
+      expect(result.html).toBe("Code: TEST123");
+      expect(result.text).toBe("Code: TEST123");
     });
   });
 });

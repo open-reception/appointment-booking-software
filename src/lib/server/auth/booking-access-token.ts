@@ -1,8 +1,8 @@
 import { SignJWT, jwtVerify } from "jose";
 import { randomUUID } from "node:crypto";
-import { env } from "$env/dynamic/private";
-import { UniversalLogger } from "$lib/logger";
-import { bookingAccessTokenStore } from "$lib/server/services/booking-access-token-store";
+import { MANAGEMENT_DOMAIN, JWT_SECRET as JWT_SECRET_ENV } from "$app/env/private";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { bookingAccessTokenStore } from "#lib/server/services/booking-access-token-store.ts";
 
 const logger = new UniversalLogger().setContext("BookingAccessToken");
 
@@ -14,15 +14,15 @@ export type BookingAccessScope =
   | typeof EXISTING_CLIENT_BOOKING_SCOPE
   | typeof NEW_CLIENT_BOOTSTRAP_SCOPE;
 
-if (!process.env.BUILDING && !env.MANAGEMENT_DOMAIN) {
+if (!process.env.BUILDING && !MANAGEMENT_DOMAIN) {
   throw new Error("Mandatory ENV variable MANAGEMENT_DOMAIN is missing!");
 }
 
-if (!process.env.BUILDING && !env.JWT_SECRET) {
+if (!process.env.BUILDING && !JWT_SECRET_ENV) {
   throw new Error("Mandatory ENV variable JWT_SECRET is missing!");
 }
 
-const JWT_SECRET = new TextEncoder().encode(env.JWT_SECRET as string);
+const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_ENV as string);
 
 export interface BookingAccessTokenPayload {
   tenantId: string;

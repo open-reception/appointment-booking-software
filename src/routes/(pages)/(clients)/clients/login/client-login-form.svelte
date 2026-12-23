@@ -1,15 +1,15 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
-  import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
-  import * as Form from "$lib/components/ui/form";
-  import type { EventReporter } from "$lib/components/ui/form/form-root.svelte";
-  import { Input } from "$lib/components/ui/input";
-  import InputOtpCustomized from "$lib/components/ui/input-top-customized/input-otp-customized.svelte";
-  import { ROUTES } from "$lib/const/routes";
-  import { pinThrottleStore } from "$lib/stores/pin-throttle";
-  import { publicStore } from "$lib/stores/public";
+  import { m } from "#i18n/messages.js";
+  import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import InputOtpCustomized from "#lib/components/ui/input-top-customized/input-otp-customized.svelte";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { pinThrottleStore } from "#lib/stores/pin-throttle.ts";
+  import { publicStore } from "#lib/stores/public.ts";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";

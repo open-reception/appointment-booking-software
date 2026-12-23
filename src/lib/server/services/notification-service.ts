@@ -5,9 +5,9 @@ import {
   notificationTypes,
   type NotificationType,
 } from "../db/tenant-schema";
-import { user } from "$lib/server/db/central-schema";
+import { user } from "#lib/server/db/central-schema.ts";
 import { eq, and, desc, inArray } from "drizzle-orm";
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 import { z } from "zod";
 import { ValidationError, NotFoundError } from "../utils/errors";
 import { sendNotificationEmail } from "../email/email-service";

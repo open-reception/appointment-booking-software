@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import type { Locale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import type { Locale } from "#i18n/runtime.js";
   import type { Snippet } from "svelte";
 
   let { children, href, locale }: { children: Snippet; href: string; locale?: Locale } = $props();

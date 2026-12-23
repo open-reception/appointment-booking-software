@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { Headline, Text } from "$lib/components/ui/typography";
+  import { m } from "#i18n/messages.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
   import { ChevronLeft } from "@lucide/svelte";
   import type { Snippet } from "svelte";
 

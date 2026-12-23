@@ -1,14 +1,14 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { m } from "$i18n/messages.js";
-  import * as Form from "$lib/components/ui/form";
-  import type { EventReporter } from "$lib/components/ui/form/form-root.svelte";
-  import { Input } from "$lib/components/ui/input";
-  import { Label } from "$lib/components/ui/label";
-  import { Passkey } from "$lib/components/ui/passkey";
-  import type { PasskeyState } from "$lib/components/ui/passkey/state.svelte";
-  import { ROUTES } from "$lib/const/routes";
-  import logger from "$lib/logger";
+  import { m } from "#i18n/messages.js";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Passkey } from "#lib/components/ui/passkey/index.ts";
+  import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import logger from "#lib/logger/index.ts";
   import { toast } from "svelte-sonner";
   import { writable, type Writable } from "svelte/store";
   import { type Infer, type SuperValidated } from "sveltekit-superforms";
@@ -16,9 +16,9 @@
   import { superForm } from "sveltekit-superforms/client";
   import { formSchema, type FormSchema } from "./schema";
   import { onMount } from "svelte";
-  import { UnifiedAppointmentCrypto } from "$lib/client/appointment-crypto";
+  import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
   import { resolve } from "$app/paths";
-  import { getPasskeyFormData } from "$lib/utils/passkey";
+  import { getPasskeyFormData } from "#lib/utils/passkey.ts";
 
   let {
     data,

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
-  import { Button } from "$lib/components/ui/button";
-  import * as Calendar from "$lib/components/ui/calendar";
-  import Day from "$lib/components/ui/calendar-custom/day.svelte";
-  import * as Sidebar from "$lib/components/ui/sidebar";
-  import { auth } from "$lib/stores/auth";
-  import type { TAppointmentFilter } from "$lib/types/calendar";
+  import { browser } from "$app/env";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Calendar from "#lib/components/ui/calendar/index.ts";
+  import Day from "#lib/components/ui/calendar-custom/day.svelte";
+  import * as Sidebar from "#lib/components/ui/sidebar/index.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import type { TAppointmentFilter } from "#lib/types/calendar.ts";
   import {
     getLocalTimeZone,
     today,
@@ -19,7 +19,7 @@
   import { type ComponentProps } from "svelte";
   import type { OnChangeFn } from "vaul-svelte";
   import { calendarMonthQuery } from "./queries";
-  import { cn } from "$lib/utils";
+  import { cn } from "#lib/utils.ts";
 
   let {
     selectedDate = $bindable(),

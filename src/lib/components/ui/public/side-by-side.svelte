@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { HorizontalPagePadding } from "$lib/components/ui/page";
-  import { cn } from "$lib/utils";
-  import * as Card from "$lib/components/ui/card";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { HorizontalPagePadding } from "#lib/components/ui/page/index.ts";
+  import { cn } from "#lib/utils.ts";
+  import * as Card from "#lib/components/ui/card/index.ts";
   import type { HTMLAttributes } from "svelte/elements";
 
   let { children, ...restProps }: HTMLAttributes<HTMLDivElement> & {} = $props();

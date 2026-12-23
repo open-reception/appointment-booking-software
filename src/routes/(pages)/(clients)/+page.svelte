@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { Button } from "$lib/components/ui/button";
-  import { LocalizedText } from "$lib/components/ui/public/index.js";
-  import { Skeleton } from "$lib/components/ui/skeleton/index";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
+  import { m } from "#i18n/messages.js";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { LocalizedText } from "#lib/components/ui/public/index.js";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { resolve } from "$app/paths";
   import { Globe } from "@lucide/svelte";
 
   const { data } = $props();
@@ -81,12 +82,12 @@
       <Skeleton class="h-10 w-full" />
     {:then tenant}
       {#if tenant?.setupState === "READY"}
-        <Button size="lg" class="w-full" href={ROUTES.BOOK_APPOINTMENT}>
+        <Button size="lg" class="w-full" href={resolve(ROUTES.BOOK_APPOINTMENT, { id: "" })}>
           {m["public.bookAppointment"]()}
         </Button>
       {:else}
         <div class="flex flex-col items-center gap-2 text-center">
-          <Button size="lg" class="w-full" href={ROUTES.LOGIN}>
+          <Button size="lg" class="w-full" href={resolve(ROUTES.LOGIN)}>
             {m["login.action"]()}
           </Button>
         </div>

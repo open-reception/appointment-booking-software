@@ -7,12 +7,16 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
-import { logger } from "$lib/logger";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { StaffService } from "$lib/server/services/staff-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { logger } from "#lib/logger/index.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { StaffService } from "#lib/server/services/staff-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/staff/{staffId}/public-key", "GET", {
@@ -118,7 +122,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       hasPublicKey: !!result.publicKey,
     });
 
-    return json(result);
+    return Response.json(result);
   } catch (error) {
     logError(log)("Error fetching staff public key", error, locals.user?.id, tenantId);
 

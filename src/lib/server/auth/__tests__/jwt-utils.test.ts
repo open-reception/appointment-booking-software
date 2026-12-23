@@ -7,7 +7,7 @@ import {
   generateTokens,
   isTokenExpired,
 } from "../jwt-utils";
-import type { SelectUser } from "$lib/server/db/central-schema";
+import type { SelectUser } from "#lib/server/db/central-schema.ts";
 
 const mockUser: SelectUser = {
   id: "test-user-id",

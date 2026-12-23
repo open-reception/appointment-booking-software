@@ -1,11 +1,15 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
-import { logger } from "$lib/logger";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
-import { ERRORS } from "$lib/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { StaffService } from "$lib/server/services/staff-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { logger } from "#lib/logger/index.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { StaffService } from "#lib/server/services/staff-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/staff", "GET", {
@@ -125,7 +129,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 
     const filteredStaff = staff.filter((member) => member.role !== "GLOBAL_ADMIN");
 
-    return json({ staff: filteredStaff });
+    return Response.json({ staff: filteredStaff });
   } catch (error) {
     logError(log)("Error fetching staff data", error, locals.user?.id, params.id);
 

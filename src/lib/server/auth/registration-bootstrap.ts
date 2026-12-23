@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify, type JWTPayload } from "jose";
-import { env } from "$env/dynamic/private";
-import { UniversalLogger } from "$lib/logger";
-import { normalizeEmail } from "$lib/utils";
+import { JWT_SECRET } from "$app/env/private";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { normalizeEmail } from "#lib/utils.ts";
 
 const logger = new UniversalLogger().setContext("RegistrationBootstrap");
 
@@ -15,12 +15,12 @@ type RegistrationBootstrapPayload = {
 };
 
 const getJwtSecret = (): Uint8Array | null => {
-  if (!env.JWT_SECRET) {
+  if (!JWT_SECRET) {
     logger.error("JWT_SECRET missing while handling registration bootstrap token");
     return null;
   }
 
-  return new TextEncoder().encode(env.JWT_SECRET);
+  return new TextEncoder().encode(JWT_SECRET);
 };
 
 export async function generateRegistrationBootstrapToken(input: {

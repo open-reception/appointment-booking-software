@@ -3,18 +3,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 
 // Mock dependencies
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 describe("POST /api/tenants/[id]/clients/exists", () => {
   const tenantId = "12345678-1234-4234-8234-123456789012";

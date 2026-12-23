@@ -22,7 +22,7 @@ vi.mock("@sveltejs/kit", async () => {
 });
 
 // Mock the auth service
-vi.mock("$lib/server/auth/auth-service", () => ({
+vi.mock("#lib/server/auth/auth-service", () => ({
   AuthService: {
     validateSession: vi.fn(),
     refreshSession: vi.fn(),
@@ -30,7 +30,7 @@ vi.mock("$lib/server/auth/auth-service", () => ({
 }));
 
 // Mock the session service
-vi.mock("$lib/server/auth/session-service", () => ({
+vi.mock("#lib/server/auth/session-service.ts", () => ({
   SessionService: {
     validateSession: vi.fn(),
     refreshSession: vi.fn(),
@@ -38,7 +38,7 @@ vi.mock("$lib/server/auth/session-service", () => ({
 }));
 
 // Mock the database
-vi.mock("$lib/server/db", () => ({
+vi.mock("#lib/server/db/index.ts", () => ({
   centralDb: {
     select: vi.fn(),
     update: vi.fn(),
@@ -46,19 +46,19 @@ vi.mock("$lib/server/db", () => ({
 }));
 
 // Mock the user service
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: {
     updateUser: vi.fn(),
   },
 }));
 
 // Mock JWT utils
-vi.mock("$lib/server/auth/jwt-utils", () => ({
+vi.mock("#lib/server/auth/jwt-utils.ts", () => ({
   generateAccessToken: vi.fn(),
 }));
 
 // Mock universal logger
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   UniversalLogger: class {
     setContext = vi.fn().mockReturnThis();
     warn = vi.fn();
@@ -68,12 +68,12 @@ vi.mock("$lib/logger", () => ({
 }));
 
 // Mock openapi
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
 // Mock database schemas
-vi.mock("$lib/server/db/central-schema", () => ({
+vi.mock("#lib/server/db/central-schema.ts", () => ({
   tenant: { id: "tenant.id" },
   user: { id: "user.id" },
   userSession: { id: "userSession.id", sessionToken: "userSession.sessionToken" },
@@ -85,15 +85,15 @@ vi.mock("drizzle-orm", () => ({
 }));
 
 // Mock permissions module
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-import { centralDb } from "$lib/server/db";
-import { UserService } from "$lib/server/services/user-service";
-import { generateAccessToken } from "$lib/server/auth/jwt-utils";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { AuthenticationError, AuthorizationError } from "$lib/server/utils/errors";
+import { centralDb } from "#lib/server/db/index.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { generateAccessToken } from "#lib/server/auth/jwt-utils.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { AuthenticationError, AuthorizationError } from "#lib/server/utils/errors.ts";
 
 describe("POST /api/admin/tenant", () => {
   const mockUser = {
@@ -119,6 +119,7 @@ describe("POST /api/admin/tenant", () => {
     getAll: vi.fn(),
     delete: vi.fn(),
     serialize: vi.fn(),
+    parse: vi.fn(),
   };
 
   const createRequestEvent = (body: any, user: any = mockUser): RequestEvent => ({
