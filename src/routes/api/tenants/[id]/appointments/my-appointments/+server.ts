@@ -6,7 +6,6 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import {
@@ -247,7 +246,7 @@ export const GET: RequestHandler = async ({ request, params }) => {
       appointmentCount: appointments.length,
     });
 
-    return json({
+    return Response.json({
       appointments: appointments.map((apt) => ({
         id: apt.id,
         appointmentDate: apt.appointmentDate,

@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   BackendError,
@@ -127,7 +126,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
     const validation = setupStateSchema.safeParse(body);
     if (!validation.success) {
-      return json({ error: "Invalid setup state" }, { status: 400 });
+      return Response.json({ error: "Invalid setup state" }, { status: 400 });
     }
 
     const tenantService = await TenantAdminService.getTenantById(tenantId);
@@ -138,7 +137,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
       setupState: validation.data.setupState,
     });
 
-    return json({
+    return Response.json({
       message: "Tenant setup state updated successfully",
       tenant: updatedTenant,
     });

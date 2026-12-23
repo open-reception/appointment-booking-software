@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { Text } from "#lib/components/ui/typography/index.ts";
   import { ERRORS } from "#lib/errors.ts";

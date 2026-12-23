@@ -1,16 +1,13 @@
 import { page } from "$app/state";
 import { ROUTES } from "#lib/const/routes.ts";
 
-export const isCurrentSection = (sectionPath: string): boolean => {
-  // Select home when on dashboard main
-  if (page.url.pathname === ROUTES.DASHBOARD.MAIN && sectionPath === ROUTES.DASHBOARD.MAIN) {
-    return true;
+export const isCurrentSection = (sectionId: string | undefined): boolean => {
+  const currentId = page.route.id;
+  if (!sectionId || !currentId) return false;
+
+  if (sectionId === ROUTES.DASHBOARD.MAIN) {
+    return currentId === sectionId;
   }
 
-  // Not always select home
-  if (page.url.pathname.startsWith(sectionPath) && sectionPath === ROUTES.DASHBOARD.MAIN) {
-    return false;
-  }
-
-  return page.url.pathname.startsWith(sectionPath);
+  return currentId === sectionId || currentId.startsWith(`${sectionId}/`);
 };

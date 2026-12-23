@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Separator } from "#lib/components/ui/separator/index.ts";
   import { CalendarDate } from "@internationalized/date";
   import Loader from "@lucide/svelte/icons/loader-2";

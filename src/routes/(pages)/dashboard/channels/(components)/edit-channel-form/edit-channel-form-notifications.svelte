@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";
   import * as Select from "#lib/components/ui/select/index.ts";
@@ -12,6 +12,7 @@
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
+  import { resolve } from "$app/paths";
 
   let { entity, done }: { entity: TChannelWithFullAgents; done: () => void } = $props();
   const staff = $derived($staffStore.staff ?? []);
@@ -43,7 +44,7 @@
   const { form: formData, enhance } = form;
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/edit`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/edit`}>
   <Form.Field {form} name="id" class="hidden">
     <Form.Control>
       {#snippet children({ props })}

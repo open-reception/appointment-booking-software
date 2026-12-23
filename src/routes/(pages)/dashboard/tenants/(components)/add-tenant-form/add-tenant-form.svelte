@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import CheckboxWithLabel from "#lib/components/ui/checkbox-with-label/checkbox-with-label.svelte";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";

@@ -5,7 +5,6 @@ import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import { InviteService } from "#lib/server/services/invite-service.ts";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import { NotFoundError, ValidationError } from "#lib/server/utils/errors.ts";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import type { RequestHandler } from "./$types";
 
@@ -132,7 +131,7 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
   try {
     // Verify user is authenticated
     if (!locals.user) {
-      return json({ error: "Authentication required" }, { status: 401 });
+      return Response.json({ error: "Authentication required" }, { status: 401 });
     }
 
     const body = await request.json();
@@ -162,7 +161,7 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
         userTenantId: locals.user.tenantId,
         targetTenantId: tenantId,
       });
-      return json({ error: "Insufficient permissions" }, { status: 403 });
+      return Response.json({ error: "Insufficient permissions" }, { status: 403 });
     }
 
     // Get tenant information
@@ -171,20 +170,20 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
       tenantService = await TenantAdminService.getTenantById(tenantId);
     } catch (error) {
       if (error instanceof NotFoundError) {
-        return json({ error: "Tenant not found" }, { status: 404 });
+        return Response.json({ error: "Tenant not found" }, { status: 404 });
       }
       throw error;
     }
 
     const tenant = tenantService.tenantData;
     if (!tenant) {
-      return json({ error: "Tenant not found" }, { status: 404 });
+      return Response.json({ error: "Tenant not found" }, { status: 404 });
     }
 
     // Check if user already has a pending invitation for this tenant
     const hasPendingInvite = await InviteService.hasPendingInvite(email, tenantId);
     if (hasPendingInvite) {
-      return json(
+      return Response.json(
         { error: "User already has a pending invitation for this tenant" },
         { status: 409 },
       );
@@ -216,7 +215,7 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
       language,
     });
 
-    return json({
+    return Response.json({
       message: "Invitation sent successfully",
       email,
       tenantId,
@@ -230,9 +229,9 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
     });
 
     if (error instanceof ValidationError) {
-      return json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: 400 });
     }
 
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

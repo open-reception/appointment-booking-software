@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import * as Form from "#lib/components/ui/form/index.ts";
   import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
   import { Input } from "#lib/components/ui/input/index.ts";

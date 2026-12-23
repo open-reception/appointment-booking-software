@@ -7,7 +7,6 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { logger } from "#lib/logger/index.ts";
 import {
   BackendError,
@@ -140,7 +139,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       tunnelCount: tunnels.length,
     });
 
-    return json({ tunnels });
+    return Response.json({ tunnels });
   } catch (error) {
     logError(log)("Error fetching client tunnels", error, requesterUserId, tenantId);
 

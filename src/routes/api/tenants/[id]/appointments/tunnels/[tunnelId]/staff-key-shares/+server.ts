@@ -13,7 +13,6 @@ import {
 } from "#lib/server/utils/errors.ts";
 import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { and, eq } from "drizzle-orm";
 
 // Register OpenAPI documentation for GET
@@ -178,7 +177,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
         ),
       );
 
-    return json({
+    return Response.json({
       keyShares,
     });
   } catch (error) {

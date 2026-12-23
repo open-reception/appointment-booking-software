@@ -5,13 +5,14 @@ import { getCurrentTranslation } from "#lib/utils/localizations.js";
 import { redirect } from "@sveltejs/kit";
 import { CALENDAR_ZOOM_STEPS } from "./(components)/utils.js";
 import type { CalendarView } from "./types.js";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
 export const load = ({ cookies, locals, fetch }) => {
   if (!locals.user?.tenantId) {
     log.error("User trying to access calendar, but has no tenantId");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   // zoom
@@ -37,7 +38,7 @@ export const load = ({ cookies, locals, fetch }) => {
   }).then(async (res) => {
     // Logout if session expired
     if (res.status === 401) {
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     try {

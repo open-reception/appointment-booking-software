@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { db } from "#lib/server/db/index.ts";
 import { sql } from "drizzle-orm";
 import os from "os";
@@ -83,5 +82,5 @@ export async function GET() {
   const loadAvg = os.loadavg();
   serviceHealth.load = Math.round(loadAvg[0] * 100) / 100;
 
-  return json(serviceHealth);
+  return Response.json(serviceHealth);
 }

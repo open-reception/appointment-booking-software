@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import * as Alert from "#lib/components/ui/alert/index.ts";
   import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
@@ -66,9 +66,9 @@
     <Alert.Root>
       <Lock />
       <Alert.Title>{m["public.steps.data.alert.title"]()}</Alert.Title>
-      <Alert.Description
-        >{m["public.steps.data.alert.description"]({ name: tenant.longName })}</Alert.Description
-      >
+      <Alert.Description>
+        {m["public.steps.data.alert.description"]({ name: tenant.longName })}
+      </Alert.Description>
     </Alert.Root>
     <Form.Root {enhance} class="flex flex-col gap-4">
       <Form.Field {form} name="salutation" class="hidden">

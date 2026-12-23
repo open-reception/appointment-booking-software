@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
-  import { LoadingItemGroup } from "#lib/components/templates/loading/index.js";
+  import { LoadingItemGroup } from "#lib/components/templates/loading/index.ts";
   import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
   import { GroupItem } from "#lib/components/ui/group-item/index.ts";
   import * as Item from "#lib/components/ui/item/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
+  import { resolve } from "$app/paths";
   import type { TTenantSettings } from "#lib/types/tenant.ts";
 
   let { data } = $props();

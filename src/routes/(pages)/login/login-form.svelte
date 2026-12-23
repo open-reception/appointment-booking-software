@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";

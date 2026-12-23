@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import { AppointmentService } from "#lib/server/services/appointment-service.ts";
@@ -443,7 +443,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       hasPinReset: !!pinResetToken,
     });
 
-    return json({
+    return Response.json({
       id: result.id,
       appointmentDate: result.appointmentDate,
       status: result.status,
@@ -458,20 +458,20 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       });
       const firstIssue = error.issues[0];
       const errorMessage = firstIssue?.message || "Invalid request data";
-      return json({ error: errorMessage, details: error }, { status: 400 });
+      return Response.json({ error: errorMessage, details: error }, { status: 400 });
     }
 
     if (error instanceof ValidationError) {
       logger.warn("Validation error", { tenantId, error: error.message });
-      return json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: 400 });
     }
 
     if (error instanceof ConflictError) {
       logger.warn("Conflict error", { tenantId, error: error.message });
-      return json({ error: error.message }, { status: 409 });
+      return Response.json({ error: error.message }, { status: 409 });
     }
 
     logError(logger)("General error:", error as BackendError, "staff-create-appointment", tenantId);
-    return json({ error: "Failed to create appointment" }, { status: 500 });
+    return Response.json({ error: "Failed to create appointment" }, { status: 500 });
   }
 };

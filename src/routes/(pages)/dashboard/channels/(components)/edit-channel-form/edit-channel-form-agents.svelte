@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { resolve } from "$app/paths";
+  import { m } from "#i18n/messages.js";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";
   import * as Select from "#lib/components/ui/select/index.ts";
@@ -43,7 +44,7 @@
   const { form: formData, enhance } = form;
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/edit`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/edit`}>
   <Form.Field {form} name="id" class="hidden">
     <Form.Control>
       {#snippet children({ props })}

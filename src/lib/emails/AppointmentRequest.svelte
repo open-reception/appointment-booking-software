@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { setLocale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import { setLocale } from "#i18n/runtime.js";
   import type { SupportedLocale } from "#lib/const/locales.ts";
   import type { SelectTenant } from "#lib/server/db/central-schema.ts";
   import { type SelectAppointment } from "#lib/server/db/tenant-schema.ts";

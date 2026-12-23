@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 import {
   BackendError,
@@ -136,7 +135,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       states,
     });
   } catch (error) {

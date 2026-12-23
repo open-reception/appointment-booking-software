@@ -1,4 +1,4 @@
-import { getLocale } from "$i18n/runtime";
+import { getLocale } from "#i18n/runtime.js";
 import type { supportedLocales } from "#lib/const/locales.ts";
 import type { TPublicTenant } from "#lib/types/public.ts";
 import type { TTenant } from "#lib/types/tenant.ts";

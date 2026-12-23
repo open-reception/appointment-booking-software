@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import { dev } from "$app/env";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { cn, type WithElementRef } from "#lib/utils.ts";
   import { toggleMode, mode } from "mode-watcher";
   import type { HTMLAttributes } from "svelte/elements";

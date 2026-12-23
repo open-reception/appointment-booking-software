@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 // Mock $app/environment for server environment
-vi.mock("$app/environment", () => ({
+vi.mock("$app/env", () => ({
   browser: false,
   dev: true,
 }));

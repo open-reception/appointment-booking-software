@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { CenteredCard } from "#lib/components/layouts/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";

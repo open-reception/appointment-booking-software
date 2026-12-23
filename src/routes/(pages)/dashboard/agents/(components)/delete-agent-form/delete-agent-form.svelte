@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { InlineCode } from "#lib/components/ui/inline-code/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";

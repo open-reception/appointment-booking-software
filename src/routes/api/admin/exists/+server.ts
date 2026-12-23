@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { UserService } from "#lib/server/services/user-service.ts";
 import type { RequestHandler } from "./$types";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
@@ -59,7 +58,7 @@ export const GET: RequestHandler = async () => {
       count: adminCount,
     });
 
-    return json({
+    return Response.json({
       exists: adminExists,
       count: adminCount,
     });

@@ -10,7 +10,6 @@ import {
 } from "#lib/server/utils/errors.ts";
 import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 
 // Register OpenAPI documentation for POST
 registerOpenAPIRoute("/tenants/{id}/staff/{staffId}/resend-invite", "POST", {
@@ -112,7 +111,7 @@ export const POST: RequestHandler = async ({ params, locals, request, url }) => 
     await UserService.resendConfirmationEmail(body.email, url);
 
     log.debug("Invite to staff member was sent", { staffId, tenantId });
-    return json({});
+    return Response.json({});
   } catch (error) {
     logError(log)(
       "Error resending invite e-mail to staff member",

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import * as Tabs from "#lib/components/ui/tabs/index.ts";
   import { Text } from "#lib/components/ui/typography/index.ts";
   import type { TPublicAppointment } from "#lib/types/public.js";

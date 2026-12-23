@@ -6,7 +6,6 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import {
@@ -161,7 +160,7 @@ export const DELETE: RequestHandler = async ({ request, params }) => {
       appointmentId,
     });
 
-    return json({
+    return Response.json({
       message: "Appointment deleted successfully",
     });
   } catch (error) {

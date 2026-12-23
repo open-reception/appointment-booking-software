@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getLocale } from "$i18n/runtime";
+  import { getLocale } from "#i18n/runtime.js";
   import { getStaffKeyShares } from "#lib/client/crypto.ts";
   import * as Card from "#lib/components/ui/card/index.ts";
   import { EMAIL_TYPE } from "#lib/const/email.ts";
@@ -9,7 +9,7 @@
   import { Check, Cross, Loader2 } from "@lucide/svelte";
   import { onMount } from "svelte";
   import { getNextAppointments, sendAppointmentReminders } from "./utils";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { auth } from "#lib/stores/auth.ts";
 
   let status: "init" | "loading" | "sending" | "success" | "error" = $state("init");

@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { invalidate } from "$app/navigation";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
   import { LoadingItemGroup } from "#lib/components/templates/loading/index.ts";
@@ -17,6 +16,8 @@
   import { tenants } from "#lib/stores/tenants.ts";
   import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
   import { getCurrentTranslation } from "#lib/utils/localizations.ts";
+  import { invalidate } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { Pause, Play, SquarePen } from "@lucide/svelte";
   import {
     EditChannelFormAgents,
@@ -60,7 +61,7 @@
         <PageHeadline
           title={m["channels.edit.title"]()}
           description={getCurrentTranslation(channel?.names ?? {})}
-          backHref={ROUTES.DASHBOARD.CHANNELS}
+          backHref={resolve(ROUTES.DASHBOARD.CHANNELS)}
         >
           {#snippet actions()}
             {#if channel}

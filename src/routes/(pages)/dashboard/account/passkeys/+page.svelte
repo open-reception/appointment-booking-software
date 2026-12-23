@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { invalidate } from "$app/navigation";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
   import EmptyState from "#lib/components/templates/empty-state/center-state.svelte";
@@ -16,6 +15,8 @@
   import { ROUTES } from "#lib/const/routes.ts";
   import type { RedactedPasskeyHydrated } from "#lib/types/passkeys.ts";
   import { toDisplayDateTime } from "#lib/utils/datetime.ts";
+  import { invalidate } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { getLocalTimeZone } from "@internationalized/date";
   import { Key, OctagonX, Pen, PlusIcon, Trash2 } from "@lucide/svelte";
   import { AddPasskeyForm } from "./(components)/add-passkey-form";
@@ -43,7 +44,10 @@
   ]}
 >
   <MaxPageWidth maxWidth="md" class="flex flex-col gap-6">
-    <PageHeadline title={m["account.passkeys.title"]()} backHref={ROUTES.DASHBOARD.ACCOUNT.MAIN} />
+    <PageHeadline
+      title={m["account.passkeys.title"]()}
+      backHref={resolve(ROUTES.DASHBOARD.ACCOUNT.MAIN)}
+    />
     {#await data.streamed.list}
       <LoadingList title={m["account.passkeys.list.loading"]()} />
     {:then items}

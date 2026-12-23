@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { publicStore } from "#lib/stores/public.js";
   import { CalendarPlus, Check } from "@lucide/svelte/icons";
 
@@ -76,7 +76,7 @@
         variant="outline"
         onclick={() => {
           resest();
-          goto(resolve(ROUTES.BOOK_APPOINTMENT));
+          goto(resolve(ROUTES.BOOK_APPOINTMENT, { id: "" }));
         }}
         class="row-start-1 w-full"
       >

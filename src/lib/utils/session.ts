@@ -1,6 +1,3 @@
-import { goto } from "$app/navigation";
-import { resolve } from "$app/paths";
-import { ROUTES } from "#lib/const/routes.ts";
 import { auth } from "#lib/stores/auth.ts";
 
 export const refreshSession = async () => {
@@ -21,7 +18,7 @@ export const refreshSession = async () => {
     if (!response.ok) {
       if (response.status === 401) {
         auth.setRefreshPromise(null);
-        goto(resolve(ROUTES.LOGOUT));
+        await auth.logout();
         return;
       }
     }
@@ -44,7 +41,7 @@ export const refreshUserData = async () => {
 
     if (!response.ok) {
       if (response.status === 401) {
-        goto(resolve(ROUTES.LOGOUT));
+        await auth.logout();
         return;
       }
     }

@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
@@ -160,7 +160,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       tunnelId: body.tunnelId,
     });
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to verify bootstrap challenge", error);
     if (error instanceof z.ZodError) {

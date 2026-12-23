@@ -7,13 +7,14 @@ import { formSchema as addFormSchema } from "./(components)/add-absence-form";
 import { formSchema as editFormSchema } from "./(components)/edit-absence-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-absence-form";
 import type { TAbsence } from "#lib/types/absence.ts";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
 export const load = async (event) => {
   if (!event.locals.user?.tenantId) {
     log.error("User trying to access absences, but has no tenantId");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   const thisMorning = new Date();
@@ -36,7 +37,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {
@@ -68,7 +69,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to add an absence, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -121,7 +122,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to edit an absence, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -174,7 +175,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to delete an absence, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(

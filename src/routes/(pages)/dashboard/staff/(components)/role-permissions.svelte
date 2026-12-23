@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import type { TStaff } from "#lib/types/users.ts";
   import { cn } from "#lib/utils.ts";
   import { Circle, CircleCheckBig } from "@lucide/svelte/icons";

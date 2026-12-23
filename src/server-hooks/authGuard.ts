@@ -4,6 +4,7 @@ import { SessionService } from "#lib/server/auth/session-service.ts";
 import { AuthorizationService } from "#lib/server/auth/authorization-service.ts";
 import { getAccessToken } from "./utils/accessToken";
 import { ROUTES } from "#lib/const/routes.ts";
+import { resolve as resolvePath } from "$app/paths";
 
 export const authGuard: Handle = async ({ event, resolve }) => {
   const { url } = event;
@@ -15,15 +16,18 @@ export const authGuard: Handle = async ({ event, resolve }) => {
   }
 
   // Only guard protected routes
-  const isDashboardRoute = path.startsWith(ROUTES.DASHBOARD.MAIN);
+  const routeId = event.route.id;
+  const dashboard = ROUTES.DASHBOARD.MAIN;
+
+  const isDashboardRoute = routeId === dashboard || routeId?.startsWith(`${dashboard}/`) === true;
   if (isDashboardRoute) {
     // Check for accessToken
     const accessToken: string | null = getAccessToken(event);
-    if (!accessToken) redirect(302, ROUTES.LOGIN);
+    if (!accessToken) redirect(302, resolvePath(ROUTES.LOGIN));
 
     // Verify access token with database session check
     const sessionData = await SessionService.validateTokenWithDB(accessToken);
-    if (!sessionData) redirect(302, ROUTES.LOGIN);
+    if (!sessionData) redirect(302, resolvePath(ROUTES.LOGIN));
 
     // Set user in auth store for SSR
     event.locals.user = {
@@ -45,7 +49,7 @@ export const authGuard: Handle = async ({ event, resolve }) => {
         return resolve(event);
       default:
         // Access not granted
-        redirect(302, ROUTES.LOGIN);
+        redirect(302, resolvePath(ROUTES.LOGIN));
     }
   }
 

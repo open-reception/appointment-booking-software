@@ -8,6 +8,7 @@ import { formSchema as addFormSchema } from "./(components)/add-staff-member-for
 import { formSchema as deleteFormSchema } from "./(components)/delete-staff-member-form";
 import { formSchema as editFormSchema } from "./(components)/edit-staff-member-form";
 import { formSchema as resendInviteFormSchema } from "./(components)/resend-invite-form";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
@@ -17,7 +18,7 @@ export const load = async (event) => {
 
   if (!tenantId) {
     log.error("User trying to access staff, but has no tenantId");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   const list = event
@@ -31,7 +32,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {
@@ -65,7 +66,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to add a staff member, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(`/api/auth/invite`, {
@@ -112,7 +113,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to edit a staff member, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -160,7 +161,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to delete a staff member, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -203,7 +204,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to resend an invite to a staff member, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(

@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
   import { LoadingDetail } from "#lib/components/templates/loading/index.ts";
   import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
+  import { resolve } from "$app/paths";
   import { EditSettingsFormAdvanced } from "../(components)/edit-settings-form";
 
   let { data } = $props();
@@ -34,7 +35,7 @@
         <PageHeadline
           title={m["settings.advanced.title"]()}
           description={m["settings.advanced.description"]()}
-          backHref={ROUTES.DASHBOARD.SETTINGS.MAIN}
+          backHref={resolve(ROUTES.DASHBOARD.SETTINGS.MAIN)}
         />
         <EditSettingsFormAdvanced entity={item} />
       {/if}

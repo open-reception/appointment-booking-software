@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   BackendError,
@@ -198,7 +197,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
       configKeys: Object.keys(config),
     });
 
-    return json(config);
+    return Response.json(config);
   } catch (error) {
     logError(log)("Error getting tenant configuration", error, locals.user?.id, params.id);
 
@@ -236,7 +235,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
       configKeys: Object.keys(body),
     });
 
-    return json({
+    return Response.json({
       message: "Configuration updated successfully",
       updatedKeys: Object.keys(body),
     });

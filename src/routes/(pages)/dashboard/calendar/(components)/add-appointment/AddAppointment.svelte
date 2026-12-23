@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { type AppointmentDataByStaff } from "#lib/client/appointment-crypto.ts";
   import { CenterState } from "#lib/components/templates/empty-state/index.ts";
   import Button from "#lib/components/ui/button/button.svelte";

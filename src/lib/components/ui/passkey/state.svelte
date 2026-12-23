@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { cn } from "#lib/utils.js";
   import AtSign from "@lucide/svelte/icons/at-sign";
   import Error from "@lucide/svelte/icons/ban";

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { CenterState } from "#lib/components/templates/empty-state/index.ts";
   import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
@@ -272,9 +272,9 @@
                 </Select.Trigger>
                 <Select.Content>
                   {#each Object.entries(times) as [time, value] (time)}
-                    <Select.Item value={timeLocalWithoutOffsetToUTC(time)}
-                      >{value.label}</Select.Item
-                    >
+                    <Select.Item value={timeLocalWithoutOffsetToUTC(time)}>
+                      {value.label}
+                    </Select.Item>
                   {/each}
                 </Select.Content>
               </Select.Root>
@@ -292,9 +292,9 @@
                 </Select.Trigger>
                 <Select.Content>
                   {#each Object.entries(times) as [time, value] (time)}
-                    <Select.Item value={timeLocalWithoutOffsetToUTC(time)}
-                      >{value.label}</Select.Item
-                    >
+                    <Select.Item value={timeLocalWithoutOffsetToUTC(time)}>
+                      {value.label}
+                    </Select.Item>
                   {/each}
                 </Select.Content>
               </Select.Root>

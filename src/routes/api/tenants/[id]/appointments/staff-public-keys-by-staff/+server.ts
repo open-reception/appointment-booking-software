@@ -8,7 +8,7 @@ import {
   ValidationError,
 } from "#lib/server/utils/errors.ts";
 import { checkPermission } from "#lib/server/utils/permissions.ts";
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/appointments/staff-public-keys-by-staff", "GET", {
@@ -117,7 +117,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       staffCount: staffPublicKeys.length,
     });
 
-    return json({ staffPublicKeys });
+    return Response.json({ staffPublicKeys });
   } catch (error) {
     logError(logger)("Failed to fetch staff public keys", error);
     if (error instanceof BackendError) {

@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { ChannelService } from "#lib/server/services/channel-service.ts";
 import {
   ValidationError,
@@ -507,7 +506,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       channel,
     });
   } catch (error) {
@@ -551,7 +550,7 @@ export const PUT: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Channel updated successfully",
       channel: updatedChannel,
     });
@@ -607,7 +606,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Channel deleted successfully",
     });
   } catch (error) {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { CenteredCard } from "#lib/components/layouts/index.ts";
   import { PageWithClaim } from "#lib/components/ui/page/index.ts";

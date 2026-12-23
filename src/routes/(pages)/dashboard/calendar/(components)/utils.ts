@@ -19,8 +19,8 @@ import {
 } from "#lib/utils/datetime.ts";
 import {
   getLocalTimeZone,
-  parseAbsolute,
   parseAbsoluteToLocal,
+  fromDate,
   toCalendarDate,
   type CalendarDate,
 } from "@internationalized/date";
@@ -208,13 +208,7 @@ export const getOperatingHours = (channels: TChannel[], calendar: TCalendar | un
       Array.from(
         Object.values(day.channels)
           .map((it) =>
-            it.appointments.map(
-              (
-                a,
-
-                // @ts-expect-error appointmentDate is not typed correctly
-              ) => parseAbsolute(a.appointmentDate, getLocalTimeZone()).hour,
-            ),
+            it.appointments.map((a) => fromDate(a.appointmentDate, getLocalTimeZone()).hour),
           )
           .flat(),
       ),
@@ -227,13 +221,8 @@ export const getOperatingHours = (channels: TChannel[], calendar: TCalendar | un
         Object.values(day.channels)
           .map((it) =>
             it.appointments.map(
-              (
-                a,
-
-                // @ts-expect-error appointmentDate is not typed correctly
-              ) =>
-                parseAbsolute(a.appointmentDate, getLocalTimeZone()).add({ minutes: a.duration })
-                  .hour,
+              (a) =>
+                fromDate(a.appointmentDate, getLocalTimeZone()).add({ minutes: a.duration }).hour,
             ),
           )
           .flat(),

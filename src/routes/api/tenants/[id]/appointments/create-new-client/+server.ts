@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import {
@@ -331,7 +331,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
 
     await consumeBookingAccessToken(tokenPayload);
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to create new client appointment", error);
 

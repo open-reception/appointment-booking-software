@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { FormSplit } from "#lib/components/templates/form-split/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
@@ -11,6 +10,7 @@
   import { auth } from "#lib/stores/auth.ts";
   import { tenants } from "#lib/stores/tenants.ts";
   import type { TTenantSettings } from "#lib/types/tenant.ts";
+  import { resolve } from "$app/paths";
   import { ChevronRight } from "@lucide/svelte";
   import { untrack } from "svelte";
   import { toast } from "svelte-sonner";
@@ -60,7 +60,7 @@
 
 <Form.Root
   {enhance}
-  action={`${ROUTES.DASHBOARD.SETTINGS.MAIN}?/edit`}
+  action={`${resolve(ROUTES.DASHBOARD.SETTINGS.MAIN)}?/edit`}
   class="flex flex-col gap-10"
 >
   <Form.Field {form} name="id" class="hidden">

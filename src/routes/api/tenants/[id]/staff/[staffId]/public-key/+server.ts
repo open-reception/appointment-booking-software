@@ -7,7 +7,6 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { logger } from "#lib/logger/index.ts";
 import {
   BackendError,
@@ -123,7 +122,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       hasPublicKey: !!result.publicKey,
     });
 
-    return json(result);
+    return Response.json(result);
   } catch (error) {
     logError(log)("Error fetching staff public key", error, locals.user?.id, tenantId);
 

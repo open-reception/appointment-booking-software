@@ -1,7 +1,8 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { closeDialog, ResponsiveDialog } from "#lib/components/ui/responsive-dialog/index.ts";
@@ -62,7 +63,7 @@
           channels,
           history.state["sveltekit:states"].appointmentId,
           () => {
-            goto("", { shallow: true, replace: true });
+            goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
           },
         );
       }, 100);
@@ -91,7 +92,7 @@
           channels,
           history.state["sveltekit:states"].appointmentId,
           () => {
-            goto("", { shallow: true, replace: true });
+            goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
           },
         );
       }
@@ -102,7 +103,7 @@
     if (history.state["sveltekit:states"]?.date) {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { date, ...rest } = history.state["sveltekit:states"];
-      goto("", { shallow: true, replace: true, state: rest });
+      goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true, state: rest });
     }
   });
 

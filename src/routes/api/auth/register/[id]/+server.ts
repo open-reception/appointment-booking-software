@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { UserService } from "#lib/server/services/user-service.ts";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import {
@@ -193,7 +192,7 @@ export const POST: RequestHandler = async ({ params, cookies, request, url }) =>
       // Silent fail for now
     }
 
-    return json(
+    return Response.json(
       {
         message: "User account now has a passkey.",
       },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { FormSplit } from "#lib/components/templates/form-split/index.ts";
   import * as Alert from "#lib/components/ui/alert/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
@@ -18,6 +18,7 @@
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
   import { DEFAULT_SLOT_TEMPLATE } from "../utils";
+  import { resolve } from "$app/paths";
 
   let { entity }: { entity: TChannelWithFullAgents } = $props();
 
@@ -64,7 +65,7 @@
   };
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/edit`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/edit`}>
   <Form.Field {form} name="id" class="hidden">
     <Form.Control>
       {#snippet children({ props })}

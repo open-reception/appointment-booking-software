@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { InlineCode } from "#lib/components/ui/inline-code/index.ts";
@@ -15,6 +15,7 @@
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
+  import { resolve } from "$app/paths";
 
   let { entity, done }: { entity: TChannelWithFullAgents; done: () => void } = $props();
 
@@ -45,7 +46,7 @@
   const { form: formData, enhance } = form;
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/pause`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/pause`}>
   <Text style="sm" class="text-muted-foreground -mt-2 font-normal">
     <TranslationWithComponent
       translation={$formData.pause

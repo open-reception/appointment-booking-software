@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { resolve } from "$app/paths";
+  import { m } from "#i18n/messages.js";
   import { FormSplit } from "#lib/components/templates/form-split/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";
@@ -44,7 +45,7 @@
 
 <Form.Root
   {enhance}
-  action={`${ROUTES.DASHBOARD.SETTINGS.MAIN}?/edit`}
+  action={`${resolve(ROUTES.DASHBOARD.SETTINGS.MAIN)}?/edit`}
   class="flex flex-col gap-10"
 >
   <Form.Field {form} name="id" class="hidden">

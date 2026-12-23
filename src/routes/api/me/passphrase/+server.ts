@@ -16,7 +16,6 @@ import {
 } from "#lib/server/utils/errors.ts";
 import { hashPassphrase, verifyPassphrase } from "#lib/server/utils/passphrase.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 
 const requestSchema = z.object({
@@ -117,7 +116,7 @@ export const PUT: RequestHandler = async ({ request, locals }) => {
       const isPassphraseValid = await verifyPassphrase(user.passphraseHash || "", body.passphrase);
       if (!isPassphraseValid) {
         await challengeThrottleService.recordFailedAttempt(user.email, "passphrase");
-        return json({ error: "Invalid passphrase" }, { status: 401 });
+        return Response.json({ error: "Invalid passphrase" }, { status: 401 });
       }
       // Clear throttle on successful passphrase check
       await challengeThrottleService.clearThrottle(user.email, "passphrase");
@@ -134,7 +133,7 @@ export const PUT: RequestHandler = async ({ request, locals }) => {
       userId: locals.user.id,
     });
 
-    return json({});
+    return Response.json({});
   } catch (error) {
     logError(log)("Error updating user passphrase", error);
 

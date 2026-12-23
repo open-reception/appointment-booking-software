@@ -6,6 +6,7 @@ export { SidebarLayout };
 
 export type NavItem = {
   title: string;
+  routeId: string;
   url: string;
   isTenantOnly?: boolean;
   icon: Component;

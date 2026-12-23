@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
   import * as Sidebar from "#lib/components/ui/sidebar/index.ts";
   import { useSidebar } from "#lib/components/ui/sidebar/index.ts";

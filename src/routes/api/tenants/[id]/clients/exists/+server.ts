@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import { AppointmentService } from "#lib/server/services/appointment-service.ts";
@@ -125,7 +125,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       emailHashPrefix: validatedData.emailHash.slice(0, 8),
     });
 
-    return json({
+    return Response.json({
       exists,
       emailHash: validatedData.emailHash.slice(0, 8),
     });
@@ -135,15 +135,15 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
         tenantId,
         error,
       });
-      return json({ error: "Invalid request data", details: error }, { status: 400 });
+      return Response.json({ error: "Invalid request data", details: error }, { status: 400 });
     }
 
     if (error instanceof ValidationError) {
       logger.warn("Validation error", { tenantId, error: error.message });
-      return json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: 400 });
     }
 
     logError(logger)("General Error", error as BackendError, "client-exists-check", tenantId);
-    return json({ error: "Failed to check client existence" }, { status: 500 });
+    return Response.json({ error: "Failed to check client existence" }, { status: 500 });
   }
 };

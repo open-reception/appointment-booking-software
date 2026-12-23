@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { centralDb } from "#lib/server/db/index.ts";
 import { tenant, userSession } from "#lib/server/db/central-schema.ts";
@@ -106,7 +106,7 @@ export const POST: RequestHandler = async ({ request, locals, cookies }) => {
       toTenant: tenantId,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: tenantId ? "Tenant switched successfully" : "Switched to global admin mode",
       tenantId,

@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import { SessionService } from "#lib/server/auth/session-service.ts";
@@ -75,11 +74,11 @@ export const DELETE: RequestHandler = async ({ params, locals, cookies }) => {
     const sessionId = params.id;
 
     if (!locals.user) {
-      return json({ error: "Not authenticated" }, { status: 401 });
+      return Response.json({ error: "Not authenticated" }, { status: 401 });
     }
 
     if (!sessionId) {
-      return json({ error: "Session ID is required" }, { status: 400 });
+      return Response.json({ error: "Session ID is required" }, { status: 400 });
     }
 
     logger.debug("Revoking session", {
@@ -102,7 +101,7 @@ export const DELETE: RequestHandler = async ({ params, locals, cookies }) => {
       const sessionToRevoke = userSessions.find((session) => session.id === sessionId);
 
       if (!sessionToRevoke) {
-        return json({ error: "Session not found or access denied" }, { status: 404 });
+        return Response.json({ error: "Session not found or access denied" }, { status: 404 });
       }
 
       await SessionService.revokeSession(sessionId);
@@ -128,13 +127,13 @@ export const DELETE: RequestHandler = async ({ params, locals, cookies }) => {
       wasCurrent: sessionId === currentSessionId,
     });
 
-    return json({ message: "Session revoked successfully" });
+    return Response.json({ message: "Session revoked successfully" });
   } catch (error) {
     logger.error("Revoke session error:", {
       error: String(error),
       sessionId: params.id,
       userId: locals.user?.id,
     });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

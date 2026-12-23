@@ -7,7 +7,6 @@
  * - Associated passkey ID
  */
 
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
 import { logger } from "#lib/logger/index.ts";
@@ -225,7 +224,7 @@ export const POST: RequestHandler = async ({ params, locals, request, cookies })
       staffId,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: "Cryptographic keys stored successfully",
     });

@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import {
@@ -267,7 +266,7 @@ export async function POST({ request, params, locals }: RequestEvent) {
       tenantId,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: "Crypto keys stored successfully",
       passkeyId,

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import type { SupportedLocale } from "#lib/const/locales.ts";
   import { type SelectTenant } from "#lib/server/db/central-schema.ts";
   import type { SelectClient } from "#lib/server/email/email-service.ts";

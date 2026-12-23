@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import { INSECURE_PINS } from "#lib/const/pin.ts";
 import { z } from "zod/v4";
 

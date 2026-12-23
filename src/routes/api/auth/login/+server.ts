@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { SessionService } from "#lib/server/auth/session-service.ts";
 import { UserService } from "#lib/server/services/user-service.ts";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
@@ -10,6 +9,8 @@ import { UniversalLogger } from "#lib/logger/index.ts";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import { NODE_ENV } from "$app/env/private";
 import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
+import { getDatabaseErrorDetails } from "#lib/server/utils/database-error.ts";
+import { DrizzleQueryError } from "drizzle-orm";
 
 const logger = new UniversalLogger().setContext("AuthLoginAPI");
 
@@ -149,7 +150,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
         failedAttempts: throttleResult.failedAttempts,
       });
 
-      return json(
+      return Response.json(
         {
           error: "Too many failed attempts. Please try again later.",
           retryAfterMs: throttleResult.retryAfterMs,
@@ -165,7 +166,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
 
     // Validate that either passphrase or credential is provided
     if (!body.passphrase && !body.credential) {
-      return json(
+      return Response.json(
         { error: "Either passphrase or WebAuthn credential must be provided" },
         { status: 400 },
       );
@@ -177,7 +178,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
       user = await UserService.getUserByEmail(body.email);
     } catch (error) {
       if (error instanceof NotFoundError) {
-        return json({ error: "Invalid email or authentication method" }, { status: 401 });
+        return Response.json({ error: "Invalid email or authentication method" }, { status: 401 });
       }
       throw error;
     }
@@ -201,7 +202,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
                 hostname,
                 tenantId: user.tenantId,
               });
-              return json({ error: "Unknown user does for tenant" }, { status: 401 });
+              return Response.json({ error: "Unknown user does for tenant" }, { status: 401 });
             }
           } catch (error) {
             logger.error("Failed to validate tenant for hostname login", {
@@ -210,7 +211,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
               hostname,
               error: String(error),
             });
-            return json({ error: "Unknown user does for tenant" }, { status: 401 });
+            return Response.json({ error: "Unknown user does for tenant" }, { status: 401 });
           }
         } else {
           logger.warn("Login attempt from hostname by user without matching tenant", {
@@ -219,7 +220,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
             hostname,
             role: user.role,
           });
-          return json({ error: "Unknown user does for tenant" }, { status: 401 });
+          return Response.json({ error: "Unknown user does for tenant" }, { status: 401 });
         }
       }
     }
@@ -227,7 +228,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
     // Handle passphrase authentication
     if (body.passphrase) {
       if (!user.passphraseHash) {
-        return json(
+        return Response.json(
           { error: "Passphrase authentication not enabled for this user" },
           { status: 401 },
         );
@@ -236,7 +237,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
       const isPassphraseValid = await verifyPassphrase(user.passphraseHash, body.passphrase);
       if (!isPassphraseValid) {
         await challengeThrottleService.recordFailedAttempt(body.email, "passphrase");
-        return json({ error: "Invalid passphrase" }, { status: 401 });
+        return Response.json({ error: "Invalid passphrase" }, { status: 401 });
       }
 
       // Clear throttle on successful authentication
@@ -251,7 +252,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
       // Get the challenge from the session
       const challengeFromSession = cookies.get("webauthn-challenge");
       if (!challengeFromSession) {
-        return json(
+        return Response.json(
           { error: "No WebAuthn challenge found. Please request a new challenge." },
           { status: 400 },
         );
@@ -269,12 +270,15 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
       if (!verificationResult.verified) {
         // Record failed passkey attempt
         await challengeThrottleService.recordFailedAttempt(body.email, "passkey");
-        return json({ error: "Invalid WebAuthn credential" }, { status: 401 });
+        return Response.json({ error: "Invalid WebAuthn credential" }, { status: 401 });
       }
 
       // Verify that the credential belongs to the user
       if (verificationResult.userId !== user.id) {
-        return json({ error: "WebAuthn credential does not belong to this user" }, { status: 401 });
+        return Response.json(
+          { error: "WebAuthn credential does not belong to this user" },
+          { status: 401 },
+        );
       }
 
       logger.debug("WebAuthn authentication successful", { userId: user.id });
@@ -307,7 +311,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
       authMethod: body.passphrase ? "passphrase" : "webauthn",
     });
 
-    return json({
+    return Response.json({
       message: "Login successful",
       user: {
         id: sessionData.user.id,
@@ -319,12 +323,17 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress,
       expiresAt: sessionData.expiresAt.toISOString(),
     });
   } catch (error) {
+    if (error instanceof DrizzleQueryError) {
+      logger.error("Login database query failed", getDatabaseErrorDetails(error));
+      return Response.json({ error: "Authentication failed" }, { status: 500 });
+    }
+
     logger.error("Login error:", { error: String(error) });
 
     if (error instanceof ValidationError) {
-      return json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: 400 });
     }
 
-    return json({ error: "Authentication failed" }, { status: 401 });
+    return Response.json({ error: "Authentication failed" }, { status: 401 });
   }
 };

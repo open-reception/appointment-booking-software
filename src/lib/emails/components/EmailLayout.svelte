@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import type { SupportedLocale } from "#lib/const/locales.ts";
   import type { Snippet } from "svelte";
   import EmailText from "./EmailText.svelte";

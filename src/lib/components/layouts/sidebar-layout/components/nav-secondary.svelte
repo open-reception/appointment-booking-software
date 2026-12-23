@@ -2,32 +2,36 @@
   import * as Sidebar from "#lib/components/ui/sidebar/index.js";
   import { Text } from "#lib/components/ui/typography/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
+  import { resolve } from "$app/paths";
   import { isCurrentSection } from "#lib/utils/routes.ts";
   import DocsIcon from "@lucide/svelte/icons/book-open-text";
   import ExternalLinkIcon from "@lucide/svelte/icons/external-link";
   import SettingsIcon from "@lucide/svelte/icons/settings-2";
   import StaffIcon from "@lucide/svelte/icons/users";
   import { auth } from "#lib/stores/auth.ts";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import type { NavItem } from "..";
 
   const items: NavItem[] = [
     {
       title: m["nav.staff"](),
-      url: ROUTES.DASHBOARD.STAFF,
+      routeId: ROUTES.DASHBOARD.STAFF,
+      url: resolve(ROUTES.DASHBOARD.STAFF),
       isTenantOnly: true,
       icon: StaffIcon,
       roles: ["GLOBAL_ADMIN", "TENANT_ADMIN"],
     },
     {
       title: m["nav.settings"](),
-      url: ROUTES.DASHBOARD.SETTINGS.MAIN,
+      routeId: ROUTES.DASHBOARD.SETTINGS.MAIN,
+      url: resolve(ROUTES.DASHBOARD.SETTINGS.MAIN),
       isTenantOnly: true,
       icon: SettingsIcon,
       roles: ["GLOBAL_ADMIN", "TENANT_ADMIN"],
     },
     {
       title: m["nav.documentation"](),
+      routeId: "",
       url: "https://open-reception.org",
       isTenantOnly: false,
       icon: DocsIcon,
@@ -41,7 +45,7 @@
     {#if item.isTenantOnly === false || $auth.user?.tenantId}
       {#if $auth.user && item.roles.includes($auth.user?.role)}
         <Sidebar.MenuItem>
-          <Sidebar.MenuButton isActive={isCurrentSection(item.url)} tooltipContent={item.title}>
+          <Sidebar.MenuButton isActive={isCurrentSection(item.routeId)} tooltipContent={item.title}>
             <!-- eslint-disable svelte/no-navigation-without-resolve -->
             {#snippet child({ props })}
               <a

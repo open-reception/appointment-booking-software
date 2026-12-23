@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import { logger } from "#lib/logger/index.ts";
@@ -114,7 +114,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
 
     const throttleResult = await challengeThrottleService.checkThrottle(binding, "passkey");
     if (!throttleResult.allowed) {
-      return json(
+      return Response.json(
         {
           error: "Too many bootstrap attempts. Please try again later.",
           retryAfterMs: throttleResult.retryAfterMs,
@@ -140,7 +140,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       tunnelId: body.tunnelId,
     });
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to create bootstrap challenge", error);
     if (error instanceof z.ZodError) {

@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { AgentService } from "#lib/server/services/agent-service.ts";
 import {
   ValidationError,
@@ -404,7 +403,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       absence,
     });
   } catch (error) {
@@ -464,7 +463,7 @@ export const PUT: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Absence updated successfully",
       absence: updatedAbsence,
     });
@@ -515,7 +514,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
     const deleted = await agentService.deleteAbsence(absenceId);
 
     if (!deleted) {
-      return json({ error: "Absence not found" }, { status: 404 });
+      return Response.json({ error: "Absence not found" }, { status: 404 });
     }
 
     log.debug("Agent absence deleted successfully", {
@@ -525,7 +524,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Absence deleted successfully",
     });
   } catch (error) {

@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { AgentService } from "#lib/server/services/agent-service.ts";
 import {
   ValidationError,
@@ -320,7 +319,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       agent,
     });
   } catch (error) {
@@ -365,7 +364,7 @@ export const PUT: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Agent updated successfully",
       agent: updatedAgent,
     });
@@ -418,7 +417,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Agent deleted successfully",
     });
   } catch (error) {

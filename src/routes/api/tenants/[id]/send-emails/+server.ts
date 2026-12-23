@@ -13,7 +13,6 @@ import {
 } from "#lib/server/utils/errors.ts";
 import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 
 // Register OpenAPI documentation for POST
@@ -170,7 +169,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
     await Promise.all(sentEmails);
 
     log.debug("E-Mails successfully sent", { tenantId });
-    return json({});
+    return Response.json({});
   } catch (error) {
     logError(log)("Error sending e-mails", error, locals.user?.id, params.id);
 

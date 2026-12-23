@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Card } from "#lib/components/ui/card/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import * as Select from "#lib/components/ui/select/index.ts";

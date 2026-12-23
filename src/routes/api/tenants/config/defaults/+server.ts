@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
@@ -82,9 +81,9 @@ export const GET: RequestHandler = async () => {
 
     log.debug("Default configuration retrieved successfully");
 
-    return json(defaults);
+    return Response.json(defaults);
   } catch (error) {
     log.error("Error getting default configuration:", JSON.stringify(error || "?"));
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

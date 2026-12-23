@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";
 import logger from "#lib/logger/index.ts";
 import { normalizeEmail } from "#lib/utils.ts";

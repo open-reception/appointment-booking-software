@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 import {
   AuthorizationError,
@@ -276,7 +275,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
     });
 
     // Stripping data, because we only us this for notification previews
-    return json({
+    return Response.json({
       appointment: {
         id: appointment.id,
         appointmentDate: appointment.appointmentDate,
@@ -369,7 +368,7 @@ export const PUT: RequestHandler = async ({ params, locals, request }) => {
     );
 
     if (!updated) {
-      return json({ error: "Appointment not found" }, { status: 404 });
+      return Response.json({ error: "Appointment not found" }, { status: 404 });
     }
 
     log.debug("Appointment updated successfully", {
@@ -378,7 +377,7 @@ export const PUT: RequestHandler = async ({ params, locals, request }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json(updated);
+    return Response.json(updated);
   } catch (error) {
     logError(log)("Error updating appointment", error, locals.user?.id, params.id);
 

@@ -119,6 +119,7 @@ describe("POST /api/admin/tenant", () => {
     getAll: vi.fn(),
     delete: vi.fn(),
     serialize: vi.fn(),
+    parse: vi.fn(),
   };
 
   const createRequestEvent = (body: any, user: any = mockUser): RequestEvent => ({

@@ -13,7 +13,6 @@ import {
   ValidationError,
 } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 
 const requestSchema = z.object({
@@ -116,7 +115,7 @@ export const PUT: RequestHandler = async ({ request, locals }) => {
       userId: locals.user.id,
     });
 
-    return json({
+    return Response.json({
       name: user.name,
       language: user.language,
     });

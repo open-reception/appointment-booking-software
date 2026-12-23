@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { CenterLoadingState, CenterState } from "#lib/components/templates/empty-state/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { InlineCode } from "#lib/components/ui/inline-code/index.ts";

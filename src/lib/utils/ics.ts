@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import type { TPublicTenant } from "#lib/types/public.ts";
 import * as ics from "ics";
 

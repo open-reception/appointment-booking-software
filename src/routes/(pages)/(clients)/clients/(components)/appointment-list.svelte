@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import type { DecryptedAppointment } from "#lib/client/appointment-crypto.ts";
   import * as Alert from "#lib/components/ui/alert/index.ts";
   import { AppointmentDetails } from "#lib/components/ui/appointment-details/index.ts";
@@ -15,6 +14,7 @@
   import { publicStore } from "#lib/stores/public.ts";
   import { toDisplayDateTime } from "#lib/utils/datetime.ts";
   import { getCurrentTranslation } from "#lib/utils/localizations.ts";
+  import { resolve } from "$app/paths";
   import { CircleAlert } from "@lucide/svelte";
   import { onMount } from "svelte";
   import { toast } from "svelte-sonner";

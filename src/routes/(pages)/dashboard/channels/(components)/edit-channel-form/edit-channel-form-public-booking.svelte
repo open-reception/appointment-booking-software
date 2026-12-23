@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";
@@ -12,6 +12,7 @@
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { formSchema } from ".";
   import { FormSplit } from "#lib/components/templates/form-split/index.ts";
+  import { resolve } from "$app/paths";
 
   let { entity }: { entity: TChannelWithFullAgents } = $props();
 
@@ -42,7 +43,7 @@
   const { form: formData, enhance } = form;
 </script>
 
-<Form.Root {enhance} action={`${ROUTES.DASHBOARD.CHANNELS}?/edit`}>
+<Form.Root {enhance} action={`${resolve(ROUTES.DASHBOARD.CHANNELS)}?/edit`}>
   <Form.Field {form} name="id" class="hidden">
     <Form.Control>
       {#snippet children({ props })}
@@ -74,9 +75,9 @@
       <Form.Field {form} name="requiresConfirmation">
         <Form.Control>
           {#snippet children({ props })}
-            <Form.Label
-              >{m["channels.edit.publicBooking.general.requiresConfirmation.title"]()}</Form.Label
-            >
+            <Form.Label>
+              {m["channels.edit.publicBooking.general.requiresConfirmation.title"]()}
+            </Form.Label>
             <CheckboxWithLabel
               {...props}
               bind:value={$formData.requiresConfirmation}

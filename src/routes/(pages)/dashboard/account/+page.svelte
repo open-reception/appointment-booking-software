@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
   import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
@@ -8,6 +7,7 @@
   import * as Item from "#lib/components/ui/item/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
   import { auth } from "#lib/stores/auth.ts";
+  import { resolve } from "$app/paths";
 </script>
 
 <SidebarLayout
@@ -29,7 +29,7 @@
       <!-- <GroupItem
         title={m["account.change-email.title"]()}
         description={m["account.change-email.description"]()}
-        href={resolve(ROUTES.DASHBOARD.ACCOUNT.CHANGE_EMAIL)}
+        href={resolve(resolve(ROUTES.DASHBOARD.ACCOUNT.CHANGE_EMAIL))}
       /> -->
       <GroupItem
         title={m["account.passkeys.title"]()}

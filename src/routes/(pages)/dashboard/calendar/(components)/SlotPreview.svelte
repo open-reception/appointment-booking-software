@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { calendarStore } from "#lib/stores/calendar.ts";
   import { channels as channelsStore } from "#lib/stores/channels.ts";

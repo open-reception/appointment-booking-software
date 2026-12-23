@@ -1,12 +1,13 @@
 <script lang="ts">
-  import * as Form from "#lib/components/ui/form/index.ts";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { CenteredCard } from "#lib/components/layouts/index.ts";
-  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
-  import LoginForm from "./login-form.svelte";
-  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
   import { Button } from "#lib/components/ui/button/index.ts";
+  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
+  import { resolve } from "$app/paths";
+  import LoginForm from "./login-form.svelte";
 
   const formId = "create-account-form";
   let isHidingSubmit = $state(true);
@@ -31,7 +32,7 @@
 
 <PageWithClaim isWithLanguageSwitch>
   {#snippet left()}
-    <Button href={ROUTES.MAIN} size="sm" variant="link">{m["home"]()}</Button>
+    <Button href={resolve(ROUTES.MAIN)} size="sm" variant="link">{m["home"]()}</Button>
   {/snippet}
   <CenteredCard.Root>
     <CenteredCard.Header>

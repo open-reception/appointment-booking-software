@@ -1,6 +1,6 @@
 <script lang="ts">
   import { browser } from "$app/env";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { LocalizedText } from "#lib/components/ui/public/index.ts";
   import { Skeleton } from "#lib/components/ui/skeleton/index.ts";

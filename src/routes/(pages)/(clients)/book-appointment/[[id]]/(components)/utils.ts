@@ -90,7 +90,7 @@ export const proceed = (
           newAppointment: updatedAppointment,
         }));
       }
-      goto(resolve(`${ROUTES.BOOK_APPOINTMENT}/${newAppointment.channel}`));
+      goto(resolve(ROUTES.BOOK_APPOINTMENT, { id: newAppointment.channel }));
       return { ...newAppointment, step: "SELECT_AGENT" };
     }
     default:
@@ -99,7 +99,7 @@ export const proceed = (
 };
 
 export const resest = () => {
-  goto(resolve(ROUTES.BOOK_APPOINTMENT), { invalidateAll: true });
+  goto(resolve(ROUTES.BOOK_APPOINTMENT, { id: "" }), { refreshAll: true });
 };
 
 export const fetchSchedule = async (opts: {

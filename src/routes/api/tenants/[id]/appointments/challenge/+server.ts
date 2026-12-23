@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import { getTenantDb } from "#lib/server/db/index.ts";
@@ -137,7 +137,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
   try {
     const tenantId = params.id;
     if (!tenantId) {
-      return json({ error: "Tenant ID is required" }, { status: 400 });
+      return Response.json({ error: "Tenant ID is required" }, { status: 400 });
     }
 
     const body = await request.json();
@@ -153,7 +153,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
         failedAttempts: throttleResult.failedAttempts,
       });
 
-      return json(
+      return Response.json(
         {
           error: "Too many failed attempts. Please try again later.",
           retryAfterMs: throttleResult.retryAfterMs,
@@ -189,7 +189,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       logger.warn("Client tunnel not found for challenge", {
         tenantId,
       });
-      return json({ error: "Tenant or client not found" }, { status: 404 });
+      return Response.json({ error: "Tenant or client not found" }, { status: 404 });
     }
 
     const tunnel = tunnelResult[0];
@@ -232,7 +232,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       challengeLength: challenge.length,
     });
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to create challenge", error);
     if (error instanceof z.ZodError) {

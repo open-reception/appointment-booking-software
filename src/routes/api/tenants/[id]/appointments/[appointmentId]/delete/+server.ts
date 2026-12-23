@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 import {
@@ -161,7 +160,7 @@ export const DELETE: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Appointment deleted successfully",
     });
   } catch (error) {

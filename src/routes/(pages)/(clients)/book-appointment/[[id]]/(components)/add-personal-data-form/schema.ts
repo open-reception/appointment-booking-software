@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import { z } from "zod/v4";
 
 export const createFormSchema = (requirePhone?: boolean) => {

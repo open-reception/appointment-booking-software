@@ -28,7 +28,7 @@
 </script>
 
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import type { ListItemAction } from "#lib/components/templates/list/list-item.svelte";
   import {
     buttonVariants,

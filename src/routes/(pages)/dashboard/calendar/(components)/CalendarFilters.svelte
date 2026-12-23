@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
   import { Label } from "#lib/components/ui/label/index.ts";

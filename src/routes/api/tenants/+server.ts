@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import { BackendError, ConflictError, InternalError, logError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -195,7 +194,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
       shortName: body.shortName,
     });
 
-    return json(
+    return Response.json(
       {
         message: "Tenant created successfully",
         tenant: {
@@ -251,7 +250,7 @@ export const GET: RequestHandler = async ({ locals }) => {
         requestedBy: locals.user?.id,
       });
 
-      return json({
+      return Response.json({
         tenants: tenants,
       });
     } else {
@@ -273,7 +272,7 @@ export const GET: RequestHandler = async ({ locals }) => {
         requestedBy: locals.user?.id,
       });
 
-      return json({
+      return Response.json({
         tenants,
       });
     }

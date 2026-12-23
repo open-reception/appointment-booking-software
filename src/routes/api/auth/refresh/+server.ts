@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { SessionService } from "#lib/server/auth/session-service.ts";
 import type { RequestHandler } from "./$types";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
@@ -66,7 +65,7 @@ export const POST: RequestHandler = async ({ cookies }) => {
     const accessToken = cookies.get("access_token");
 
     if (!accessToken) {
-      return json({ error: "Access token is required" }, { status: 400 });
+      return Response.json({ error: "Access token is required" }, { status: 400 });
     }
 
     // Get the (possibly invalid) session from the database
@@ -75,11 +74,11 @@ export const POST: RequestHandler = async ({ cookies }) => {
     const oldSession = oldSessionId ? await SessionService.getUserSession(oldSessionId) : null;
 
     if (!oldSession) {
-      return json({ error: "No valid session found for user" }, { status: 401 });
+      return Response.json({ error: "No valid session found for user" }, { status: 401 });
     }
 
     if (isBefore(oldSession.expiresAt, subMinutes(new Date(), REFRESH_OFFSET))) {
-      return json(
+      return Response.json(
         {
           message: "Session still valid, no refresh needed",
           expiresAt: oldSession.expiresAt.toISOString(),
@@ -91,7 +90,7 @@ export const POST: RequestHandler = async ({ cookies }) => {
     const result = await SessionService.refreshSession(oldSession.refreshToken);
 
     if (!result) {
-      return json({ error: "Invalid or expired refresh token" }, { status: 401 });
+      return Response.json({ error: "Invalid or expired refresh token" }, { status: 401 });
     }
 
     logger.info("Token refresh successful");
@@ -105,12 +104,12 @@ export const POST: RequestHandler = async ({ cookies }) => {
       expires: result.expiresAt,
     });
 
-    return json({
+    return Response.json({
       message: "Token refresh successful",
       expiresAt: result.expiresAt.toISOString(),
     });
   } catch (error) {
     logger.error("Token refresh error:", { error: String(error) });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

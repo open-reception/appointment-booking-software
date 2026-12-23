@@ -1,5 +1,4 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import { UniversalLogger } from "#lib/logger/index.ts";
 import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
@@ -162,7 +161,7 @@ export const POST: RequestHandler = async ({ params, request }) => {
       tunnelId,
     });
 
-    return json({
+    return Response.json({
       success: true,
       tunnelId,
       message: "PIN reset completed successfully",
@@ -170,20 +169,20 @@ export const POST: RequestHandler = async ({ params, request }) => {
   } catch (error) {
     if (error instanceof z.ZodError) {
       logger.warn("Validation error in PIN reset complete", { error: error });
-      return json({ error: "Invalid request data", details: error }, { status: 400 });
+      return Response.json({ error: "Invalid request data", details: error }, { status: 400 });
     }
 
     if (error instanceof NotFoundError) {
       logger.warn("Token or client not found in PIN reset complete", { tenantId });
-      return json({ error: error.message }, { status: 404 });
+      return Response.json({ error: error.message }, { status: 404 });
     }
 
     if (error instanceof ValidationError) {
       logger.warn("Validation error in PIN reset complete", { error: error.message });
-      return json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: 400 });
     }
 
     logger.error("Unexpected error in PIN reset complete", { error: String(error), tenantId });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

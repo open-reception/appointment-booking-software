@@ -8,6 +8,7 @@ import { formSchema as editFormSchema } from "./(components)/edit-tenant-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-tenant-form";
 import type { TTenant } from "#lib/types/tenant.ts";
 import { ALLOW_FEATURE_FLAGS } from "$app/env/private";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 const hasFeatureFlags = ALLOW_FEATURE_FLAGS === "true";
@@ -24,7 +25,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {

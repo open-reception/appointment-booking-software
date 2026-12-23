@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
+  import { m } from "#i18n/messages.js";
+  import { LanguageSwitch } from "#lib/components/templates/language-switch/index.ts";
   import * as Avatar from "#lib/components/ui/avatar/index.ts";
   import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
   import * as Sidebar from "#lib/components/ui/sidebar/index.ts";
   import { useSidebar } from "#lib/components/ui/sidebar/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { nameToAvatarFallback } from "#lib/utils/name.ts";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import ChevronsUpDownIcon from "@lucide/svelte/icons/chevrons-up-down";
   import LogOutIcon from "@lucide/svelte/icons/log-out";
   import AccountIcon from "@lucide/svelte/icons/shield-user";
-  import { auth } from "#lib/stores/auth.ts";
-  import { nameToAvatarFallback } from "#lib/utils/name.ts";
-  import { LanguageSwitch } from "#lib/components/templates/language-switch/index.ts";
-  import { m } from "$i18n/messages";
-  import { resolve } from "$app/paths";
 
   const sidebar = useSidebar();
 </script>

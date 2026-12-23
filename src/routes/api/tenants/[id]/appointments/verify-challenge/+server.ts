@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import { getTenantDb } from "#lib/server/db/index.ts";
@@ -223,7 +223,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       tunnelId: tunnel.id,
     });
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to verify challenge", error);
 

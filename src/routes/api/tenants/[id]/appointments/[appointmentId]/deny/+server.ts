@@ -1,4 +1,4 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 import {
   BackendError,
@@ -138,7 +138,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       tenantId,
       appointmentId,
     });
-    return json({ success: true });
+    return Response.json({ success: true });
   } catch (error) {
     logError(log)("Error denying appointment", error);
 

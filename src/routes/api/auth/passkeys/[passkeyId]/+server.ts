@@ -1,4 +1,4 @@
-import { json, type RequestEvent } from "@sveltejs/kit";
+import { type RequestEvent } from "@sveltejs/kit";
 import { UserService } from "#lib/server/services/user-service.ts";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
@@ -245,7 +245,7 @@ export async function PUT({ params, request, locals }: RequestEvent) {
       userId,
     });
 
-    return json({
+    return Response.json({
       deviceName: updatedPasskey.deviceName,
     });
   } catch (error) {
@@ -363,7 +363,7 @@ export async function DELETE({ params, locals, request }: RequestEvent) {
       }
     }
 
-    return json({
+    return Response.json({
       message: "Passkey deleted successfully",
       deletedPasskeyId: passkeyId,
     });

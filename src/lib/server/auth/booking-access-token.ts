@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 import { randomUUID } from "node:crypto";
-import { MANAGEMENT_DOMAIN, JWT_SECRET } from "$app/env/private";
+import { MANAGEMENT_DOMAIN, JWT_SECRET as JWT_SECRET_ENV } from "$app/env/private";
 import { UniversalLogger } from "#lib/logger/index.ts";
 import { bookingAccessTokenStore } from "#lib/server/services/booking-access-token-store.ts";
 
@@ -18,11 +18,11 @@ if (!process.env.BUILDING && !MANAGEMENT_DOMAIN) {
   throw new Error("Mandatory ENV variable MANAGEMENT_DOMAIN is missing!");
 }
 
-if (!process.env.BUILDING && !JWT_SECRET) {
+if (!process.env.BUILDING && !JWT_SECRET_ENV) {
   throw new Error("Mandatory ENV variable JWT_SECRET is missing!");
 }
 
-const JWT_SECRET = new TextEncoder().encode(JWT_SECRET as string);
+const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_ENV as string);
 
 export interface BookingAccessTokenPayload {
   tenantId: string;

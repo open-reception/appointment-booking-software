@@ -4,7 +4,7 @@ import { changeTenantUsingApi } from "#lib/utils/tenants.ts";
 import { toast } from "svelte-sonner";
 import { get, writable } from "svelte/store";
 import { auth } from "./auth";
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import { goto } from "$app/navigation";
 import { ROUTES } from "#lib/const/routes.ts";
 import { agents } from "./agents";

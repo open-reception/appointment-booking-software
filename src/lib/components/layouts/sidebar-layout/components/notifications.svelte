@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Badge } from "#lib/components/ui/badge/index.ts";
   import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
   import * as Popover from "#lib/components/ui/popover/index.ts";

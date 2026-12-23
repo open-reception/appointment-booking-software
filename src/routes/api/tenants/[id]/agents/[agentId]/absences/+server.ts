@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { AgentService } from "#lib/server/services/agent-service.ts";
 import {
   ValidationError,
@@ -355,7 +354,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json(
+    return Response.json(
       {
         message: "Absence created successfully",
         absence: newAbsence,
@@ -412,7 +411,7 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       absences,
     });
   } catch (error) {

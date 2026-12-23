@@ -39,8 +39,13 @@ function createAuthStore() {
     isInactive: false,
   });
 
+  const logout = async () => {
+    await goto(resolve(ROUTES.LOGOUT));
+  };
+
   return {
     ...store,
+    logout,
     setAuthenticated: (isAuthenticated: boolean) => {
       store.update((state) => ({ ...state, isAuthenticated }));
     },
@@ -120,7 +125,8 @@ function createAuthStore() {
 
       // Logs user out after 15 minutes of inactivity
       if (diff > 15 * 60 * 1000) {
-        goto(resolve(ROUTES.LOGOUT));
+        await logout();
+        return;
       }
 
       // Triggers inactivity modal after 10 minutes

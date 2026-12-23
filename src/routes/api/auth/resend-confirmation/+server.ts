@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { UserService } from "#lib/server/services/user-service.ts";
 import { NotFoundError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "./$types";
@@ -75,7 +74,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
     // Resend confirmation email
     await UserService.resendConfirmationEmail(body.email, url);
 
-    return json(
+    return Response.json(
       {
         message: "Confirmation email resent successfully. Please check your email.",
       },
@@ -86,9 +85,9 @@ export const POST: RequestHandler = async ({ request, url }) => {
     log.error("Resend confirmation error:", JSON.stringify(error || "?"));
 
     if (error instanceof NotFoundError) {
-      return json({ error: "No user found with this email address" }, { status: 404 });
+      return Response.json({ error: "No user found with this email address" }, { status: 404 });
     }
 
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

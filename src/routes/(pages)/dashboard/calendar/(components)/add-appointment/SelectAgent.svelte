@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { Text } from "#lib/components/ui/typography/index.ts";
   import type { CalendarAgent } from "#lib/server/services/schedule-service.ts";

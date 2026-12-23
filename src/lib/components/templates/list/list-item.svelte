@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Badge, type BadgeVariant } from "#lib/components/ui/badge/index.ts";
   import * as ButtonGroup from "#lib/components/ui/button-group/index.ts";
   import { Button } from "#lib/components/ui/button/index.js";

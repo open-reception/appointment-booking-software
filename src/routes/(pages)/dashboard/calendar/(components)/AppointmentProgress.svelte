@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { buttonVariants } from "#lib/components/ui/button/index.js";
   import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
   import { Separator } from "#lib/components/ui/separator/index.ts";

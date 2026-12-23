@@ -1,5 +1,5 @@
-import { m } from "$i18n/messages";
-import { getLocale } from "$i18n/runtime";
+import { m } from "#i18n/messages.js";
+import { getLocale } from "#i18n/runtime.js";
 import type { TCalendarSlot } from "#lib/types/calendar.ts";
 import {
   CalendarDate,

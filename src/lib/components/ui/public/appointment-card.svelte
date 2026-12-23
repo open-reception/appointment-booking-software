@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import * as Card from "#lib/components/ui/card/index.ts";
   import { Headline, Text } from "#lib/components/ui/typography/index.ts";
   import { publicStore } from "#lib/stores/public.ts";

@@ -3,7 +3,6 @@ import logger from "#lib/logger/index.ts";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import { InternalError, logError, NotFoundError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { getTenantIdByDomain } from "../utils";
 
 // Register OpenAPI documentation
@@ -75,7 +74,7 @@ export const GET: RequestHandler = async ({ url }) => {
       return new NotFoundError(ERRORS.DOMAINS.NOT_FOUND).toJson();
     }
 
-    return json({});
+    return Response.json({});
   } catch (error) {
     logError(log)(`Error verifying domain ${domain}`, error);
     return new InternalError().toJson();

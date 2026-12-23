@@ -1,5 +1,5 @@
 import { dev } from "$app/env";
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import AppointmentBooked from "#lib/emails/AppointmentBooked.svelte";
 import AppointmentCancelled from "#lib/emails/AppointmentCancelled.svelte";
 import AppointmentRejected from "#lib/emails/AppointmentRejected.svelte";

@@ -9,13 +9,14 @@ import { formSchema as deleteFormSchema } from "./(components)/delete-channel-fo
 import { formSchema as pauseFormSchema } from "./(components)/pause-channel-form";
 import type { TChannel } from "#lib/types/channel.ts";
 import { getCurrentTranslation, removeEmptyTranslations } from "#lib/utils/localizations.ts";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
 export const load = async (event) => {
   if (!event.locals.user?.tenantId) {
     log.error("User trying to access channels, but has no tenantId");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   const list = event
@@ -29,7 +30,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {
@@ -64,7 +65,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to add a channel, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(`/api/tenants/${event.locals.user?.tenantId}/channels`, {
@@ -114,7 +115,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to edit a channel, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -163,7 +164,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to delete a channel, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -206,7 +207,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to pause/unpause a channel, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(

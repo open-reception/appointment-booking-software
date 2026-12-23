@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { Passkey } from "#lib/components/ui/passkey/index.ts";
   import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";

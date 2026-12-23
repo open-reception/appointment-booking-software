@@ -11,7 +11,6 @@
  * - This ensures only properly authenticated users can access their key shards
  */
 
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
@@ -217,7 +216,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       passkeyId: staffCrypto.passkeyId,
     });
 
-    return json({
+    return Response.json({
       publicKey: staffCrypto.publicKey,
       privateKeyShare: staffCrypto.privateKeyShare,
       passkeyId: staffCrypto.passkeyId,

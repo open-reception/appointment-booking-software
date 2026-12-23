@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import { UniversalLogger } from "#lib/logger/index.ts";
@@ -71,12 +70,12 @@ export const GET: RequestHandler = async ({ locals }) => {
   try {
     // User is already authenticated via authHandle
     if (!locals.user) {
-      return json({ authenticated: false, message: "Not authenticated" }, { status: 401 });
+      return Response.json({ authenticated: false, message: "Not authenticated" }, { status: 401 });
     }
 
     logger.debug("Session check", { userId: locals.user.id });
 
-    return json({
+    return Response.json({
       authenticated: true,
       user: {
         id: locals.user.id,
@@ -90,6 +89,6 @@ export const GET: RequestHandler = async ({ locals }) => {
     });
   } catch (error) {
     logger.error("Session check error:", { error: String(error) });
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
   import CalendarWeekWorkdays from "#lib/assets/custom-icons/calendar-week-workdays.svelte";
   import CalendarWeek from "#lib/assets/custom-icons/calendar-week.svelte";
   import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";

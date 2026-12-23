@@ -21,7 +21,7 @@ import {
   logError,
 } from "#lib/server/utils/errors.ts";
 import type { AppointmentResponse } from "#lib/types/appointment.ts";
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
 
 const requestSchema = z.object({
@@ -356,12 +356,15 @@ export const POST: RequestHandler = async ({ request, params }) => {
       // Don't throw - email failure shouldn't fail the appointment creation
     }
     await consumeBookingAccessToken(tokenPayload);
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to add appointment to tunnel", error);
 
     if (error instanceof z.ZodError) {
-      return json({ error: "Invalid request data", details: error.issues }, { status: 400 });
+      return Response.json(
+        { error: "Invalid request data", details: error.issues },
+        { status: 400 },
+      );
     }
 
     if (error instanceof BackendError) {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/env";
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
   import { Button } from "#lib/components/ui/button/index.ts";
   import * as Calendar from "#lib/components/ui/calendar/index.ts";
   import Day from "#lib/components/ui/calendar-custom/day.svelte";

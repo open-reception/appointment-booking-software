@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { NotificationService } from "#lib/server/services/notification-service.ts";
 import {
   ValidationError,
@@ -193,7 +192,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       notificationId,
     });
 
-    return json({
+    return Response.json({
       message: "Notification deleted successfully",
     });
   } catch (error) {
@@ -244,7 +243,7 @@ export const PUT: RequestHandler = async ({ params, locals }) => {
       notificationId,
     });
 
-    return json({
+    return Response.json({
       message: "Notification marked as read successfully",
     });
   } catch (error) {

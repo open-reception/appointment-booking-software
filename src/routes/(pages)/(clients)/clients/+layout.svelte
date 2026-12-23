@@ -2,7 +2,7 @@
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { CenteredCard } from "#lib/components/layouts/index.ts";
   import { CenterLoadingState } from "#lib/components/templates/empty-state/index.ts";
   import { ROUTES } from "#lib/const/routes.js";

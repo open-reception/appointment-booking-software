@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { AgentService } from "#lib/server/services/agent-service.ts";
 import {
   ValidationError,
@@ -232,7 +231,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json(
+    return Response.json(
       {
         message: "Agent created successfully",
         agent: newAgent,
@@ -277,7 +276,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       agents,
     });
   } catch (error) {

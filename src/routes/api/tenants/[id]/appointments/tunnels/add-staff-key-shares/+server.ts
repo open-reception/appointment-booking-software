@@ -7,7 +7,6 @@
  */
 
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 import { logger } from "#lib/logger/index.ts";
 import {
@@ -275,7 +274,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 
       const wasAlreadyGranted = staffUser[0].confirmationState === "ACCESS_GRANTED";
 
-      return json({
+      return Response.json({
         success: true,
         message: wasAlreadyGranted
           ? "All key shares already exist"
@@ -313,7 +312,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
       skippedCount: duplicateKeyShares.length,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: `Successfully added ${result.length} key shares`,
       added: result.length,

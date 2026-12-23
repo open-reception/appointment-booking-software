@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { ScheduleService } from "#lib/server/services/schedule-service.ts";
 import {
   BackendError,
@@ -202,7 +201,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
       endDate: endDate.toISOString(),
     });
 
-    return json(result);
+    return Response.json(result);
   } catch (error) {
     logError(log)("Error getting calendar", error, undefined, params.id);
 

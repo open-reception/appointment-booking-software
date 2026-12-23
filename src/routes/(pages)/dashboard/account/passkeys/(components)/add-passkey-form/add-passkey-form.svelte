@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invalidate } from "$app/navigation";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
   import * as Form from "#lib/components/ui/form/index.ts";
   import { Input } from "#lib/components/ui/input/index.ts";

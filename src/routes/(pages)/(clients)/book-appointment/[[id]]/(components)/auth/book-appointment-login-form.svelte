@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
   import * as Alert from "#lib/components/ui/alert/index.ts";
   import * as Form from "#lib/components/ui/form/index.ts";

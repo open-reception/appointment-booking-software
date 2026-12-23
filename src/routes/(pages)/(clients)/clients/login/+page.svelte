@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages.js";
+  import { m } from "#i18n/messages.js";
   import { CenteredCard } from "#lib/components/layouts/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
+  import { resolve } from "$app/paths";
   import * as Form from "#lib/components/ui/form/index.ts";
   import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
   import { ROUTES } from "#lib/const/routes.ts";

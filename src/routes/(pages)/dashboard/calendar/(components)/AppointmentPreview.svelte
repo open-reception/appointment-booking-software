@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import type { AppointmentData } from "#lib/client/appointment-crypto.ts";
   import { Button, type ButtonProps } from "#lib/components/ui/button/index.ts";
   import { Text } from "#lib/components/ui/typography/index.ts";

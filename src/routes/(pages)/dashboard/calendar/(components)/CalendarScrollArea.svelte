@@ -6,7 +6,7 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { cubicOut, cubicIn } from "svelte/easing";
   import type { TransitionConfig } from "svelte/transition";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { sidebar } from "#lib/stores/sidebar.ts";
   import { innerWidth } from "svelte/reactivity/window";
 

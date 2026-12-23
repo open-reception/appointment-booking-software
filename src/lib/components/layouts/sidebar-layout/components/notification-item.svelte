@@ -2,7 +2,7 @@
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import { getStaffKeyShares } from "#lib/client/crypto.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { Text } from "#lib/components/ui/typography/index.ts";

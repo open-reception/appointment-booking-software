@@ -23,7 +23,7 @@
   import type { Component } from "svelte";
   import { Text } from "../typography";
   import { Input } from "../input";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
 
   type Selection = {
     x: number;

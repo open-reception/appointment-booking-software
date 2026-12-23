@@ -5,7 +5,7 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { deadlineUnits } from "./utils";
   import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
-  import { m } from "$i18n/messages";
+  import { m } from "#i18n/messages.js";
   import Input from "../input/input.svelte";
   import type { Deadline } from "#lib/server/schema/channels.ts";
 

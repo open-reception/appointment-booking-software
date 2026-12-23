@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { NotificationService } from "#lib/server/services/notification-service.ts";
 import {
   ValidationError,
@@ -111,7 +110,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       hasUnread,
     });
 
-    return json({
+    return Response.json({
       hasUnread,
     });
   } catch (error) {

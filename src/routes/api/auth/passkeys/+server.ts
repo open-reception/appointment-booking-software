@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { UserService } from "#lib/server/services/user-service.ts";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import { AuthenticationError, BackendError, ValidationError } from "#lib/server/utils/errors.ts";
@@ -180,7 +179,7 @@ export const GET: RequestHandler = async ({ locals }) => {
       passkeys: redactedPasskeys,
     });
 
-    return json(
+    return Response.json(
       {
         passkeys: redactedPasskeys,
       },
@@ -193,7 +192,7 @@ export const GET: RequestHandler = async ({ locals }) => {
       return error.toJson();
     }
 
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };
 
@@ -254,7 +253,7 @@ export const POST: RequestHandler = async ({ request, locals, cookies, url }) =>
       passkeyId: body.passkey.id,
     });
 
-    return json(
+    return Response.json(
       {
         message: "WebAuthn passkey added successfully",
         passkeyId: body.passkey.id,
@@ -266,13 +265,13 @@ export const POST: RequestHandler = async ({ request, locals, cookies, url }) =>
 
     // Handle unique constraint violation (passkey already exists)
     if (error instanceof Error && error.message.includes("unique constraint")) {
-      return json({ error: "This passkey is already registered" }, { status: 409 });
+      return Response.json({ error: "This passkey is already registered" }, { status: 409 });
     }
 
     if (error instanceof BackendError) {
       return error.toJson();
     }
 
-    return json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 };

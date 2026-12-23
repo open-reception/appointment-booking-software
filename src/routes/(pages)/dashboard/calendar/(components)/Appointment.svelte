@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
   import { AppointmentDetails } from "#lib/components/ui/appointment-details/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
   import { ResponsiveDialog } from "#lib/components/ui/responsive-dialog/index.ts";

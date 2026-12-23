@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   ValidationError,
@@ -419,7 +418,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
       updateFields: Object.keys(body),
     });
 
-    return json({
+    return Response.json({
       message: "Tenant metadata updated successfully",
       tenant: {
         id: updatedTenant.id,
@@ -483,7 +482,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       tenant: {
         id: tenantData.id,
         createdAt: tenantData.createdAt,
@@ -542,7 +541,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       message: "Tenant deleted successfully",
       result,
     });

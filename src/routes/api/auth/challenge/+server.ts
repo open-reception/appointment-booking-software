@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import { UserService } from "#lib/server/services/user-service.ts";
 import {
@@ -216,7 +215,7 @@ export const POST: RequestHandler = async ({ request, cookies, url }) => {
         failedAttempts: throttleResult.failedAttempts,
       });
 
-      return json(
+      return Response.json(
         {
           error: "Too many failed attempts. Please try again later.",
           retryAfterMs: throttleResult.retryAfterMs,
@@ -331,7 +330,7 @@ export const POST: RequestHandler = async ({ request, cookies, url }) => {
       isRegistration,
     });
 
-    return json({
+    return Response.json({
       challenge,
       allowCredentials,
       timeout: 60000, // 60 seconds

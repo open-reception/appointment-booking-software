@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import { ChannelService } from "#lib/server/services/channel-service.ts";
 import {
   ValidationError,
@@ -369,7 +368,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json(
+    return Response.json(
       {
         message: "Channel created successfully",
         channel: newChannel,
@@ -413,7 +412,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       channels,
     });
   } catch (error) {

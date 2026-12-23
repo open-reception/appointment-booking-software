@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
 import type { TStaff } from "#lib/types/users.ts";
 
