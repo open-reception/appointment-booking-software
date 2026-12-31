@@ -1,17 +1,18 @@
 <script lang="ts">
-  import { replaceState } from "$app/navigation";
+  import { m } from "#i18n/messages.js";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { closeDialog, ResponsiveDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { calendarStore } from "#lib/stores/calendar.ts";
+  import { channels as channelsStore } from "#lib/stores/channels.ts";
+  import { sidebar } from "#lib/stores/sidebar.ts";
+  import type { TAppointmentFilter, TCalendarMode } from "#lib/types/calendar.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { Button } from "$lib/components/ui/button";
-  import { closeDialog, ResponsiveDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { calendarStore } from "$lib/stores/calendar";
-  import { channels as channelsStore } from "$lib/stores/channels";
-  import { sidebar } from "$lib/stores/sidebar";
-  import type { TAppointmentFilter, TCalendarMode } from "$lib/types/calendar";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
   import { getLocalTimeZone, today, type CalendarDate } from "@internationalized/date";
   import { SlidersHorizontal } from "@lucide/svelte";
   import { createQuery, useQueryClient } from "@tanstack/svelte-query";
@@ -23,12 +24,12 @@
   import CalendarHeader from "./(components)/CalendarHeader.svelte";
   import CalendarLegend from "./(components)/CalendarLegend.svelte";
   import CalendarLines from "./(components)/CalendarLines.svelte";
+  import CalendarScrollArea from "./(components)/CalendarScrollArea.svelte";
   import CalendarWeek from "./(components)/CalendarWeek.svelte";
   import MoveAppointment from "./(components)/MoveAppointment.svelte";
   import { calendarMonthQuery } from "./(components)/queries";
   import { convertDate, getOperatingHours, openAppointmentById } from "./(components)/utils";
   import type { CalendarView } from "./types";
-  import CalendarScrollArea from "./(components)/CalendarScrollArea.svelte";
 
   const queryClient = useQueryClient();
   const tenantId = $derived($auth.user?.tenantId);
@@ -36,9 +37,7 @@
   const curItem = $derived($calendarStore.curItem);
   const channels = $derived($channelsStore.channels);
   let selectedDate: CalendarDate = $state(
-    "date" in page.state
-      ? convertDate(history?.state["sveltekit:states"].date)
-      : today(getLocalTimeZone()),
+    page.state.date ? convertDate(page.state.date.toString()) : today(getLocalTimeZone()),
   );
   const query = createQuery(() => calendarMonthQuery(tenantId as string, selectedDate));
   const calendar = $derived(query.data);
@@ -49,60 +48,48 @@
     mode: "VIEW",
   });
   let view: CalendarView = $state(page.data.calendarView);
+  // this is somehow broken
   let hours = $derived.by(() => getOperatingHours(channels, calendar));
   let scale = $state(page.data.calendarZoom);
   let isCalendarScrollableRight = $state(false);
 
   $effect(() => {
-    if (calendar && history.state["sveltekit:states"]?.appointmentId) {
+    const appointmentId = page.state.appointmentId;
+    if (calendar && appointmentId) {
       // Wait 100ms to ensure that the calendar items are rendered
       setTimeout(() => {
-        openAppointmentById(
-          calendar,
-          channels,
-          history.state["sveltekit:states"].appointmentId,
-          () => {
-            replaceState("", {});
-          },
-        );
+        openAppointmentById(calendar, channels, appointmentId, () => {
+          goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
+        });
       }, 100);
     }
   });
 
   // Navigating to appointment, if calendar is already mounted
   $effect(() => {
-    if (
-      "isNavigatingOnCalendarPage" in page.state &&
-      "date" in page.state &&
-      "appointmentId" in page.state
-    ) {
+    if (page.state.isNavigatingOnCalendarPage && page.state.date && page.state.appointmentId) {
       shownAppointments = "all";
 
       // navigate to date
-      const date = convertDate(page.state.date as string);
+      const date = convertDate(page.state.date);
       if (date.toString() !== selectedDate.toString()) {
         selectedDate = date;
       }
 
       // open appointment
-      if (calendar) {
-        openAppointmentById(
-          calendar,
-          channels,
-          history.state["sveltekit:states"].appointmentId,
-          () => {
-            replaceState("", {});
-          },
-        );
+      const appointmentId = page.state.appointmentId;
+      if (calendar && appointmentId) {
+        openAppointmentById(calendar, channels, appointmentId, () => {
+          goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
+        });
       }
     }
   });
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.date) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { date, ...rest } = history.state["sveltekit:states"];
-      replaceState("", rest);
+    const { date, ...rest } = page.state;
+    if (date) {
+      goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true, state: rest });
     }
   });
 
@@ -134,6 +121,7 @@
       bind:shownAgents
       bind:shownChannels
     />
+
     <CalendarScrollArea {hours} {scale} {shownAgents} bind:isCalendarScrollableRight>
       {#if view === "day"}
         <CalendarLegend day={selectedDate} isLoading={calendar === undefined} bind:scale />

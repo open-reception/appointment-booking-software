@@ -7,13 +7,13 @@ import { z } from "zod";
 import { NotFoundError, ValidationError, InternalError } from "../utils/errors";
 import { uuidv7 } from "uuidv7";
 import { addMinutes } from "date-fns";
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 import {
   generateRecoveryPassphrase,
   hashPassphrase,
   validatePassphraseStrength,
 } from "../utils/passphrase";
-import { env } from "$env/dynamic/private";
+import { MANAGEMENT_DOMAIN } from "$app/env/private";
 import { sendConfirmationEmail } from "../email/email-service";
 import type { SelectTenant } from "../db/central-schema";
 import { TenantAdminService } from "./tenant-admin-service";
@@ -21,7 +21,7 @@ import { InviteService } from "./invite-service";
 import type { PgTransaction } from "drizzle-orm/pg-core";
 import type { PostgresJsQueryResultHKT } from "drizzle-orm/postgres-js";
 import { AppointmentService } from "./appointment-service";
-import { dev } from "$app/environment";
+import { dev } from "$app/env";
 
 export type InsertUser = InferInsertModel<typeof centralSchema.user>;
 export type InsertUserInvite = InferInsertModel<typeof centralSchema.userInvite>;
@@ -184,7 +184,7 @@ export class UserService {
         hasRecoveryPassphrase: !!insertedUser.recoveryPassphrase,
       });
 
-      if (!env.MANAGEMENT_DOMAIN) {
+      if (!MANAGEMENT_DOMAIN) {
         throw new InternalError(`MANAGEMENT_DOMAIN is missing`);
       }
 
@@ -194,7 +194,7 @@ export class UserService {
           const tenant = await getTenantForUser(insertedUser);
           const linkUrl = dev
             ? requestUrl
-            : new URL(`https://${tenant.id === "system" ? env.MANAGEMENT_DOMAIN : tenant.domain}`);
+            : new URL(`https://${tenant.id === "system" ? MANAGEMENT_DOMAIN : tenant.domain}`);
           await sendConfirmationEmail(
             insertedUser,
             tenant,
@@ -248,7 +248,7 @@ export class UserService {
         throw new NotFoundError(`Could not resend confirmation mail for unknown user ${email}`);
       }
 
-      if (!env.MANAGEMENT_DOMAIN) {
+      if (!MANAGEMENT_DOMAIN) {
         throw new InternalError(`MANAGEMENT_DOMAIN is missing`);
       }
 
@@ -257,7 +257,7 @@ export class UserService {
         const tenant = await getTenantForUser(user);
         const linkUrl = dev
           ? requestUrl
-          : new URL(`https://${tenant.id === "system" ? env.MANAGEMENT_DOMAIN : tenant.domain}`);
+          : new URL(`https://${tenant.id === "system" ? MANAGEMENT_DOMAIN : tenant.domain}`);
         await sendConfirmationEmail(
           user,
           tenant,

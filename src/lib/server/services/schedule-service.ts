@@ -9,7 +9,7 @@ import {
   scheduleCache,
 } from "../db/tenant-schema";
 
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 import { tz } from "@date-fns/tz";
 import { endOfDay, startOfDay } from "date-fns";
 import { and, between, eq, inArray, or, sql } from "drizzle-orm";

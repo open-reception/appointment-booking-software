@@ -1,5 +1,5 @@
-import { browser } from "$app/environment";
-import type { TAgent } from "$lib/types/agent";
+import { browser } from "$app/env";
+import type { TAgent } from "#lib/types/agent.ts";
 import { writable } from "svelte/store";
 import { auth } from "./auth";
 

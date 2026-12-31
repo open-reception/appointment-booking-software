@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { env } from "$env/dynamic/private";
+import { JWT_SECRET as JWT_SECRET_ENV } from "$app/env/private";
 import { SignJWT } from "jose";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-vi.mock("$lib/server/services/booking-access-token-store", () => ({
+vi.mock("#lib/server/services/booking-access-token-store.ts", () => ({
   bookingAccessTokenStore: {
     store: vi.fn(),
     isActive: vi.fn(),
@@ -15,10 +15,10 @@ import {
   generateBookingAccessToken,
   generateNewClientBootstrapToken,
   verifyBookingAccessToken,
-} from "$lib/server/auth/booking-access-token";
-import { bookingAccessTokenStore } from "$lib/server/services/booking-access-token-store";
+} from "#lib/server/auth/booking-access-token.ts";
+import { bookingAccessTokenStore } from "#lib/server/services/booking-access-token-store.ts";
 
-const JWT_SECRET = new TextEncoder().encode(env.JWT_SECRET);
+const JWT_SECRET_KEY = new TextEncoder().encode(JWT_SECRET_ENV);
 
 async function signTestToken(payload: {
   tenantId: string;
@@ -39,7 +39,7 @@ async function signTestToken(payload: {
     .setJti(payload.jti ?? randomUUID())
     .setIssuedAt()
     .setExpirationTime("10m")
-    .sign(JWT_SECRET);
+    .sign(JWT_SECRET_KEY);
 }
 
 describe("booking-access-token", () => {

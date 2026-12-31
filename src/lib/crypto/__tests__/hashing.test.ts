@@ -3,7 +3,7 @@ import { OptimizedArgon2 } from "../hashing";
 import type { Argon2Options } from "../hashing";
 
 // Mock the logger
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     setContext: vi.fn(),
     debug: vi.fn(),

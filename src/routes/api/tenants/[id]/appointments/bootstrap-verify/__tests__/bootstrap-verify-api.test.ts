@@ -5,9 +5,9 @@ import { POST } from "../+server";
 import {
   createBootstrapPowDigest,
   NEW_CLIENT_BOOTSTRAP_DIFFICULTY,
-} from "$lib/server/services/bootstrap-challenge";
+} from "#lib/server/services/bootstrap-challenge.ts";
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     info: vi.fn(),
     warn: vi.fn(),
@@ -16,26 +16,26 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-vi.mock("$lib/server/services/challenge-store", () => ({
+vi.mock("#lib/server/services/challenge-store.ts", () => ({
   challengeStore: {
     consume: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/challenge-throttle", () => ({
+vi.mock("#lib/server/services/challenge-throttle.ts", () => ({
   challengeThrottleService: {
     recordFailedAttempt: vi.fn(),
     clearThrottle: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/auth/booking-access-token", () => ({
+vi.mock("#lib/server/auth/booking-access-token.ts", () => ({
   generateNewClientBootstrapToken: vi.fn(),
 }));
 
-import { challengeStore } from "$lib/server/services/challenge-store";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
-import { generateNewClientBootstrapToken } from "$lib/server/auth/booking-access-token";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
+import { generateNewClientBootstrapToken } from "#lib/server/auth/booking-access-token.ts";
 
 describe("Bootstrap Verify API", () => {
   const tenantId = "123e4567-e89b-12d3-a456-426614174000";
@@ -86,7 +86,7 @@ describe("Bootstrap Verify API", () => {
     } as any);
 
     const validCounter = await findValidCounter();
-    const { createBootstrapBinding } = await import("$lib/server/services/bootstrap-challenge");
+    const { createBootstrapBinding } = await import("#lib/server/services/bootstrap-challenge.ts");
     vi.mocked(challengeStore.consume).mockResolvedValue({
       challenge: nonce,
       emailHash: createBootstrapBinding({ tenantId, tunnelId, clientPublicKey, emailHash }),
@@ -102,7 +102,7 @@ describe("Bootstrap Verify API", () => {
   });
 
   it("returns 422 for invalid proof of work", async () => {
-    const { createBootstrapBinding } = await import("$lib/server/services/bootstrap-challenge");
+    const { createBootstrapBinding } = await import("#lib/server/services/bootstrap-challenge.ts");
     vi.mocked(challengeStore.consume).mockResolvedValue({
       challenge: nonce,
       emailHash: createBootstrapBinding({ tenantId, tunnelId, clientPublicKey, emailHash }),

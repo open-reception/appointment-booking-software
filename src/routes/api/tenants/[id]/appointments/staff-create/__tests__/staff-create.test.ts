@@ -3,27 +3,27 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 
 // Mock dependencies
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/client-pin-reset-service", () => ({
+vi.mock("#lib/server/services/client-pin-reset-service.ts", () => ({
   ClientPinResetService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { ClientPinResetService } from "$lib/server/services/client-pin-reset-service";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
-import { ConflictError } from "$lib/server/utils/errors";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { ClientPinResetService } from "#lib/server/services/client-pin-reset-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { ConflictError } from "#lib/server/utils/errors.ts";
 
 describe("POST /api/tenants/[id]/appointments/staff-create", () => {
   const tenantId = "12345678-1234-4234-8234-123456789012";

@@ -1,23 +1,23 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { DELETE } from "../+server";
-import * as appointmentService from "$lib/server/services/appointment-service";
-import { NotFoundError } from "$lib/server/utils/errors";
+import * as appointmentService from "#lib/server/services/appointment-service.ts";
+import { NotFoundError } from "#lib/server/utils/errors.ts";
 
 // Mock the appointment service
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
 // Mock permission check
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
 // Mock logger
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),

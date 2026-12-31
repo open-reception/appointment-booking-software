@@ -1,13 +1,12 @@
-import { json } from "@sveltejs/kit";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { BackendError, ConflictError, InternalError, logError } from "$lib/server/utils/errors";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import { BackendError, ConflictError, InternalError, logError } from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { db } from "$lib/server/db";
-import { tenant } from "$lib/server/db/central-schema";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { db } from "#lib/server/db/index.ts";
+import { tenant } from "#lib/server/db/central-schema.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 import { eq } from "drizzle-orm";
 
 // Register OpenAPI documentation
@@ -195,7 +194,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
       shortName: body.shortName,
     });
 
-    return json(
+    return Response.json(
       {
         message: "Tenant created successfully",
         tenant: {
@@ -251,7 +250,7 @@ export const GET: RequestHandler = async ({ locals }) => {
         requestedBy: locals.user?.id,
       });
 
-      return json({
+      return Response.json({
         tenants: tenants,
       });
     } else {
@@ -273,7 +272,7 @@ export const GET: RequestHandler = async ({ locals }) => {
         requestedBy: locals.user?.id,
       });
 
-      return json({
+      return Response.json({
         tenants,
       });
     }

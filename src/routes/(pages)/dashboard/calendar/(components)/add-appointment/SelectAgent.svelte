@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { Text } from "$lib/components/ui/typography";
-  import type { CalendarAgent } from "$lib/server/services/schedule-service";
-  import { agents as agentsStore } from "$lib/stores/agents";
+  import { m } from "#i18n/messages.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import type { CalendarAgent } from "#lib/server/services/schedule-service.ts";
+  import { agents as agentsStore } from "#lib/stores/agents.ts";
   import UnknownItemIcon from "@lucide/svelte/icons/user-star";
   import type { TAddAppointment } from "./types";
-  import { Badge } from "$lib/components/ui/badge";
+  import { Badge } from "#lib/components/ui/badge/index.ts";
 
   let {
     newAppointment,

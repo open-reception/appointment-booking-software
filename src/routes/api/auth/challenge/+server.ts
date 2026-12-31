@@ -1,21 +1,20 @@
-import { json } from "@sveltejs/kit";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import { UserService } from "$lib/server/services/user-service";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import { UserService } from "#lib/server/services/user-service.ts";
 import {
   BackendError,
   InternalError,
   logError,
   NotFoundError,
   ValidationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { Cookies } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { UniversalLogger } from "$lib/logger";
-import { env } from "$env/dynamic/private";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
-import { verifyRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
-import { normalizeEmail } from "$lib/utils";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { NODE_ENV } from "$app/env/private";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
+import { verifyRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
+import { normalizeEmail } from "#lib/utils.ts";
 
 const logger = new UniversalLogger().setContext("AuthChallengeAPI");
 
@@ -124,7 +123,7 @@ registerOpenAPIRoute("/auth/challenge", "POST", {
  * Get the appropriate rpId (Relying Party ID) for WebAuthn based on environment
  */
 function getRpId(requestUrl: URL): string {
-  if (env.NODE_ENV === "production") {
+  if (NODE_ENV === "production") {
     // In production, use the hostname (without subdomain for main domain)
     const hostname = requestUrl.hostname;
     const parts = hostname.split(".");
@@ -151,7 +150,6 @@ async function validateRegistrationBootstrapSession(input: {
   const bootstrapPayload = await verifyRegistrationBootstrapToken(
     input.cookies.get("webauthn-registration-bootstrap"),
   );
-
   const bootstrapIsValid =
     !!bootstrapPayload &&
     bootstrapPayload.userId === input.userId &&
@@ -180,7 +178,12 @@ function parseChallengeRequest(body: unknown): {
     throw new ValidationError("Valid email is required");
   }
 
-  const parsedBody = body as { email?: unknown; userId?: unknown; omitCookieUpdate?: unknown };
+  const parsedBody = body as {
+    email?: unknown;
+    userId?: unknown;
+    omitCookieUpdate?: unknown;
+  };
+
   const requestEmail =
     typeof parsedBody.email === "string" ? normalizeEmail(parsedBody.email) : undefined;
 
@@ -212,7 +215,7 @@ export const POST: RequestHandler = async ({ request, cookies, url }) => {
         failedAttempts: throttleResult.failedAttempts,
       });
 
-      return json(
+      return Response.json(
         {
           error: "Too many failed attempts. Please try again later.",
           retryAfterMs: throttleResult.retryAfterMs,
@@ -327,7 +330,7 @@ export const POST: RequestHandler = async ({ request, cookies, url }) => {
       isRegistration,
     });
 
-    return json({
+    return Response.json({
       challenge,
       allowCredentials,
       timeout: 60000, // 60 seconds

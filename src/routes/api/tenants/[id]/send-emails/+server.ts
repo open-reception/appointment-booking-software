@@ -1,19 +1,18 @@
-import { EMAIL_TYPE } from "$lib/const/email";
-import { ERRORS } from "$lib/errors";
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
+import { EMAIL_TYPE } from "#lib/const/email.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
 import {
   AuthenticationError,
   BackendError,
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
 import { z } from "zod";
 
 // Register OpenAPI documentation for POST
@@ -170,7 +169,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
     await Promise.all(sentEmails);
 
     log.debug("E-Mails successfully sent", { tenantId });
-    return json({});
+    return Response.json({});
   } catch (error) {
     logError(log)("Error sending e-mails", error, locals.user?.id, params.id);
 

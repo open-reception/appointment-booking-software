@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { AppointmentDetails } from "$lib/components/ui/appointment-details";
-  import { Separator } from "$lib/components/ui/separator";
-  import { type SupportedLocale } from "$lib/const/locales";
-  import { agents as agentsStore } from "$lib/stores/agents";
+  import { AppointmentDetails } from "#lib/components/ui/appointment-details/index.ts";
+  import { Separator } from "#lib/components/ui/separator/index.ts";
+  import { type SupportedLocale } from "#lib/const/locales.ts";
+  import { agents as agentsStore } from "#lib/stores/agents.ts";
   import type { TAddAppointment, TAddAppointmentStep } from "./types";
 
   let {

@@ -2,17 +2,17 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { RequestEvent } from "@sveltejs/kit";
 
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: {
     updateUser: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -22,7 +22,7 @@ vi.mock("$lib/logger", () => ({
 }));
 
 import { PUT } from "./+server";
-import { UserService } from "$lib/server/services/user-service";
+import { UserService } from "#lib/server/services/user-service.ts";
 
 const mockUser = {
   id: "user-123",

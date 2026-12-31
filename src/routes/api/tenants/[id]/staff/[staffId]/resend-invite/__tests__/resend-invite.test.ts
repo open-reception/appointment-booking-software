@@ -5,19 +5,19 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../+server";
 
 // Mock dependencies that the handler uses
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: { resendConfirmationEmail: vi.fn() },
 }));
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
-vi.mock("$lib/server/openapi", () => ({ registerOpenAPIRoute: vi.fn() }));
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({ registerOpenAPIRoute: vi.fn() }));
+vi.mock("#lib/logger/index.ts", () => ({
   logger: { setContext: () => ({ debug: vi.fn(), error: vi.fn() }) },
 }));
 
-import { UserService } from "$lib/server/services/user-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 describe("Staff Resend Invite API", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

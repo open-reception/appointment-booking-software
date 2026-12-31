@@ -4,7 +4,7 @@
     * added empty:hidden
   */
   import * as FormPrimitive from "formsnap";
-  import { cn, type WithoutChild } from "$lib/utils.js";
+  import { cn, type WithoutChild } from "#lib/utils.js";
   import { Text } from "../typography";
 
   let {

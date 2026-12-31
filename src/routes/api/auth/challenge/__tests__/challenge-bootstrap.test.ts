@@ -10,29 +10,29 @@ vi.mock("$env/dynamic/private", () => ({
   },
 }));
 
-vi.mock("$lib/server/auth/webauthn-service", () => ({
+vi.mock("#lib/server/auth/webauthn-service.ts", () => ({
   WebAuthnService: {
     generateChallenge: vi.fn().mockReturnValue("challenge-base64url-value"),
     getUserPasskeys: vi.fn().mockResolvedValue([]),
   },
 }));
 
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: {
     getUserByEmail: vi.fn(),
     getUserPasskeys: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/challenge-throttle", () => ({
+vi.mock("#lib/server/services/challenge-throttle.ts", () => ({
   challengeThrottleService: {
     checkThrottle: vi.fn().mockResolvedValue({ allowed: true, failedAttempts: 0, retryAfterMs: 0 }),
   },
 }));
 
 import { POST } from "../+server";
-import { UserService } from "$lib/server/services/user-service";
-import { generateRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { generateRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
 
 const USER_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 const USER_EMAIL = "user@example.com";
@@ -98,7 +98,7 @@ describe("POST /api/auth/challenge – registration bootstrap session", () => {
       err.name = "NotFoundError";
       // We need to throw a proper NotFoundError from the errors module
       // Mock it as NotFoundError via the errors class
-      const { NotFoundError } = await import("$lib/server/utils/errors");
+      const { NotFoundError } = await import("#lib/server/utils/errors.ts");
       vi.mocked(UserService.getUserByEmail).mockRejectedValue(new NotFoundError("not found"));
 
       const response = await POST(buildEvent({ email: "newuser@example.com" }));

@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { type AppointmentDataByStaff } from "$lib/client/appointment-crypto";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import Button from "$lib/components/ui/button/button.svelte";
-  import { closeDialog } from "$lib/components/ui/responsive-dialog";
-  import { Text } from "$lib/components/ui/typography";
-  import { ERRORS } from "$lib/errors";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
-  import type { TAppointmentFilter, TCalendarMode, TCalendarSlot } from "$lib/types/calendar";
-  import { utcToLocalWithoutDST } from "$lib/utils/datetime";
+  import { m } from "#i18n/messages.js";
+  import { type AppointmentDataByStaff } from "#lib/client/appointment-crypto.ts";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import Button from "#lib/components/ui/button/button.svelte";
+  import { closeDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { ERRORS } from "#lib/errors.ts";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+  import type { TAppointmentFilter, TCalendarMode, TCalendarSlot } from "#lib/types/calendar.ts";
+  import { utcToLocalWithoutDST } from "#lib/utils/datetime.ts";
   import { BanIcon, Check } from "@lucide/svelte";
   import { onMount } from "svelte";
   import { ClientDataForm } from "./client-data-form";
@@ -16,7 +16,7 @@
   import SelectAgent from "./SelectAgent.svelte";
   import Summary from "./Summary.svelte";
   import type { TAddAppointment, TAddAppointmentStep } from "./types";
-  import { auth } from "$lib/stores/auth";
+  import { auth } from "#lib/stores/auth.ts";
 
   let {
     tenantId,

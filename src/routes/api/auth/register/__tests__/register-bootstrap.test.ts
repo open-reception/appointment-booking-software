@@ -10,7 +10,7 @@ vi.mock("$env/dynamic/private", () => ({
   },
 }));
 
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: {
     getUserById: vi.fn(),
     getUserByEmail: vi.fn(),
@@ -19,23 +19,23 @@ vi.mock("$lib/server/services/user-service", () => ({
   },
 }));
 
-vi.mock("$lib/server/auth/webauthn-service", () => ({
+vi.mock("#lib/server/auth/webauthn-service.ts", () => ({
   WebAuthnService: {
     verifyRegistration: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
 import { POST } from "../[id]/+server";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { generateRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { generateRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
 
 const USER_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 const USER_EMAIL = "user@example.com";

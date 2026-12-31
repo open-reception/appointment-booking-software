@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Text } from "$lib/components/ui/typography";
-  import { cn } from "$lib/utils";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { cn } from "#lib/utils.ts";
   import Loader from "@lucide/svelte/icons/loader-2";
 
   let { class: className = "", title }: { class?: string; title: string } = $props();

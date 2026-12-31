@@ -1,9 +1,9 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-import { ROUTES } from "$lib/const/routes";
-import { publicStore } from "$lib/stores/public";
-import type { TPublicAppointment, TPublicSchedule } from "$lib/types/public";
+import { ROUTES } from "#lib/const/routes.ts";
+import { publicStore } from "#lib/stores/public.ts";
+import type { TPublicAppointment, TPublicSchedule } from "#lib/types/public.ts";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { get } from "svelte/store";
 
@@ -90,7 +90,7 @@ export const proceed = (
           newAppointment: updatedAppointment,
         }));
       }
-      goto(resolve(`${ROUTES.BOOK_APPOINTMENT}/${newAppointment.channel}`));
+      goto(resolve(ROUTES.BOOK_APPOINTMENT, { id: newAppointment.channel }));
       return { ...newAppointment, step: "SELECT_AGENT" };
     }
     default:
@@ -99,7 +99,7 @@ export const proceed = (
 };
 
 export const resest = () => {
-  goto(resolve(ROUTES.BOOK_APPOINTMENT), { invalidateAll: true });
+  goto(resolve(ROUTES.BOOK_APPOINTMENT, { id: "" }), { refreshAll: true });
 };
 
 export const fetchSchedule = async (opts: {

@@ -4,13 +4,13 @@ import { PUT } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -19,8 +19,8 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { ValidationError } from "$lib/server/utils/errors";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { ValidationError } from "#lib/server/utils/errors.ts";
 
 describe("Appointment Confirm API Route", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

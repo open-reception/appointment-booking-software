@@ -1,4 +1,4 @@
-import type { SupportedLocale } from "$lib/const/locales";
+import type { SupportedLocale } from "#lib/const/locales.ts";
 import AppointmentDetails from "./appointment-details.svelte";
 
 export { AppointmentDetails };

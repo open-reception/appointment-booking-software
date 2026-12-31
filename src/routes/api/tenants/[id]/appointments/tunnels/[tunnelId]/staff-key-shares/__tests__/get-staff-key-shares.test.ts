@@ -16,23 +16,23 @@ const mockCentralDb = vi.hoisted(() => ({
 
 const mockGetTenantDb = vi.hoisted(() => vi.fn());
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     ...mockLogger,
     setContext: vi.fn().mockImplementation(() => mockLogger),
   },
 }));
 
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
-vi.mock("$lib/server/db", () => ({
+vi.mock("#lib/server/db/index.ts", () => ({
   centralDb: mockCentralDb,
   getTenantDb: mockGetTenantDb,
 }));
 
-vi.mock("$lib/server/db/central-schema", () => ({
+vi.mock("#lib/server/db/central-schema.ts", () => ({
   user: {
     id: "id",
     tenantId: "tenantId",
@@ -42,7 +42,7 @@ vi.mock("$lib/server/db/central-schema", () => ({
   },
 }));
 
-vi.mock("$lib/server/db/tenant-schema", () => ({
+vi.mock("#lib/server/db/tenant-schema.ts", () => ({
   clientTunnelStaffKeyShare: {
     userId: "userId",
     tunnelId: "tunnelId",
@@ -51,7 +51,7 @@ vi.mock("$lib/server/db/tenant-schema", () => ({
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: mockCheckPermission,
 }));
 

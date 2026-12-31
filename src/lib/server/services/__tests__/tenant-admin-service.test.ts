@@ -28,10 +28,8 @@ vi.mock("../tenant-migration-service", () => ({
 }));
 
 // Mock environment variables
-vi.mock("$env/dynamic/private", () => ({
-  env: {
-    DATABASE_URL: "postgresql://user:pass@localhost:5432/central_db",
-  },
+vi.mock("$app/env/private", () => ({
+  DATABASE_URL: "postgresql://test:test@localhost:5432/central_db",
 }));
 
 // Import the service after mocks are set up
@@ -57,7 +55,7 @@ describe("TenantAdminService", () => {
     longName: "Test Clinic",
     descriptions: { en: "A test clinic" },
     languages: ["en"],
-    databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+    databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
     setupState: "NEW",
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -99,7 +97,7 @@ describe("TenantAdminService", () => {
       const mockCreatedTenant = {
         id: "tenant-123",
         ...newTenant,
-        databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       };
 
       const mockConfig = {
@@ -131,10 +129,10 @@ describe("TenantAdminService", () => {
       expect(mockCentralDb.insert).toHaveBeenCalled();
       expect(mockInsertBuilder.values).toHaveBeenCalledWith({
         ...newTenant,
-        databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       });
       expect(mockTenantMigrationService.createAndInitializeTenantDatabase).toHaveBeenCalledWith(
-        "postgresql://user:pass@localhost:5432/test-clinic",
+        "postgresql://test:test@localhost:5432/test-clinic",
       );
       expect(mockTenantConfig.create).toHaveBeenCalledWith("tenant-123");
       expect(mockConfig.setConfig).toHaveBeenCalledWith("brandColor", "#E11E15");
@@ -151,7 +149,7 @@ describe("TenantAdminService", () => {
       const mockCreatedTenant = {
         id: "tenant-123",
         ...newTenant,
-        databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       };
 
       const mockInsertBuilder = {
@@ -449,7 +447,7 @@ describe("TenantAdminService", () => {
         id: tenantId,
         shortName: "test-clinic",
         longName: "Test Clinic",
-        databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       };
 
       const mockDeletedUsers = [
@@ -597,7 +595,7 @@ describe("TenantAdminService", () => {
         id: tenantId,
         shortName: "test-clinic",
         longName: "Test Clinic",
-        databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       };
 
       const mockConfig = { setConfig: vi.fn() };
@@ -671,7 +669,7 @@ describe("TenantAdminService", () => {
         id: tenantId,
         shortName: "test-clinic",
         longName: "Test Clinic",
-        databaseUrl: "postgresql://user:pass@localhost:5432/test-clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       };
 
       const mockConfig = { setConfig: vi.fn() };

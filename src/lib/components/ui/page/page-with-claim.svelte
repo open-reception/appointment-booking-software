@@ -3,16 +3,16 @@
 </script>
 
 <script lang="ts">
-  import { dev } from "$app/environment";
-  import { m } from "$i18n/messages";
-  import { cn, type WithElementRef } from "$lib/utils";
+  import { dev } from "$app/env";
+  import { m } from "#i18n/messages.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import { toggleMode, mode } from "mode-watcher";
   import type { HTMLAttributes } from "svelte/elements";
   import { Text } from "../typography";
   import HorizontalPagePadding from "./horizontal-page-padding.svelte";
-  import { LanguageSwitch } from "$lib/components/templates/language-switch";
+  import { LanguageSwitch } from "#lib/components/templates/language-switch/index.ts";
   import type { Snippet } from "svelte";
-  import type { supportedLocales } from "$lib/const/locales";
+  import type { supportedLocales } from "#lib/const/locales.ts";
 
   let {
     ref = $bindable(null),

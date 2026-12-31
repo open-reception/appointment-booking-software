@@ -1,17 +1,24 @@
 <script lang="ts">
-  import { invalidate } from "$app/navigation";
-  import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import EmptyState from "$lib/components/templates/empty-state/center-state.svelte";
-  import { List, ListItem } from "$lib/components/templates/list";
-  import { LoadingList } from "$lib/components/templates/loading";
-  import { Button } from "$lib/components/ui/button";
-  import { ResponsiveDialog, closeDialog, openDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TStaff } from "$lib/types/users.js";
+  import { m } from "#i18n/messages.js";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import EmptyState from "#lib/components/templates/empty-state/center-state.svelte";
+  import { List, ListItem } from "#lib/components/templates/list/index.ts";
+  import { LoadingList } from "#lib/components/templates/loading/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import {
+    ResponsiveDialog,
+    closeDialog,
+    openDialog,
+  } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TStaff } from "#lib/types/users.js";
+  import { goto, invalidate } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
+  import { MailPlus } from "@lucide/svelte";
   import AccessIcon from "@lucide/svelte/icons/key-round";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import PlusIcon from "@lucide/svelte/icons/plus";
@@ -22,9 +29,8 @@
   import { DeleteStaffMemberForm } from "./(components)/delete-staff-member-form";
   import { EditStaffMemberForm } from "./(components)/edit-staff-member-form";
   import { GrantAccessForm } from "./(components)/grant-access-form";
-  import { roles } from "./(components)/utils";
-  import { MailPlus } from "@lucide/svelte";
   import { ResendInviteForm } from "./(components)/resend-invite-form";
+  import { roles } from "./(components)/utils";
 
   const { data } = $props();
   let curItem: TStaff | null = $state(null);
@@ -32,9 +38,13 @@
   const tenantId = $derived($auth.user?.tenantId);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.STAFF), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 </script>

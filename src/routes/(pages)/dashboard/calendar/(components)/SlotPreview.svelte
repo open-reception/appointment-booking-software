@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import { calendarStore } from "$lib/stores/calendar";
-  import { channels as channelsStore } from "$lib/stores/channels";
-  import { type TCalendarItem } from "$lib/types/calendar";
-  import { toDisplayDateTime, utcToLocalWithoutDST } from "$lib/utils/datetime";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { calendarStore } from "#lib/stores/calendar.ts";
+  import { channels as channelsStore } from "#lib/stores/channels.ts";
+  import { type TCalendarItem } from "#lib/types/calendar.ts";
+  import { toDisplayDateTime, utcToLocalWithoutDST } from "#lib/utils/datetime.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
 
   let {
     item,

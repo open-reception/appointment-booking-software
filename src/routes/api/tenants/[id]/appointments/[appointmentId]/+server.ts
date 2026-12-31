@@ -1,5 +1,4 @@
-import { json } from "@sveltejs/kit";
-import { AppointmentService } from "$lib/server/services/appointment-service";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 import {
   AuthorizationError,
   BackendError,
@@ -7,12 +6,12 @@ import {
   logError,
   NotFoundError,
   ValidationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/appointments/{appointmentId}", "GET", {
@@ -276,7 +275,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
     });
 
     // Stripping data, because we only us this for notification previews
-    return json({
+    return Response.json({
       appointment: {
         id: appointment.id,
         appointmentDate: appointment.appointmentDate,
@@ -369,7 +368,7 @@ export const PUT: RequestHandler = async ({ params, locals, request }) => {
     );
 
     if (!updated) {
-      return json({ error: "Appointment not found" }, { status: 404 });
+      return Response.json({ error: "Appointment not found" }, { status: 404 });
     }
 
     log.debug("Appointment updated successfully", {
@@ -378,7 +377,7 @@ export const PUT: RequestHandler = async ({ params, locals, request }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json(updated);
+    return Response.json(updated);
   } catch (error) {
     logError(log)("Error updating appointment", error, locals.user?.id, params.id);
 

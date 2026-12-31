@@ -1,15 +1,15 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
-  import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-  import * as Sidebar from "$lib/components/ui/sidebar";
-  import { useSidebar } from "$lib/components/ui/sidebar";
-  import { Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import { cn } from "$lib/utils";
+  import { m } from "#i18n/messages.js";
+  import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+  import * as Sidebar from "#lib/components/ui/sidebar/index.ts";
+  import { useSidebar } from "#lib/components/ui/sidebar/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { cn } from "#lib/utils.ts";
   import { PlugZap } from "@lucide/svelte";
   import ChevronsUpDownIcon from "@lucide/svelte/icons/chevrons-up-down";
   import EllipsisIcon from "@lucide/svelte/icons/ellipsis";

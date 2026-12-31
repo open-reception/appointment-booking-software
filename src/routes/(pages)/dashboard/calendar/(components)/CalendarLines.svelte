@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { getLocale } from "$i18n/runtime";
-  import { Separator } from "$lib/components/ui/separator";
-  import { Text } from "$lib/components/ui/typography";
-  import { clock } from "$lib/stores/time";
-  import { cn } from "$lib/utils";
+  import { getLocale } from "#i18n/runtime.js";
+  import { Separator } from "#lib/components/ui/separator/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { clock } from "#lib/stores/time.ts";
+  import { cn } from "#lib/utils.ts";
   import {
     CalendarDate,
     getLocalTimeZone,

@@ -1,8 +1,7 @@
-import { json } from "@sveltejs/kit";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import { sql } from "drizzle-orm";
 import os from "os";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 
 registerOpenAPIRoute("/health/services", "GET", {
   summary: "Get service health status",
@@ -83,5 +82,5 @@ export async function GET() {
   const loadAvg = os.loadavg();
   serviceHealth.load = Math.round(loadAvg[0] * 100) / 100;
 
-  return json(serviceHealth);
+  return Response.json(serviceHealth);
 }

@@ -1,5 +1,5 @@
-import { browser } from "$app/environment";
-import { getCookie } from "$lib/utils/cookies";
+import { browser } from "$app/env";
+import { getCookie } from "#lib/utils/cookies.ts";
 import { writable } from "svelte/store";
 
 interface AuthState {

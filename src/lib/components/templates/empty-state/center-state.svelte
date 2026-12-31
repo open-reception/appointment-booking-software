@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { cn } from "$lib/utils";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { cn } from "#lib/utils.ts";
   import type { Component } from "svelte";
   import { tv, type VariantProps } from "tailwind-variants";
 

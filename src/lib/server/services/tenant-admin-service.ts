@@ -4,8 +4,8 @@ import { type InsertTenant } from "../db/central-schema";
 import { TenantConfig } from "../db/tenant-config";
 import { TenantMigrationService } from "./tenant-migration-service";
 
-import { env } from "$env/dynamic/private";
-import logger from "$lib/logger";
+import { DATABASE_URL } from "$app/env/private";
+import logger from "#lib/logger/index.ts";
 import { and, count, eq, ne, not, or } from "drizzle-orm";
 import { z } from "zod";
 import { ConflictError, NotFoundError, ValidationError } from "../utils/errors";
@@ -26,7 +26,7 @@ type UpdateTenantBody = Partial<
   >
 >;
 
-if (!process.env.BUILDING && !env.DATABASE_URL) {
+if (!process.env.BUILDING && !DATABASE_URL) {
   throw new Error("DATABASE_URL is not set");
 }
 
@@ -106,7 +106,7 @@ export class TenantAdminService {
 
     const configuration = TenantAdminService.getConfigDefaults();
 
-    const urlParts = env.DATABASE_URL?.split("/") ?? [];
+    const urlParts = DATABASE_URL?.split("/") ?? [];
     urlParts.pop();
 
     const newTenant: InsertTenant = {
@@ -530,10 +530,8 @@ export class TenantAdminService {
         });
       }
     } catch (error) {
-      log.error("Failed to validate tenant setup state", {
-        tenantId: this.tenantId,
-        error: error,
-      });
+      log.error("Failed to validate tenant setup state", { tenantId: this.tenantId, error });
+
       throw error;
     }
   }
@@ -629,7 +627,10 @@ export class TenantAdminService {
       const deletedConfigs = await centralDb
         .delete(centralSchema.tenantConfig)
         .where(eq(centralSchema.tenantConfig.tenantId, this.tenantId))
-        .returning({ id: centralSchema.tenantConfig.id, name: centralSchema.tenantConfig.name });
+        .returning({
+          id: centralSchema.tenantConfig.id,
+          name: centralSchema.tenantConfig.name,
+        });
 
       log.info("Deleted tenant configuration entries", {
         tenantId: this.tenantId,

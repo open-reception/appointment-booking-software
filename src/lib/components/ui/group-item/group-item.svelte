@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { Badge, type BadgeVariant } from "$lib/components/ui/badge";
-  import { Button, buttonVariants } from "$lib/components/ui/button";
-  import * as Item from "$lib/components/ui/item";
-  import * as Popover from "$lib/components/ui/popover";
-  import { Text } from "$lib/components/ui/typography";
+  import { Badge, type BadgeVariant } from "#lib/components/ui/badge/index.ts";
+  import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+  import * as Item from "#lib/components/ui/item/index.ts";
+  import * as Popover from "#lib/components/ui/popover/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
   import { ChevronRight, Lock, SquarePen } from "@lucide/svelte";
   import type { Component, Snippet } from "svelte";
 

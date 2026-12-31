@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { publicStore } from "$lib/stores/public";
+  import { publicStore } from "#lib/stores/public.ts";
   type TranslationsObject = { [key: string]: string };
 
   let { translations }: { translations: TranslationsObject } = $props();

@@ -2,8 +2,8 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { join } from "path";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError } from "$lib/server/utils/errors";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError } from "#lib/server/utils/errors.ts";
 
 const logger = new UniversalLogger().setContext("TenantMigrationService");
 

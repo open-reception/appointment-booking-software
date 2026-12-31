@@ -1,11 +1,15 @@
-import { json } from "@sveltejs/kit";
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/config", "GET", {
@@ -193,7 +197,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
       configKeys: Object.keys(config),
     });
 
-    return json(config);
+    return Response.json(config);
   } catch (error) {
     logError(log)("Error getting tenant configuration", error, locals.user?.id, params.id);
 
@@ -231,7 +235,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
       configKeys: Object.keys(body),
     });
 
-    return json({
+    return Response.json({
       message: "Configuration updated successfully",
       updatedKeys: Object.keys(body),
     });

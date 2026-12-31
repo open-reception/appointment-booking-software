@@ -1,7 +1,7 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
-import type { SelectUser } from "$lib/server/db/central-schema";
-import type { Locale } from "$i18n/runtime";
+import type { SelectUser } from "#lib/server/db/central-schema.ts";
+import type { Locale } from "#i18n/runtime.js";
 
 interface SessionInfo {
   passkeyId?: string;
@@ -20,7 +20,15 @@ declare global {
       locale?: Locale;
     }
     // interface PageData {}
-    // interface PageState {}
+    interface PageState {
+      email?: string;
+      id?: string;
+      appointmentId?: string;
+      tenantId?: string;
+      date?: string;
+      isNavigatingOnCalendarPage?: boolean;
+      action?: "add";
+    }
     // interface Platform {}
   }
   interface PageState {

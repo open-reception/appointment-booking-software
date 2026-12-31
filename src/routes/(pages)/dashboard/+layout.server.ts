@@ -1,13 +1,13 @@
-import { auth, type AuthState } from "$lib/stores/auth";
+import { auth, type AuthState } from "#lib/stores/auth.ts";
 import {
   sidebar,
   SIDEBAR_OPEN_STORAGE_KEY,
   SIDEBAR_EDUCATION_STORAGE_KEY,
-} from "$lib/stores/sidebar";
-import type { TTenant } from "$lib/types/tenant";
+} from "#lib/stores/sidebar.ts";
+import type { TTenant } from "#lib/types/tenant.ts";
 import type { LayoutServerLoad } from "./$types";
-import logger from "$lib/logger";
-import type { SupportedLocale } from "$lib/const/locales";
+import logger from "#lib/logger/index.ts";
+import type { SupportedLocale } from "#lib/const/locales.ts";
 
 const log = logger.setContext("/dashboard/+layout.server.ts");
 

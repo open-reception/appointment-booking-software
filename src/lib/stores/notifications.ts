@@ -1,7 +1,7 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { writable } from "svelte/store";
 import { auth } from "./auth";
-import type { TNotification } from "$lib/types/notification";
+import type { TNotification } from "#lib/types/notification.ts";
 
 interface NotificationState {
   notifications: TNotification[];

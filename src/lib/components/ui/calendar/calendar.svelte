@@ -7,11 +7,11 @@
 <script lang="ts">
   import { Calendar as CalendarPrimitive } from "bits-ui";
   import * as Calendar from "./index.js";
-  import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
+  import { cn, type WithoutChildrenOrChild } from "#lib/utils.js";
   import type { ButtonVariant } from "../button/button.svelte";
   import { isEqualMonth, type DateValue } from "@internationalized/date";
   import type { Snippet } from "svelte";
-  import { getWeekStartsOn } from "$lib/utils/datetime.js";
+  import { getWeekStartsOn } from "#lib/utils/datetime.js";
 
   let {
     ref = $bindable(null),

@@ -4,10 +4,10 @@
  * Stores authentication challenges in the tenant database for persistence and scalability.
  */
 
-import { getTenantDb } from "$lib/server/db";
-import { authChallenge } from "$lib/server/db/tenant-schema";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { authChallenge } from "#lib/server/db/tenant-schema.ts";
 import { eq, and, lt, gt } from "drizzle-orm";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 
 interface StoredChallenge {
   challenge: string;

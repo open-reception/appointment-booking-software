@@ -1,4 +1,4 @@
-import type { UserRole } from "$lib/server/auth/authorization-service";
+import type { UserRole } from "#lib/server/auth/authorization-service.ts";
 
 export type TUser = {
   id: string;

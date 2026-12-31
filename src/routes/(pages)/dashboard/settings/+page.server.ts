@@ -1,5 +1,5 @@
-import logger from "$lib/logger";
-import { removeEmptyTranslations } from "$lib/utils/localizations";
+import logger from "#lib/logger/index.ts";
+import { removeEmptyTranslations } from "#lib/utils/localizations.ts";
 import { fail, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";

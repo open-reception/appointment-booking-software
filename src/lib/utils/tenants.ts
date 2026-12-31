@@ -1,8 +1,8 @@
-import { SETUP_STATES_LIST } from "$lib/const/tenants";
-import type { TTenant, TTenantFeatureFlag } from "$lib/types/tenant";
+import { SETUP_STATES_LIST } from "#lib/const/tenants.ts";
+import type { TTenant, TTenantFeatureFlag } from "#lib/types/tenant.ts";
 import { get } from "svelte/store";
-import { tenants } from "$lib/stores/tenants";
-import { publicStore } from "$lib/stores/public";
+import { tenants } from "#lib/stores/tenants.ts";
+import { publicStore } from "#lib/stores/public.ts";
 
 export const changeTenantUsingApi = async (tenantId: string | null): Promise<boolean> => {
   const response = await fetch("/api/admin/tenant", {

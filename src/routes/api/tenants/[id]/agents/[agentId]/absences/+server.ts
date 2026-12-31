@@ -1,10 +1,14 @@
-import { json } from "@sveltejs/kit";
-import { AgentService } from "$lib/server/services/agent-service";
-import { ValidationError, logError, BackendError, InternalError } from "$lib/server/utils/errors";
+import { AgentService } from "#lib/server/services/agent-service.ts";
+import {
+  ValidationError,
+  logError,
+  BackendError,
+  InternalError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 // Register OpenAPI documentation for POST
 registerOpenAPIRoute("/tenants/{id}/agents/{agentId}/absences", "POST", {
@@ -350,7 +354,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json(
+    return Response.json(
       {
         message: "Absence created successfully",
         absence: newAbsence,
@@ -407,7 +411,7 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
       requestedBy: locals.user?.id,
     });
 
-    return json({
+    return Response.json({
       absences,
     });
   } catch (error) {

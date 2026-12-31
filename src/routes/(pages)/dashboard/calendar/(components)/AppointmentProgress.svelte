@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
-  import { buttonVariants } from "$lib/components/ui/button/index.js";
-  import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
-  import { Separator } from "$lib/components/ui/separator";
-  import { type SelectAppointmentProgress } from "$lib/server/db/tenant-schema";
-  import { auth } from "$lib/stores/auth";
-  import { type CurAppointmentItem } from "$lib/stores/calendar";
+  import { m } from "#i18n/messages.js";
+  import { buttonVariants } from "#lib/components/ui/button/index.js";
+  import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
+  import { Separator } from "#lib/components/ui/separator/index.ts";
+  import { type SelectAppointmentProgress } from "#lib/server/db/tenant-schema.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { type CurAppointmentItem } from "#lib/stores/calendar.ts";
   import { ChevronDown, Loader2 } from "@lucide/svelte";
   import { toast } from "svelte-sonner";
   import AppointmentProgressItem from "./AppointmentProgressItem.svelte";

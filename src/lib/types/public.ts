@@ -1,6 +1,6 @@
-import type { supportedLocales } from "$lib/const/locales";
-import type { SelectTenant } from "$lib/server/db/central-schema";
-import type { SelectAgent, SelectChannel } from "$lib/server/db/tenant-schema";
+import type { supportedLocales } from "#lib/const/locales.ts";
+import type { SelectTenant } from "#lib/server/db/central-schema.ts";
+import type { SelectAgent, SelectChannel } from "#lib/server/db/tenant-schema.ts";
 import type { CalendarDateTime } from "@internationalized/date";
 
 export type TPublicTenant = Pick<

@@ -9,36 +9,36 @@ const mockLogger = {
   error: vi.fn(),
 };
 
-vi.mock("$lib/server/auth/webauthn-service", () => ({
+vi.mock("#lib/server/auth/webauthn-service.ts", () => ({
   WebAuthnService: {
     getUserPasskeys: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/user-service", () => ({
+vi.mock("#lib/server/services/user-service.ts", () => ({
   UserService: {
     updatePasskey: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/staff-crypto.service", () => ({
+vi.mock("#lib/server/services/staff-crypto.service.ts", () => ({
   StaffCryptoService: vi.fn(),
 }));
 
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => mockLogger),
   },
 }));
 
 import { PUT } from "../+server";
-import { UserService } from "$lib/server/services/user-service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
-import type { SelectUserPasskey } from "$lib/server/db/central-schema";
+import { UserService } from "#lib/server/services/user-service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
+import type { SelectUserPasskey } from "#lib/server/db/central-schema.ts";
 
 describe("Edit Passkey API", () => {
   const mockUserId = "456e7890-e89b-12d3-a456-426614174001";

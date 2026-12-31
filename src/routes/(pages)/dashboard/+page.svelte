@@ -1,24 +1,24 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { Button } from "$lib/components/ui/button";
-  import { InlineCode } from "$lib/components/ui/inline-code";
-  import { OnboardingGuide } from "$lib/components/ui/onboarding-guide";
-  import { Skeleton } from "$lib/components/ui/skeleton";
-  import TranslationWithComponent from "$lib/components/ui/translation-with-component/translation-with-component.svelte";
-  import { Headline, Text } from "$lib/components/ui/typography";
-  import { ROUTES } from "$lib/const/routes";
-  import { auth } from "$lib/stores/auth";
-  import { sidebar } from "$lib/stores/sidebar";
-  import { tenants } from "$lib/stores/tenants";
-  import { isSetupStateDone } from "$lib/utils/tenants";
+  import { m } from "#i18n/messages.js";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { InlineCode } from "#lib/components/ui/inline-code/index.ts";
+  import { OnboardingGuide } from "#lib/components/ui/onboarding-guide/index.ts";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import TranslationWithComponent from "#lib/components/ui/translation-with-component/translation-with-component.svelte";
+  import { Headline, Text } from "#lib/components/ui/typography/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { auth } from "#lib/stores/auth.ts";
+  import { sidebar } from "#lib/stores/sidebar.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { isSetupStateDone } from "#lib/utils/tenants.ts";
   import MenuPositionIcon from "@lucide/svelte/icons/corner-left-up";
   import CloseIcon from "@lucide/svelte/icons/x";
   import EmailReminder from "./(components)/EmailReminder.svelte";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { channels } from "$lib/stores/channels";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { channels } from "#lib/stores/channels.ts";
 
   const tenant = $derived($tenants.currentTenant);
 </script>

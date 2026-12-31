@@ -1,9 +1,13 @@
 <script lang="ts">
-  import { Separator } from "$lib/components/ui/separator";
-  import { Text } from "$lib/components/ui/typography";
-  import { type TAppointmentFilter, type TCalendar, type TCalendarItem } from "$lib/types/calendar";
-  import { cn } from "$lib/utils";
-  import { toDisplayDateTime, utcToLocalWithoutDST } from "$lib/utils/datetime";
+  import { Separator } from "#lib/components/ui/separator/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import {
+    type TAppointmentFilter,
+    type TCalendar,
+    type TCalendarItem,
+  } from "#lib/types/calendar.ts";
+  import { cn } from "#lib/utils.ts";
+  import { toDisplayDateTime, utcToLocalWithoutDST } from "#lib/utils/datetime.ts";
   import { CalendarDate, getLocalTimeZone, toCalendarDate, today } from "@internationalized/date";
   import CalendarDayItem from "./CalendarDayItem.svelte";
   import { positionItems } from "./utils";

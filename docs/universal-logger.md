@@ -58,7 +58,7 @@ logger.info("This log will be tagged with ComponentName context");
 ### Basic Setup
 
 ```typescript
-import { createLogger } from "$lib/logger";
+import { createLogger } from "#lib/logger/index.ts";
 
 // Create a logger with context
 const logger = createLogger("MyComponent");
@@ -115,7 +115,7 @@ The server-side Winston logger is configured with:
 ```typescript
 <script lang="ts">
   import { onMount } from "svelte";
-  import { createLogger } from "$lib/logger";
+  import { createLogger } from "#lib/logger/index.ts";
 
   const logger = createLogger("HomePage");
 
@@ -135,7 +135,7 @@ The server-side Winston logger is configured with:
 
 ```typescript
 // src/hooks.server.ts
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 
 export const handle = async ({ event, resolve }) => {
   const start = Date.now();

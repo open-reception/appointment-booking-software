@@ -1,6 +1,6 @@
-import type { Handle } from "@sveltejs/kit";
-import { StartupService } from "$lib/server/services/startup-service";
-import { UniversalLogger } from "$lib/logger";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { StartupService } from "#lib/server/services/startup-service.ts";
+import { UniversalLogger } from "#lib/logger/index.ts";
 
 const logger = new UniversalLogger().setContext("StartupHandle");
 

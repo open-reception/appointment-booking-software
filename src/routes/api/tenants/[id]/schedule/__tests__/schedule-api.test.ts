@@ -4,13 +4,13 @@ import { GET } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/server/services/schedule-service", () => ({
+vi.mock("#lib/server/services/schedule-service.ts", () => ({
   ScheduleService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -19,7 +19,7 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-import { ScheduleService } from "$lib/server/services/schedule-service";
+import { ScheduleService } from "#lib/server/services/schedule-service.ts";
 
 describe("Schedule API Route", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

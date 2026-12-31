@@ -1,5 +1,5 @@
-import type { SelectTenant } from "$lib/server/db/central-schema";
-import { TENANT_FEATURE_FLAGS } from "$lib/const/tenants";
+import type { SelectTenant } from "#lib/server/db/central-schema.ts";
+import { TENANT_FEATURE_FLAGS } from "#lib/const/tenants.ts";
 
 export type TTenant = Pick<
   SelectTenant,

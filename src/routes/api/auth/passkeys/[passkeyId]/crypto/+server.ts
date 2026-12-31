@@ -1,6 +1,5 @@
-import { json } from "@sveltejs/kit";
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
-import { WebAuthnService } from "$lib/server/auth/webauthn-service";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
+import { WebAuthnService } from "#lib/server/auth/webauthn-service.ts";
 import {
   AuthorizationError,
   NotFoundError,
@@ -9,12 +8,12 @@ import {
   BackendError,
   InternalError,
   logError,
-} from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
+} from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestEvent } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import { z } from "zod";
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 import { createHash } from "crypto";
 
 // Register OpenAPI documentation
@@ -267,7 +266,7 @@ export async function POST({ request, params, locals }: RequestEvent) {
       tenantId,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: "Crypto keys stored successfully",
       passkeyId,

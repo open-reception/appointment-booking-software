@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import { Calendar1, RefreshCw } from "@lucide/svelte";
 
 export const reasons = [

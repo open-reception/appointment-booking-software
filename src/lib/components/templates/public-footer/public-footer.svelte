@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { Button } from "$lib/components/ui/button";
-  import type { TPublicTenant } from "$lib/types/public";
+  import { m } from "#i18n/messages.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import type { TPublicTenant } from "#lib/types/public.ts";
 
   let { tenant }: { tenant: TPublicTenant } = $props();
 </script>

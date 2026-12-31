@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 
 export const durations = {
   5: { label: m["components.slotTemplate.every_n_minutes"]({ minutes: 5 }) },

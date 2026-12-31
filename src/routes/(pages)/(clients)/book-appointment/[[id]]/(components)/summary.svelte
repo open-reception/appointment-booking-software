@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { getLocale } from "$i18n/runtime";
-  import { Button } from "$lib/components/ui/button";
-  import { Text } from "$lib/components/ui/typography";
-  import { ERRORS } from "$lib/errors";
-  import { publicStore } from "$lib/stores/public.js";
-  import type { TPublicAppointment } from "$lib/types/public";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { ERRORS } from "#lib/errors.ts";
+  import { publicStore } from "#lib/stores/public.js";
+  import type { TPublicAppointment } from "#lib/types/public.ts";
   import { toast } from "svelte-sonner";
 
   const { proceed }: { proceed: (a: Partial<TPublicAppointment>) => void } = $props();

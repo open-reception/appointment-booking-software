@@ -1,11 +1,15 @@
-import { json } from "@sveltejs/kit";
-import { NotificationService } from "$lib/server/services/notification-service";
-import { ValidationError, logError, BackendError, InternalError } from "$lib/server/utils/errors";
+import { NotificationService } from "#lib/server/services/notification-service.ts";
+import {
+  ValidationError,
+  logError,
+  BackendError,
+  InternalError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { ERRORS } from "$lib/errors";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { ERRORS } from "#lib/errors.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/notifications/unread", "GET", {
@@ -106,7 +110,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
       hasUnread,
     });
 
-    return json({
+    return Response.json({
       hasUnread,
     });
   } catch (error) {

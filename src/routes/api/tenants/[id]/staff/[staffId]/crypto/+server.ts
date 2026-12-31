@@ -7,25 +7,24 @@
  * - Associated passkey ID
  */
 
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
-import { logger } from "$lib/logger";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
+import { logger } from "#lib/logger/index.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import {
   BackendError,
   ValidationError,
   InternalError,
   logError,
   AuthorizationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import { z } from "zod";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { centralDb } from "$lib/server/db";
-import { user } from "$lib/server/db/central-schema";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { centralDb } from "#lib/server/db/index.ts";
+import { user } from "#lib/server/db/central-schema.ts";
 import { eq } from "drizzle-orm";
-import { normalizeEmail } from "$lib/utils";
-import { verifyRegistrationBootstrapToken } from "$lib/server/auth/registration-bootstrap";
+import { normalizeEmail } from "#lib/utils.ts";
+import { verifyRegistrationBootstrapToken } from "#lib/server/auth/registration-bootstrap.ts";
 
 const ML_KEM_768_PUBLIC_KEY_BYTES = 1184;
 const ML_KEM_768_PRIVATE_KEY_BYTES = 2400;
@@ -225,7 +224,7 @@ export const POST: RequestHandler = async ({ params, locals, request, cookies })
       staffId,
     });
 
-    return json({
+    return Response.json({
       success: true,
       message: "Cryptographic keys stored successfully",
     });

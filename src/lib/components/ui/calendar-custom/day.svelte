@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Calendar from "$lib/components/ui/calendar";
-  import * as Sidebar from "$lib/components/ui/sidebar";
-  import { cn } from "$lib/utils";
+  import * as Calendar from "#lib/components/ui/calendar/index.ts";
+  import * as Sidebar from "#lib/components/ui/sidebar/index.ts";
+  import { cn } from "#lib/utils.ts";
   import { type DateValue } from "@internationalized/date";
   import { type ComponentProps } from "svelte";
 

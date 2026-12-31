@@ -2,11 +2,11 @@
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { CenterLoadingState } from "$lib/components/templates/empty-state";
-  import { ROUTES } from "$lib/const/routes.js";
-  import { publicStore } from "$lib/stores/public";
+  import { m } from "#i18n/messages.js";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { CenterLoadingState } from "#lib/components/templates/empty-state/index.ts";
+  import { ROUTES } from "#lib/const/routes.js";
+  import { publicStore } from "#lib/stores/public.ts";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type SelectAppointmentProgress } from "$lib/server/db/tenant-schema";
+  import { type SelectAppointmentProgress } from "#lib/server/db/tenant-schema.ts";
   import { Armchair, Check, CircleQuestionMark, Footprints, RefreshCw } from "@lucide/svelte";
 
   let {

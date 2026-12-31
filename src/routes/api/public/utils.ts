@@ -1,7 +1,7 @@
-import { dev } from "$app/environment";
-import logger from "$lib/logger";
-import { db } from "$lib/server/db";
-import { tenant } from "$lib/server/db/central-schema";
+import { dev } from "$app/env";
+import logger from "#lib/logger/index.ts";
+import { db } from "#lib/server/db/index.ts";
+import { tenant } from "#lib/server/db/central-schema.ts";
 import { eq } from "drizzle-orm";
 
 export const getTenantIdByDomain = async (
@@ -11,12 +11,11 @@ export const getTenantIdByDomain = async (
   if (dev && chooseFirstTenantLocally) {
     // Get the first tenant ID in development
     const tenants = await db
-      .select({
-        id: tenant.id,
-      })
+      .select({ id: tenant.id })
       .from(tenant)
       .orderBy(tenant.shortName)
       .limit(1);
+
     return (tenants.length > 0 && tenants[0].id) || null;
   } else {
     // Get tenant ID by domain in production

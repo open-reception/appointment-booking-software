@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Button } from "$lib/components/ui/button/index.js";
-  import Calendar from "$lib/components/ui/calendar/calendar.svelte";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import * as Popover from "$lib/components/ui/popover/index.js";
-  import { toInputDateTime } from "$lib/utils/datetime";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import Calendar from "#lib/components/ui/calendar/calendar.svelte";
+  import { Input } from "#lib/components/ui/input/index.js";
+  import * as Popover from "#lib/components/ui/popover/index.js";
+  import { toInputDateTime } from "#lib/utils/datetime.ts";
   import type { DateValue, TimeFields } from "@internationalized/date";
   import { getLocalTimeZone } from "@internationalized/date";
   import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";

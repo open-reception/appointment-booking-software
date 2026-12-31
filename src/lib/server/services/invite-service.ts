@@ -1,7 +1,7 @@
-import { db } from "$lib/server/db";
-import { userInvite, tenant, type SelectUserInvite } from "$lib/server/db/central-schema";
+import { db } from "#lib/server/db/index.ts";
+import { userInvite, tenant, type SelectUserInvite } from "#lib/server/db/central-schema.ts";
 import { eq, and, lt, gt, sql } from "drizzle-orm";
-import { UniversalLogger } from "$lib/logger";
+import { UniversalLogger } from "#lib/logger/index.ts";
 import { InternalError } from "../utils/errors";
 
 const logger = new UniversalLogger().setContext("InviteService");

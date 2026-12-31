@@ -4,7 +4,7 @@ import { POST } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/logger", () => {
+vi.mock("#lib/logger/index.ts", () => {
   const mockLogger = {
     info: vi.fn(),
     warn: vi.fn(),
@@ -18,11 +18,11 @@ vi.mock("$lib/logger", () => {
   };
 });
 
-vi.mock("$lib/server/db", () => ({
+vi.mock("#lib/server/db/index.ts", () => ({
   getTenantDb: vi.fn(),
 }));
 
-vi.mock("$lib/crypto/utils", () => ({
+vi.mock("#lib/crypto/utils.ts", () => ({
   BufferUtils: {
     from: vi.fn(),
     toString: vi.fn(),
@@ -34,13 +34,13 @@ vi.mock("$lib/crypto/utils", () => ({
   },
 }));
 
-vi.mock("$lib/server/services/challenge-store", () => ({
+vi.mock("#lib/server/services/challenge-store.ts", () => ({
   challengeStore: {
     store: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/challenge-throttle", () => ({
+vi.mock("#lib/server/services/challenge-throttle.ts", () => ({
   challengeThrottleService: {
     checkThrottle: vi.fn(),
     recordFailedAttempt: vi.fn(),
@@ -52,11 +52,11 @@ vi.mock("crypto", () => ({
   randomBytes: vi.fn(),
 }));
 
-import { getTenantDb } from "$lib/server/db";
+import { getTenantDb } from "#lib/server/db/index.ts";
 import { randomBytes } from "crypto";
-import { KyberCrypto, BufferUtils } from "$lib/crypto/utils";
-import { challengeStore } from "$lib/server/services/challenge-store";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
+import { KyberCrypto, BufferUtils } from "#lib/crypto/utils.ts";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
 
 describe("Challenge API Route", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

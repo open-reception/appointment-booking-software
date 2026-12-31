@@ -1,7 +1,7 @@
 import { and, eq, lt } from "drizzle-orm";
-import { logger } from "$lib/logger";
-import { getTenantDb } from "$lib/server/db";
-import { bookingAccessToken } from "$lib/server/db/tenant-schema";
+import { logger } from "#lib/logger/index.ts";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { bookingAccessToken } from "#lib/server/db/tenant-schema.ts";
 
 interface StoreBookingTokenInput {
   id: string;

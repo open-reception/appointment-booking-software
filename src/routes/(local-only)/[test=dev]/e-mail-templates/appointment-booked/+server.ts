@@ -1,7 +1,7 @@
-import AppointmentBooked from "$lib/emails/AppointmentBooked.svelte";
-import { renderOutputToHtml } from "$lib/emails/utils";
-import type { SelectTenant } from "$lib/server/db/central-schema";
-import type { SelectAppointment } from "$lib/server/db/tenant-schema";
+import AppointmentBooked from "#lib/emails/AppointmentBooked.svelte";
+import { renderOutputToHtml } from "#lib/emails/utils.ts";
+import type { SelectTenant } from "#lib/server/db/central-schema.ts";
+import type { SelectAppointment } from "#lib/server/db/tenant-schema.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { render } from "svelte/server";
 

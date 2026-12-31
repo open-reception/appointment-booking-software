@@ -1,12 +1,14 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import { LoadingDetail } from "$lib/components/templates/loading";
-  import { PageHeadline } from "$lib/components/templates/page-headline";
-  import { getChannelRoute, ROUTES } from "$lib/const/routes";
-  import { type TChannelWithFullAgents } from "$lib/types/channel";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import { LoadingDetail } from "#lib/components/templates/loading/index.ts";
+  import { PageHeadline } from "#lib/components/templates/page-headline/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import ChannelNotFound from "../(components)/channel-not-found.svelte";
   import { EditChannelFormSlots } from "../../(components)/edit-channel-form";
 
@@ -33,11 +35,15 @@
     },
     {
       label: channel ? getCurrentTranslation(channel?.names ?? {}) : "...",
-      href: getChannelRoute(ROUTES.DASHBOARD.CHANNEL, channel?.id || ""),
+      href: page.params.channelId
+        ? resolve(ROUTES.DASHBOARD.CHANNEL, { channelId: page.params.channelId as string })
+        : "#",
     },
     {
       label: m["channels.edit.slotTemplates.title"](),
-      href: getChannelRoute(ROUTES.DASHBOARD.CHANNEL_SLOTS, channel?.id || ""),
+      href: page.params.channelId
+        ? resolve(ROUTES.DASHBOARD.CHANNEL_SLOTS, { channelId: page.params.channelId as string })
+        : "#",
     },
   ]}
 >
@@ -49,7 +55,11 @@
         <PageHeadline
           title={`${m["channels.edit.title"]()}: ${m["channels.edit.slotTemplates.title"]()}`}
           description={getCurrentTranslation(channel?.names ?? {})}
-          backHref={getChannelRoute(ROUTES.DASHBOARD.CHANNEL, channel?.id || "")}
+          backHref={page.params.channelId
+            ? resolve(ROUTES.DASHBOARD.CHANNEL, {
+                channelId: page.params.channelId as string,
+              })
+            : "#"}
         />
         <EditChannelFormSlots entity={channel} />
       {:else}

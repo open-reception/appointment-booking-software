@@ -2,17 +2,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
-import { ConflictError } from "$lib/server/utils/errors";
-import { ERRORS } from "$lib/errors";
-import { verifyBookingAccessToken } from "$lib/server/auth/booking-access-token";
+import { ConflictError } from "#lib/server/utils/errors.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { verifyBookingAccessToken } from "#lib/server/auth/booking-access-token.ts";
 
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     debug: vi.fn(),
     info: vi.fn(),
@@ -29,30 +29,30 @@ vi.mock("$lib/logger", () => ({
   })),
 }));
 
-vi.mock("$lib/server/email/email-service", () => ({
+vi.mock("#lib/server/email/email-service.ts", () => ({
   sendAppointmentCreatedEmail: vi.fn(),
   sendAppointmentRequestEmail: vi.fn(),
   getChannelTitle: vi.fn(),
 }));
 
-vi.mock("$lib/server/services/tenant-admin-service", () => ({
+vi.mock("#lib/server/services/tenant-admin-service.ts", () => ({
   TenantAdminService: {
     getTenantById: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/notification-service", () => ({
+vi.mock("#lib/server/services/notification-service.ts", () => ({
   NotificationService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/auth/booking-access-token", () => ({
+vi.mock("#lib/server/auth/booking-access-token.ts", () => ({
   EXISTING_CLIENT_BOOKING_SCOPE: "appointments:new-client-bootstrap",
   verifyBookingAccessToken: vi.fn(),
 }));
 
-import { AppointmentService } from "$lib/server/services/appointment-service";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
 
 describe("POST /api/tenants/[id]/appointments/add-to-tunnel", () => {
   const tenantId = "123e4567-e89b-12d3-a456-426614174000";

@@ -3,20 +3,20 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 
 // Mock dependencies
-vi.mock("$lib/server/services/tenant-admin-service", () => ({
+vi.mock("#lib/server/services/tenant-admin-service.ts", () => ({
   TenantAdminService: {
     getTenantById: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/invite-service", () => ({
+vi.mock("#lib/server/services/invite-service.ts", () => ({
   InviteService: {
     hasPendingInvite: vi.fn(),
     createInvite: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/email/email-service", () => ({
+vi.mock("#lib/server/email/email-service.ts", () => ({
   sendConfirmationEmail: vi.fn(),
 }));
 
@@ -26,10 +26,10 @@ vi.mock("$env/dynamic/private", () => ({
   },
 }));
 
-import { TenantAdminService } from "$lib/server/services/tenant-admin-service";
-import { InviteService } from "$lib/server/services/invite-service";
-import { sendConfirmationEmail } from "$lib/server/email/email-service";
-import { mockCookies } from "$lib/tests/const";
+import { TenantAdminService } from "#lib/server/services/tenant-admin-service.ts";
+import { InviteService } from "#lib/server/services/invite-service.ts";
+import { sendConfirmationEmail } from "#lib/server/email/email-service.ts";
+import { mockCookies } from "#lib/tests/const.ts";
 
 describe("POST /api/auth/invite", () => {
   const mockTenant = {

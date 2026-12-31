@@ -2,9 +2,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RequestEvent } from "@sveltejs/kit";
 import { POST } from "../+server";
-import { NEW_CLIENT_BOOTSTRAP_DIFFICULTY } from "$lib/server/services/bootstrap-challenge";
+import { NEW_CLIENT_BOOTSTRAP_DIFFICULTY } from "#lib/server/services/bootstrap-challenge.ts";
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   logger: {
     info: vi.fn(),
     warn: vi.fn(),
@@ -13,20 +13,20 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-vi.mock("$lib/server/services/challenge-store", () => ({
+vi.mock("#lib/server/services/challenge-store.ts", () => ({
   challengeStore: {
     store: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/challenge-throttle", () => ({
+vi.mock("#lib/server/services/challenge-throttle.ts", () => ({
   challengeThrottleService: {
     checkThrottle: vi.fn(),
   },
 }));
 
-import { challengeStore } from "$lib/server/services/challenge-store";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
 
 describe("Bootstrap Challenge API", () => {
   const tenantId = "123e4567-e89b-12d3-a456-426614174000";

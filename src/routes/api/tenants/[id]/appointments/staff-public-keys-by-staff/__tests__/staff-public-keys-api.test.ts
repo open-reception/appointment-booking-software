@@ -1,16 +1,16 @@
-import { logger } from "$lib/logger";
-import { StaffCryptoService } from "$lib/server/services/staff-crypto.service";
-import { AuthenticationError, AuthorizationError } from "$lib/server/utils/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { logger } from "#lib/logger/index.ts";
+import { StaffCryptoService } from "#lib/server/services/staff-crypto.service.ts";
+import { AuthenticationError, AuthorizationError } from "#lib/server/utils/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import type { RequestEvent } from "@sveltejs/kit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "../+server";
 
 // Mock dependencies
-vi.mock("$lib/logger");
-vi.mock("$lib/server/services/staff-crypto.service");
-vi.mock("$lib/server/utils/permissions");
-vi.mock("$lib/server/openapi");
+vi.mock("#lib/logger/index.ts");
+vi.mock("#lib/server/services/staff-crypto.service.ts");
+vi.mock("#lib/server/utils/permissions.ts");
+vi.mock("#lib/server/openapi.ts");
 
 const mockCookies = {
   get: vi.fn(),

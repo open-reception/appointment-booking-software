@@ -1,6 +1,6 @@
 import type { JWTPayload } from "jose";
-import { UniversalLogger } from "$lib/logger";
-import { AuthorizationError, AuthenticationError } from "$lib/server/utils/errors";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { AuthorizationError, AuthenticationError } from "#lib/server/utils/errors.ts";
 
 const logger = new UniversalLogger().setContext("Authorization");
 

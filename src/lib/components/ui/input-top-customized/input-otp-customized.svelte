@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as InputOTP from "$lib/components/ui/input-otp/index.js";
+  import * as InputOTP from "#lib/components/ui/input-otp/index.js";
   import { PinInput as InputOTPPrimitive } from "bits-ui";
 
   type Props = Omit<InputOTPPrimitive.RootProps, "maxlength">;

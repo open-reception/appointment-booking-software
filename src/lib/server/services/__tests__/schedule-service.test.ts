@@ -10,7 +10,7 @@ vi.mock("../../db", () => ({
   getTenantDb: vi.fn(),
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),

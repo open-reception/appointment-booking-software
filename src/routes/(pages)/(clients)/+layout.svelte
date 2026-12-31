@@ -1,13 +1,14 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { m } from "$i18n/messages";
-  import { setLocale, type Locale } from "$i18n/runtime";
-  import PublicFooter from "$lib/components/templates/public-footer/public-footer.svelte";
-  import Button from "$lib/components/ui/button/button.svelte";
-  import { PageWithClaim } from "$lib/components/ui/page";
-  import { ROUTES } from "$lib/const/routes.js";
-  import { publicStore } from "$lib/stores/public";
-  import { getPublicLocale } from "$lib/utils/localizations";
+  import { m } from "#i18n/messages.js";
+  import { resolve } from "$app/paths";
+  import { setLocale, type Locale } from "#i18n/runtime.js";
+  import PublicFooter from "#lib/components/templates/public-footer/public-footer.svelte";
+  import Button from "#lib/components/ui/button/button.svelte";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
+  import { ROUTES } from "#lib/const/routes.js";
+  import { publicStore } from "#lib/stores/public.ts";
+  import { getPublicLocale } from "#lib/utils/localizations.ts";
   import type { LayoutProps } from "./$types";
 
   let { data, children }: LayoutProps = $props();
@@ -41,9 +42,11 @@
 <PageWithClaim isWithLanguageSwitch={true} languages={tenant?.languages}>
   {#snippet left()}
     {#if page.route.id?.includes(ROUTES.CLIENTS.MAIN)}
-      <Button href={ROUTES.MAIN} size="sm" variant="link">{m["home"]()}</Button>
+      <Button href={resolve(ROUTES.MAIN)} size="sm" variant="link">{m["home"]()}</Button>
     {:else}
-      <Button href={ROUTES.CLIENTS.LOGIN} size="sm" variant="link">{m["login.action"]()}</Button>
+      <Button href={resolve(ROUTES.CLIENTS.LOGIN)} size="sm" variant="link">
+        {m["login.action"]()}
+      </Button>
     {/if}
   {/snippet}
   {@render children()}

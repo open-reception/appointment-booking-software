@@ -3,12 +3,12 @@ import * as tenantSchema from "../db/tenant-schema";
 import { type SelectAgent, type SelectAgentAbsence } from "../db/tenant-schema";
 
 import { eq, and, between, or, lte, gte, ne, sql } from "drizzle-orm";
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 import { z } from "zod";
 import { ValidationError, NotFoundError, ConflictError } from "../utils/errors";
-import { supportedLocales } from "$lib/const/locales";
+import { supportedLocales } from "#lib/const/locales.ts";
 import { TenantAdminService } from "./tenant-admin-service";
-import { isToAfterFrom } from "$lib/utils/datetime";
+import { isToAfterFrom } from "#lib/utils/datetime.ts";
 import { ScheduleService } from "./schedule-service";
 import { ChannelService } from "./channel-service";
 

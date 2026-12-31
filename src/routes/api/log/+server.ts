@@ -1,5 +1,4 @@
-import { json } from "@sveltejs/kit";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 
 export async function POST({ request }) {
   try {
@@ -8,7 +7,7 @@ export async function POST({ request }) {
     // Block messages that are bigger than 4KB to prevent abuse
     if (typeof message === "string" && message.length > 4096) {
       logger.warn("Blocked oversized log message from client", { length: message.length });
-      return json({ success: false, error: "Message too long" }, { status: 400 });
+      return Response.json({ success: false, error: "Message too long" }, { status: 400 });
     }
 
     const clientLogger = logger.setContext("CLIENT");
@@ -37,13 +36,13 @@ export async function POST({ request }) {
         clientLogger.info(sanitizedMessage, meta);
     }
 
-    return json({ success: true });
+    return Response.json({ success: true });
   } catch (error: unknown) {
     if (error instanceof Error) {
       logger.error("Failed to process client log", { error: error?.message ?? "Unknown error" });
     } else {
       logger.error("Unknown error on processing client error message");
     }
-    return json({ success: false }, { status: 500 });
+    return Response.json({ success: false }, { status: 500 });
   }
 }

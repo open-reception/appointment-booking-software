@@ -1,8 +1,17 @@
 import nodemailer from "nodemailer";
-import { env } from "$env/dynamic/private";
+
+import {
+  SMTP_HOST,
+  SMTP_PORT,
+  SMTP_USER,
+  SMTP_PASS,
+  SMTP_SECURE,
+  SMTP_FROM_EMAIL,
+} from "$app/env/private";
+
 import type Mail from "nodemailer/lib/mailer";
 import type { SelectUser } from "../db/central-schema";
-import logger from "$lib/logger";
+import logger from "#lib/logger/index.ts";
 
 /**
  * Simple client data type for email sending
@@ -35,7 +44,12 @@ export function createEmailRecipient(
   user:
     | SelectClient
     | SelectUser
-    | { id: string; email: string | null; name: string | null; language?: string | null },
+    | {
+        id: string;
+        email: string | null;
+        name: string | null;
+        language?: string | null;
+      },
 ): EmailRecipient {
   // Handle SelectClient type (simple object with just email and language)
   if ("email" in user && !("name" in user) && !("id" in user)) {
@@ -44,8 +58,7 @@ export function createEmailRecipient(
       name: undefined, // Clients don't have names for privacy
       language: user.language || "de",
     };
-  }
-  // Handle SelectUser or generic user type (has name and id)
+  } // Handle SelectUser or generic user type (has name and id)
   else {
     return {
       email: user.email || "",
@@ -62,17 +75,14 @@ export function createEmailRecipient(
  * @private
  */
 function createTransporter() {
-  if (!env.SMTP_HOST || !env.SMTP_PORT || !env.SMTP_USER || !env.SMTP_PASS) {
+  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS) {
     throw new Error("SMTP configuration is incomplete. Please check your environment variables.");
   }
   const config = {
-    host: env.SMTP_HOST,
-    port: parseInt(env.SMTP_PORT),
-    secure: env.SMTP_SECURE === "true",
-    auth: {
-      user: env.SMTP_USER,
-      pass: env.SMTP_PASS,
-    },
+    host: SMTP_HOST,
+    port: parseInt(SMTP_PORT),
+    secure: SMTP_SECURE === "true",
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
   };
   return nodemailer.createTransport(config);
 }
@@ -103,7 +113,7 @@ export async function sendEmail(
     return;
   }
 
-  const from_address = env.SMTP_FROM_EMAIL || env.SMTP_USER;
+  const from_address = SMTP_FROM_EMAIL || SMTP_USER;
 
   if (!from_address) {
     throw new Error("From address is required");
@@ -121,7 +131,7 @@ export async function sendEmail(
     subject,
     html: htmlContent,
     text: textContent,
-    attachments: attachments,
+    attachments,
   };
 
   try {

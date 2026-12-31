@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { m } from "$i18n/messages";
-  import type { SupportedLocale } from "$lib/const/locales";
-  import type { SelectUserEmail } from "$lib/server/email/email-service";
+  import { m } from "#i18n/messages.js";
+  import type { SupportedLocale } from "#lib/const/locales.ts";
+  import type { SelectUserEmail } from "#lib/server/email/email-service.ts";
   import EmailButton from "./components/EmailButton.svelte";
   import EmailLayout from "./components/EmailLayout.svelte";
   import EmailText from "./components/EmailText.svelte";

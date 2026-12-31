@@ -2,9 +2,9 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { join } from "path";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError } from "$lib/server/utils/errors";
-import { env } from "$env/dynamic/private";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError } from "#lib/server/utils/errors.ts";
+import { DATABASE_URL } from "$app/env/private";
 
 const logger = new UniversalLogger().setContext("CentralDatabaseMigrationService");
 
@@ -161,12 +161,12 @@ export class CentralDatabaseMigrationService {
    * Create central database configuration from DATABASE_URL environment variable
    */
   private static parseCentralDatabaseUrl(): CentralDatabaseConfig {
-    if (!env.DATABASE_URL) {
+    if (!DATABASE_URL) {
       throw new ValidationError("DATABASE_URL environment variable is not set");
     }
 
     try {
-      const url = new URL(env.DATABASE_URL);
+      const url = new URL(DATABASE_URL);
 
       return {
         host: url.hostname,
@@ -176,7 +176,7 @@ export class CentralDatabaseMigrationService {
         password: url.password,
       };
     } catch {
-      throw new ValidationError(`Invalid DATABASE_URL: ${env.DATABASE_URL}`);
+      throw new ValidationError(`Invalid DATABASE_URL: ${DATABASE_URL}`);
     }
   }
 

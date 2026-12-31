@@ -1,37 +1,37 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DELETE, GET, PUT } from "../+server";
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { ChannelService } from "$lib/server/services/channel-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { ChannelService } from "#lib/server/services/channel-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 import {
   AuthenticationError,
   AuthorizationError,
   NotFoundError,
   ValidationError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/services/channel-service", () => ({
+vi.mock("#lib/server/services/channel-service.ts", () => ({
   ChannelService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),

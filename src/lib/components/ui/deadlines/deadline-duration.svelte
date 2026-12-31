@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Form from "$lib/components/ui/form";
-  import * as Select from "$lib/components/ui/select";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
   import type { FsSuperForm } from "formsnap";
   import type { HTMLAttributes } from "svelte/elements";
   import { deadlineUnits } from "./utils";
-  import { CheckboxWithLabel } from "$lib/components/ui/checkbox-with-label";
-  import { m } from "$i18n/messages";
+  import { CheckboxWithLabel } from "#lib/components/ui/checkbox-with-label/index.ts";
+  import { m } from "#i18n/messages.js";
   import Input from "../input/input.svelte";
-  import type { Deadline } from "$lib/server/schema/channels";
+  import type { Deadline } from "#lib/server/schema/channels.ts";
 
   let {
     form,

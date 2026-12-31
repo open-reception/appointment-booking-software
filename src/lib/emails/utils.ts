@@ -1,4 +1,4 @@
-import type { SupportedLocale } from "$lib/const/locales";
+import type { SupportedLocale } from "#lib/const/locales.ts";
 
 // is not exported from svelte
 export type RenderOutput = {

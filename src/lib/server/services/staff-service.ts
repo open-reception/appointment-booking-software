@@ -4,7 +4,7 @@ import { clientTunnelStaffKeyShare } from "../db/tenant-schema";
 import { eq, and, or } from "drizzle-orm";
 import { NotFoundError, ValidationError, InternalError } from "../utils/errors";
 import { StaffCryptoService } from "./staff-crypto.service";
-import { UniversalLogger } from "$lib/logger";
+import { UniversalLogger } from "#lib/logger/index.ts";
 import type { InferSelectModel } from "drizzle-orm";
 import { UserService } from "./user-service";
 

@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { getLocale } from "$i18n/runtime";
-  import { getStaffKeyShares } from "$lib/client/crypto";
-  import * as Card from "$lib/components/ui/card";
-  import { EMAIL_TYPE } from "$lib/const/email";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
-  import { tenants } from "$lib/stores/tenants";
-  import type { TEmailAppointmentReminder } from "$lib/types/emails";
+  import { getLocale } from "#i18n/runtime.js";
+  import { getStaffKeyShares } from "#lib/client/crypto.ts";
+  import * as Card from "#lib/components/ui/card/index.ts";
+  import { EMAIL_TYPE } from "#lib/const/email.ts";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import type { TEmailAppointmentReminder } from "#lib/types/emails.ts";
   import { Check, Cross, Loader2 } from "@lucide/svelte";
   import { onMount } from "svelte";
   import { getNextAppointments, sendAppointmentReminders } from "./utils";
-  import { m } from "$i18n/messages";
-  import { auth } from "$lib/stores/auth";
+  import { m } from "#i18n/messages.js";
+  import { auth } from "#lib/stores/auth.ts";
 
   let status: "init" | "loading" | "sending" | "success" | "error" = $state("init");
   let appointments: TEmailAppointmentReminder[] = $state([]);

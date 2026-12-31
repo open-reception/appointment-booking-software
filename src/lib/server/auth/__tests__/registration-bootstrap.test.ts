@@ -7,7 +7,7 @@ vi.mock("$env/dynamic/private", () => ({
   },
 }));
 
-import { normalizeEmail } from "$lib/utils";
+import { normalizeEmail } from "#lib/utils.ts";
 
 import {
   generateRegistrationBootstrapToken,

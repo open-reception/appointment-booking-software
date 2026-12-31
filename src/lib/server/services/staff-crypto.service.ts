@@ -62,9 +62,9 @@
  * - `getStaffPublicKeys()`: Get all staff public keys for client-side encryption
  */
 
-import { logger } from "$lib/logger";
-import { getTenantDb } from "$lib/server/db";
-import { staffCrypto } from "$lib/server/db/tenant-schema";
+import { logger } from "#lib/logger/index.ts";
+import { getTenantDb } from "#lib/server/db/index.ts";
+import { staffCrypto } from "#lib/server/db/tenant-schema.ts";
 import { eq, and } from "drizzle-orm";
 
 export class StaffCryptoService {

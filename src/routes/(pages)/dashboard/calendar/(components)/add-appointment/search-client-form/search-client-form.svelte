@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import Button from "$lib/components/ui/button/button.svelte";
-  import * as Form from "$lib/components/ui/form";
-  import { Input } from "$lib/components/ui/input";
+  import { m } from "#i18n/messages.js";
+  import Button from "#lib/components/ui/button/button.svelte";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
   import { toast } from "svelte-sonner";
   import { superForm } from "sveltekit-superforms";
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";

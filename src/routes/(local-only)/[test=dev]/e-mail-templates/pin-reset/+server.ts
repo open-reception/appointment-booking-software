@@ -1,6 +1,6 @@
-import PinReset from "$lib/emails/PinReset.svelte";
-import { renderOutputToHtml } from "$lib/emails/utils";
-import type { SelectTenant } from "$lib/server/db/central-schema";
+import PinReset from "#lib/emails/PinReset.svelte";
+import { renderOutputToHtml } from "#lib/emails/utils.ts";
+import type { SelectTenant } from "#lib/server/db/central-schema.ts";
 import type { RequestHandler } from "@sveltejs/kit";
 import { render } from "svelte/server";
 

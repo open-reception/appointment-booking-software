@@ -1,17 +1,16 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { json } from "@sveltejs/kit";
-import { logger } from "$lib/logger";
+import { logger } from "#lib/logger/index.ts";
 import {
   AuthorizationError,
   BackendError,
   InternalError,
   logError,
   ValidationError,
-} from "$lib/server/utils/errors";
-import { ERRORS } from "$lib/errors";
-import { checkPermission } from "$lib/server/utils/permissions";
-import { StaffService } from "$lib/server/services/staff-service";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
+} from "#lib/server/utils/errors.ts";
+import { ERRORS } from "#lib/errors.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
+import { StaffService } from "#lib/server/services/staff-service.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
 import { z } from "zod";
 
 // Register OpenAPI documentation for DELETE
@@ -268,7 +267,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
   try {
     const result = await StaffService.deleteStaffMember(tenantId, staffId, locals.user?.id);
 
-    return json(result);
+    return Response.json(result);
   } catch (error) {
     logError(log)("Error deleting staff member", error, locals.user?.id, tenantId);
 
@@ -327,7 +326,7 @@ export const PUT: RequestHandler = async ({ params, locals, request }) => {
       locals.user?.id,
     );
 
-    return json(updatedUser);
+    return Response.json(updatedUser);
   } catch (error) {
     logError(log)("Error updating staff member", error, locals.user?.id, params.id);
 

@@ -1,11 +1,12 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
-import type { RedactedPasskey, RedactedPasskeyHydrated } from "$lib/types/passkeys.js";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
+import type { RedactedPasskey, RedactedPasskeyHydrated } from "#lib/types/passkeys.js";
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";
 import { formSchema as editFormSchema } from "./(components)/edit-passkey-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-passkey-form";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
@@ -15,7 +16,7 @@ export const load = async (event) => {
   const user = event.locals.user;
   if (!user) {
     log.error("User trying to access their passkeys, but has no user");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   const list = event
@@ -29,7 +30,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {
@@ -103,7 +104,7 @@ export const actions: Actions = {
   delete: async (event) => {
     if (!event.locals.user) {
       log.error("User trying to delete a passkeys, but has no user");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const form = await superValidate(event, zod(deleteFormSchema));

@@ -1,14 +1,15 @@
 import { eq, and, gt, lt } from "drizzle-orm";
-import { db } from "$lib/server/db";
-import { user, userSession } from "$lib/server/db/central-schema";
+import { randomUUID } from "node:crypto";
+import { db } from "#lib/server/db/index.ts";
+import { user, userSession } from "#lib/server/db/central-schema.ts";
 import type {
   SelectUser,
   InsertUserSession,
   SelectUserSession,
-} from "$lib/server/db/central-schema";
+} from "#lib/server/db/central-schema.ts";
 import { generateTokens, verifyRefreshToken, verifyAccessToken } from "./jwt-utils";
-import { UniversalLogger } from "$lib/logger";
-import { ValidationError, NotFoundError } from "$lib/server/utils/errors";
+import { UniversalLogger } from "#lib/logger/index.ts";
+import { ValidationError, NotFoundError } from "#lib/server/utils/errors.ts";
 
 const logger = new UniversalLogger().setContext("AuthService");
 
@@ -57,12 +58,15 @@ export class SessionService {
       throw new ValidationError("User account is inactive");
     }
 
-    // Create session entry first to get the ID
+    const sessionId = randomUUID();
+    const tokens = await generateTokens(userData, sessionId, passkeyId);
+
     const sessionData: InsertUserSession = {
+      id: sessionId,
       userId: userData.id,
-      sessionToken: "", // Will be updated with actual token
-      accessToken: "", // Will be updated with actual token
-      refreshToken: "", // Will be updated with actual token
+      sessionToken: tokens.accessToken,
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken,
       passkeyId, // Store the passkey ID if WebAuthn was used
       ipAddress,
       userAgent,
@@ -72,30 +76,16 @@ export class SessionService {
 
     const [createdSession] = await db.insert(userSession).values(sessionData).returning();
 
-    // Generate tokens with the actual session ID and passkeyId
-    const tokens = await generateTokens(userData, createdSession.id, passkeyId);
-
-    // Update session with actual tokens
-    const [updatedSession] = await db
-      .update(userSession)
-      .set({
-        sessionToken: tokens.accessToken, // Use access token as session token
-        accessToken: tokens.accessToken,
-        refreshToken: tokens.refreshToken,
-      })
-      .where(eq(userSession.id, createdSession.id))
-      .returning();
-
     await db.update(user).set({ lastLoginAt: new Date() }).where(eq(user.id, userId));
 
     logger.debug(`Session created successfully for user: ${userId}`, { passkeyId });
 
     return {
-      sessionToken: updatedSession.sessionToken,
-      accessToken: updatedSession.accessToken,
-      refreshToken: updatedSession.refreshToken,
+      sessionToken: createdSession.sessionToken,
+      accessToken: createdSession.accessToken,
+      refreshToken: createdSession.refreshToken,
       user: userData,
-      expiresAt: updatedSession.expiresAt,
+      expiresAt: createdSession.expiresAt,
     };
   }
 

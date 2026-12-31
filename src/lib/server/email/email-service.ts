@@ -1,18 +1,22 @@
-import { dev } from "$app/environment";
-import { m } from "$i18n/messages";
-import AppointmentBooked from "$lib/emails/AppointmentBooked.svelte";
-import AppointmentCancelled from "$lib/emails/AppointmentCancelled.svelte";
-import AppointmentRejected from "$lib/emails/AppointmentRejected.svelte";
-import AppointmentReminder from "$lib/emails/AppointmentReminder.svelte";
-import AppointmentRequest from "$lib/emails/AppointmentRequest.svelte";
-import AppointmentUpdated from "$lib/emails/AppointmentUpdated.svelte";
-import Confirmation from "$lib/emails/Confirmation.svelte";
-import Notification from "$lib/emails/Notification.svelte";
-import PinReset from "$lib/emails/PinReset.svelte";
-import { htmlToText, renderOutputToHtml } from "$lib/emails/utils";
-import type { SelectTenant, SelectUser } from "$lib/server/db/central-schema";
-import type { SelectAgent, SelectAppointment, SelectChannel } from "$lib/server/db/tenant-schema";
-import { createIcsFileForClient, tenantAddressToIcsLocation } from "$lib/utils/ics";
+import { dev } from "$app/env";
+import { m } from "#i18n/messages.js";
+import AppointmentBooked from "#lib/emails/AppointmentBooked.svelte";
+import AppointmentCancelled from "#lib/emails/AppointmentCancelled.svelte";
+import AppointmentRejected from "#lib/emails/AppointmentRejected.svelte";
+import AppointmentReminder from "#lib/emails/AppointmentReminder.svelte";
+import AppointmentRequest from "#lib/emails/AppointmentRequest.svelte";
+import AppointmentUpdated from "#lib/emails/AppointmentUpdated.svelte";
+import Confirmation from "#lib/emails/Confirmation.svelte";
+import Notification from "#lib/emails/Notification.svelte";
+import PinReset from "#lib/emails/PinReset.svelte";
+import { htmlToText, renderOutputToHtml } from "#lib/emails/utils.ts";
+import type { SelectTenant, SelectUser } from "#lib/server/db/central-schema.ts";
+import type {
+  SelectAgent,
+  SelectAppointment,
+  SelectChannel,
+} from "#lib/server/db/tenant-schema.ts";
+import { createIcsFileForClient, tenantAddressToIcsLocation } from "#lib/utils/ics.ts";
 import type Mail from "nodemailer/lib/mailer";
 import { render } from "svelte/server";
 import { TenantService } from "../db/tenant-service";
@@ -132,11 +136,10 @@ export async function sendUserCreatedEmail(
 ): Promise<void> {
   const recipient = createEmailRecipient(user);
   const language = (recipient.language as Language) || "en";
+
   const subject = language === "en" ? "Welcome to Open Reception" : "Willkommen bei Open Reception";
 
-  await sendTemplatedEmail("user-created", recipient, subject, language, tenant, {
-    loginUrl,
-  });
+  await sendTemplatedEmail("user-created", recipient, subject, language, tenant, { loginUrl });
 }
 
 /**
@@ -153,13 +156,8 @@ export async function sendPinResetEmail(
 ): Promise<void> {
   const recipient = createEmailRecipient(user);
   const locale = (recipient.language as Language) || "en";
+  const subject = m["emails.pinReset.subject"]({ tenant: tenant.longName }, { locale });
 
-  const subject = m["emails.pinReset.subject"](
-    {
-      tenant: tenant.longName,
-    },
-    { locale },
-  );
   const emailRender = render(PinReset, {
     props: {
       locale,

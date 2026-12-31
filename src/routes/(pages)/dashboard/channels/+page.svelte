@@ -1,20 +1,25 @@
 <script lang="ts">
+  import { m } from "#i18n/messages.js";
+  import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
+  import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
+  import EmptyState from "#lib/components/templates/empty-state/center-state.svelte";
+  import { List, ListItem } from "#lib/components/templates/list/index.ts";
+  import { LoadingList } from "#lib/components/templates/loading/index.ts";
+  import { type BadgeVariant } from "#lib/components/ui/badge/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import {
+    ResponsiveDialog,
+    closeDialog,
+    openDialog,
+  } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { channels } from "#lib/stores/channels.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
+  import { getCurrentTranslation } from "#lib/utils/localizations.ts";
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { m } from "$i18n/messages";
-  import { MaxPageWidth } from "$lib/components/layouts/max-page-width";
-  import { SidebarLayout } from "$lib/components/layouts/sidebar-layout";
-  import EmptyState from "$lib/components/templates/empty-state/center-state.svelte";
-  import { List, ListItem } from "$lib/components/templates/list";
-  import { LoadingList } from "$lib/components/templates/loading";
-  import { type BadgeVariant } from "$lib/components/ui/badge";
-  import { Button } from "$lib/components/ui/button";
-  import { ResponsiveDialog, closeDialog, openDialog } from "$lib/components/ui/responsive-dialog";
-  import { ROUTES, getChannelRoute } from "$lib/const/routes";
-  import { channels } from "$lib/stores/channels";
-  import { tenants } from "$lib/stores/tenants";
-  import { type TChannelWithFullAgents } from "$lib/types/channel";
-  import { getCurrentTranslation } from "$lib/utils/localizations";
+  import { page } from "$app/state";
   import PauseIcon from "@lucide/svelte/icons/pause";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import PlayIcon from "@lucide/svelte/icons/play";
@@ -31,9 +36,13 @@
   let curItem: TChannelWithFullAgents | null = $state(null);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.CHANNELS), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 </script>
@@ -85,12 +94,13 @@
                     label: m["edit"](),
                     isMainAction: true,
                     onClick: () => {
-                      goto(
-                        resolve(
-                          // @ts-expect-error disabled, due to no better option to fix this type issue
-                          getChannelRoute(ROUTES.DASHBOARD.CHANNEL, item.id),
-                        ),
-                      );
+                      if (item.id) {
+                        goto(
+                          resolve(ROUTES.DASHBOARD.CHANNEL, {
+                            channelId: item.id,
+                          }),
+                        );
+                      }
                     },
                   },
                   {

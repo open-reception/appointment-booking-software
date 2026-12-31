@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { refreshSession } from "$lib/utils/session";
+  import { refreshSession } from "#lib/utils/session.ts";
   import { onMount } from "svelte";
   import type { LayoutProps } from "./$types";
-  import { auth } from "$lib/stores/auth";
-  import { tenants } from "$lib/stores/tenants";
-  import { staffCrypto } from "$lib/stores/staff-crypto";
-  import { notifications } from "$lib/stores/notifications";
-  import { staff } from "$lib/stores/staff";
+  import { auth } from "#lib/stores/auth.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
+  import { staffCrypto } from "#lib/stores/staff-crypto.ts";
+  import { notifications } from "#lib/stores/notifications.ts";
+  import { staff } from "#lib/stores/staff.ts";
   import { QueryClient, QueryClientProvider } from "@tanstack/svelte-query";
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { page } from "$app/state";
   import MissingStaffCrypto from "./(components)/MissingStaffCrypto.svelte";
-  import { openDialog } from "$lib/components/ui/responsive-dialog";
-  import { clock } from "$lib/stores/time";
+  import { openDialog } from "#lib/components/ui/responsive-dialog/index.ts";
+  import { clock } from "#lib/stores/time.ts";
   import InactivityWarning from "./(components)/InactivityWarning.svelte";
 
   let { data, children }: LayoutProps = $props();

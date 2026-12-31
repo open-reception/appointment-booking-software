@@ -1,4 +1,4 @@
-import { m } from "$i18n/messages";
+import { m } from "#i18n/messages.js";
 import { z } from "zod";
 
 export const formSchema = z.object({

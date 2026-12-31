@@ -1,4 +1,4 @@
-import type { ClientTunnelResponse } from "$lib/server/services/appointment-service";
+import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
 
 export type TAddAppointment = {
   dateTime: Date;

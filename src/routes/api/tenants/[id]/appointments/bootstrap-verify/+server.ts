@@ -1,24 +1,24 @@
-import { json, type RequestHandler } from "@sveltejs/kit";
+import { type RequestHandler } from "@sveltejs/kit";
 import { z } from "zod";
-import { logger } from "$lib/logger";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import { challengeStore } from "$lib/server/services/challenge-store";
-import { challengeThrottleService } from "$lib/server/services/challenge-throttle";
+import { logger } from "#lib/logger/index.ts";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import { challengeStore } from "#lib/server/services/challenge-store.ts";
+import { challengeThrottleService } from "#lib/server/services/challenge-throttle.ts";
 import {
   BackendError,
   InternalError,
   NotFoundError,
   ValidationError,
   logError,
-} from "$lib/server/utils/errors";
+} from "#lib/server/utils/errors.ts";
 import {
   createBootstrapBinding,
   createBootstrapPowDigest,
   matchesPowDifficulty,
   NEW_CLIENT_BOOTSTRAP_DIFFICULTY,
-} from "$lib/server/services/bootstrap-challenge";
-import { generateNewClientBootstrapToken } from "$lib/server/auth/booking-access-token";
-import type { BootstrapVerifyResponse } from "$lib/types/appointment";
+} from "#lib/server/services/bootstrap-challenge.ts";
+import { generateNewClientBootstrapToken } from "#lib/server/auth/booking-access-token.ts";
+import type { BootstrapVerifyResponse } from "#lib/types/appointment.ts";
 
 const requestSchema = z.object({
   challengeId: z.string().min(1),
@@ -160,7 +160,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
       tunnelId: body.tunnelId,
     });
 
-    return json(response);
+    return Response.json(response);
   } catch (error) {
     logError(logger)("Failed to verify bootstrap challenge", error);
     if (error instanceof z.ZodError) {

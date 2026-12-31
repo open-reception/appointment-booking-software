@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { Button } from "$lib/components/ui/button";
-  import { ButtonGroup } from "$lib/components/ui/button-group";
-  import { cn } from "$lib/utils";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { ButtonGroup } from "#lib/components/ui/button-group/index.ts";
+  import { cn } from "#lib/utils.ts";
   import { ChevronLeft, ChevronRight } from "@lucide/svelte/icons";
   import type { HTMLAttributes } from "svelte/elements";
   import { cubicOut, cubicIn } from "svelte/easing";
   import type { TransitionConfig } from "svelte/transition";
-  import { m } from "$i18n/messages";
-  import { sidebar } from "$lib/stores/sidebar";
+  import { m } from "#i18n/messages.js";
+  import { sidebar } from "#lib/stores/sidebar.ts";
   import { innerWidth } from "svelte/reactivity/window";
 
   let {

@@ -1,4 +1,4 @@
-import type { Deadlines } from "$lib/server/schema/channels";
+import type { Deadlines } from "#lib/server/schema/channels.ts";
 import { add, isBefore, sub } from "date-fns";
 
 export const ensureItemIsWithinDeadlines = (

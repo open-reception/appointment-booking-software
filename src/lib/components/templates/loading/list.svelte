@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Skeleton } from "$lib/components/ui/skeleton";
-  import { Text } from "$lib/components/ui/typography";
-  import { cn } from "$lib/utils";
+  import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { cn } from "#lib/utils.ts";
   import Loader from "@lucide/svelte/icons/loader-2";
 
   let { class: className = "", title }: { class?: string; title: string } = $props();

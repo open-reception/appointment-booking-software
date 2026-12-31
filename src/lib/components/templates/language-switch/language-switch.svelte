@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { m } from "$i18n/messages.js";
-  import { getLocale, setLocale } from "$i18n/runtime.js";
-  import type { ButtonSize, ButtonVariant } from "$lib/components/ui/button";
-  import { ComboBox } from "$lib/components/ui/combobox";
-  import { languageSwitchLocales, supportedLocales } from "$lib/const/locales";
-  import { cn } from "$lib/utils";
+  import { m } from "#i18n/messages.js";
+  import { getLocale, setLocale } from "#i18n/runtime.js";
+  import type { ButtonSize, ButtonVariant } from "#lib/components/ui/button/index.ts";
+  import { ComboBox } from "#lib/components/ui/combobox/index.ts";
+  import { languageSwitchLocales, supportedLocales } from "#lib/const/locales.ts";
+  import { cn } from "#lib/utils.ts";
 
   let {
     locales,

@@ -1,6 +1,6 @@
-import { cookieName, extractLocaleFromHeader, setLocale, type Locale } from "$i18n/runtime";
-import { paraglideMiddleware } from "$i18n/server";
-import type { Handle } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { cookieName, extractLocaleFromHeader, setLocale, type Locale } from "#i18n/runtime.js";
+import { paraglideMiddleware } from "#i18n/server.js";
 
 /**
  * SvelteKit server hook that handles i18n localization
@@ -34,11 +34,13 @@ export const i18nHandle: Handle = ({ event, resolve }) => {
   }
 
   return paraglideMiddleware(event.request, ({ request: localizedRequest, locale }) => {
-    event.request = localizedRequest;
-    return resolve(event, {
-      transformPageChunk: ({ html }) => {
-        return html.replace("%lang%", locale);
+    return resolve(
+      { ...event, request: localizedRequest },
+      {
+        transformPageChunk: ({ html }) => {
+          return html.replace("%lang%", locale);
+        },
       },
-    });
+    );
   });
 };

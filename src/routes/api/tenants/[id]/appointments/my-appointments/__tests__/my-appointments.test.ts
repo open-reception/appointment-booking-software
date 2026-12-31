@@ -4,8 +4,8 @@ import { GET } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
 // Mock dependencies
-vi.mock("$lib/logger", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("$lib/logger")>();
+vi.mock("#lib/logger/index.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("#lib/logger/index.ts")>();
   return {
     ...actual,
     logger: {
@@ -19,12 +19,12 @@ vi.mock("$lib/logger", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/server/db", () => ({
+vi.mock("#lib/server/db/index.ts", () => ({
   getTenantDb: vi.fn(),
 }));
 
-vi.mock("$lib/server/services/appointment-service");
-vi.mock("$lib/server/auth/booking-access-token", () => ({
+vi.mock("#lib/server/services/appointment-service.ts");
+vi.mock("#lib/server/auth/booking-access-token.ts", () => ({
   EXISTING_CLIENT_BOOKING_SCOPE: "appointments:client",
   verifyBookingAccessToken: vi.fn(),
 }));
@@ -77,9 +77,9 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   };
 
   it("should return future appointments for authenticated client", async () => {
-    const { getTenantDb } = await import("$lib/server/db");
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { getTenantDb } = await import("#lib/server/db/index.ts");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
@@ -127,9 +127,9 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should return empty array when client has no future appointments", async () => {
-    const { getTenantDb } = await import("$lib/server/db");
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { getTenantDb } = await import("#lib/server/db/index.ts");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
@@ -172,7 +172,7 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should return 422 when X-Email-Hash header is missing", async () => {
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
       tunnelId: mockTunnelId,
@@ -189,7 +189,7 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should return 422 when tenant ID is missing", async () => {
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
       tunnelId: mockTunnelId,
@@ -215,8 +215,8 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should return 422 when client tunnel is not found", async () => {
-    const { getTenantDb } = await import("$lib/server/db");
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { getTenantDb } = await import("#lib/server/db/index.ts");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
@@ -245,7 +245,7 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should return 422 when email hash is empty", async () => {
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
       tunnelId: mockTunnelId,
@@ -262,8 +262,8 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should handle database errors gracefully", async () => {
-    const { getTenantDb } = await import("$lib/server/db");
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { getTenantDb } = await import("#lib/server/db/index.ts");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
@@ -283,9 +283,9 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should handle service errors gracefully", async () => {
-    const { getTenantDb } = await import("$lib/server/db");
-    const { AppointmentService } = await import("$lib/server/services/appointment-service");
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { getTenantDb } = await import("#lib/server/db/index.ts");
+    const { AppointmentService } = await import("#lib/server/services/appointment-service.ts");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
 
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
@@ -319,7 +319,7 @@ describe("GET /api/tenants/[id]/appointments/my-appointments", () => {
   });
 
   it("should return 403 when token email hash does not match header", async () => {
-    const { verifyBookingAccessToken } = await import("$lib/server/auth/booking-access-token");
+    const { verifyBookingAccessToken } = await import("#lib/server/auth/booking-access-token.ts");
     vi.mocked(verifyBookingAccessToken).mockResolvedValue({
       tenantId: mockTenantId,
       tunnelId: mockTunnelId,

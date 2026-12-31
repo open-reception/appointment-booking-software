@@ -2,11 +2,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "./+server.js";
 import { GET } from "./config/defaults/+server.js";
-import { ERRORS } from "$lib/errors.js";
-import { mockCookies } from "$lib/tests/const.js";
+import { ERRORS } from "#lib/errors.js";
+import { mockCookies } from "#lib/tests/const.js";
 
 // Mock the TenantAdminService
-vi.mock("$lib/server/services/tenant-admin-service", () => ({
+vi.mock("#lib/server/services/tenant-admin-service.ts", () => ({
   TenantAdminService: {
     createTenant: vi.fn(),
     getConfigDefaults: vi.fn(),
@@ -14,7 +14,7 @@ vi.mock("$lib/server/services/tenant-admin-service", () => ({
 }));
 
 // Mock the OpenAPI registration
-vi.mock("$lib/server/openapi", () => ({
+vi.mock("#lib/server/openapi.ts", () => ({
   registerOpenAPIRoute: vi.fn(),
 }));
 
@@ -28,7 +28,7 @@ vi.mock("@sveltejs/kit", () => ({
 }));
 
 // Mock logger
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -38,7 +38,7 @@ vi.mock("$lib/logger", () => ({
 }));
 
 // Don't mock errors - use real ones
-// vi.mock("$lib/server/utils/errors");
+// vi.mock("#lib/server/utils/errors.ts");
 
 describe("/api/tenants", () => {
   beforeEach(() => {
@@ -47,7 +47,7 @@ describe("/api/tenants", () => {
 
   describe("POST /api/tenants", () => {
     it("should create a tenant successfully", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       const mockTenantService = {
         tenantId: "test-tenant-id",
@@ -99,7 +99,7 @@ describe("/api/tenants", () => {
     });
 
     it("should create a tenant without invite admin", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       const mockTenantService = {
         tenantId: "test-tenant-id-2",
@@ -151,8 +151,8 @@ describe("/api/tenants", () => {
     });
 
     it("should handle validation errors", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
-      const { ValidationError } = await import("$lib/server/utils/errors");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
+      const { ValidationError } = await import("#lib/server/utils/errors.ts");
 
       vi.mocked(TenantAdminService.createTenant).mockRejectedValue(
         new ValidationError("Invalid tenant creation request"),
@@ -192,7 +192,7 @@ describe("/api/tenants", () => {
     });
 
     it("should handle unique constraint violations", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       vi.mocked(TenantAdminService.createTenant).mockRejectedValue(
         new Error("unique constraint violation"),
@@ -232,7 +232,7 @@ describe("/api/tenants", () => {
     });
 
     it("should handle internal server errors", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       vi.mocked(TenantAdminService.createTenant).mockRejectedValue(
         new Error("Database connection failed"),
@@ -274,7 +274,7 @@ describe("/api/tenants", () => {
 
   describe("GET /api/tenants/config/defaults", () => {
     it("should return default configuration", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       const mockDefaults = {
         brandColor: "#E11E15",
@@ -310,7 +310,7 @@ describe("/api/tenants", () => {
     });
 
     it("should handle errors when getting defaults", async () => {
-      const { TenantAdminService } = await import("$lib/server/services/tenant-admin-service");
+      const { TenantAdminService } = await import("#lib/server/services/tenant-admin-service.ts");
 
       vi.mocked(TenantAdminService.getConfigDefaults).mockImplementation(() => {
         throw new Error("Configuration error");

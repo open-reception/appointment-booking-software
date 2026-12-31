@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock crypto utilities
-vi.mock("$lib/crypto/utils", () => ({
+vi.mock("#lib/crypto/utils.ts", () => ({
   KyberCrypto: {
     generateKeyPair: vi.fn(),
     encapsulate: vi.fn(),
@@ -26,7 +26,7 @@ vi.mock("$lib/crypto/utils", () => ({
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -37,7 +37,7 @@ vi.mock("$lib/logger", () => ({
 }));
 
 // Import after mocking
-import { KyberCrypto, AESCrypto, BufferUtils, ShamirSecretSharing } from "$lib/crypto/utils";
+import { KyberCrypto, AESCrypto, BufferUtils, ShamirSecretSharing } from "#lib/crypto/utils.ts";
 
 describe("Crypto Utilities for Appointment System", () => {
   beforeEach(() => {

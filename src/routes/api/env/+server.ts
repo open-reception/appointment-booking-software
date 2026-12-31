@@ -1,4 +1,3 @@
-import { json } from "@sveltejs/kit";
 import dotenv from "dotenv";
 import dotenvExpand from "dotenv-expand";
 
@@ -11,7 +10,7 @@ export async function GET() {
     envOkay = false;
   if (!process.env.DATABASE_URL?.startsWith("postgres:")) envOkay = false;
 
-  return json({
+  return Response.json({
     envOkay,
   });
 }

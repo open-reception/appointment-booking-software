@@ -48,7 +48,7 @@ vi.mock("../../db", () => ({
   },
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   UniversalLogger: class {
     setContext = vi.fn().mockReturnThis();
     warn = vi.fn();

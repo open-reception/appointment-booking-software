@@ -3,17 +3,17 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "../+server";
 import type { RequestEvent } from "@sveltejs/kit";
 
-vi.mock("$lib/server/services/appointment-service", () => ({
+vi.mock("#lib/server/services/appointment-service.ts", () => ({
   AppointmentService: {
     forTenant: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/utils/permissions", () => ({
+vi.mock("#lib/server/utils/permissions.ts", () => ({
   checkPermission: vi.fn(),
 }));
 
-vi.mock("$lib/logger", () => ({
+vi.mock("#lib/logger/index.ts", () => ({
   default: {
     setContext: vi.fn(() => ({
       debug: vi.fn(),
@@ -23,8 +23,8 @@ vi.mock("$lib/logger", () => ({
   },
 }));
 
-import { AppointmentService } from "$lib/server/services/appointment-service";
-import { checkPermission } from "$lib/server/utils/permissions";
+import { AppointmentService } from "#lib/server/services/appointment-service.ts";
+import { checkPermission } from "#lib/server/utils/permissions.ts";
 
 describe("POST /api/tenants/[id]/appointments/[appointmentId]/deny", () => {
   const mockTenantId = "123e4567-e89b-12d3-a456-426614174000";

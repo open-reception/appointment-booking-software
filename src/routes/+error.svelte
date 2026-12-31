@@ -1,12 +1,13 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { CenteredCard } from "$lib/components/layouts";
-  import { m } from "$i18n/messages";
-  import { CenterState } from "$lib/components/templates/empty-state";
-  import { PageWithClaim } from "$lib/components/ui/page";
+  import { resolve } from "$app/paths";
+  import { CenteredCard } from "#lib/components/layouts/index.ts";
+  import { m } from "#i18n/messages.js";
+  import { CenterState } from "#lib/components/templates/empty-state/index.ts";
+  import { PageWithClaim } from "#lib/components/ui/page/index.ts";
   import { CircleX } from "@lucide/svelte/icons";
-  import { ROUTES } from "$lib/const/routes";
-  import { Button } from "$lib/components/ui/button";
+  import { ROUTES } from "#lib/const/routes.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   let description = "";
   switch (page.status) {
@@ -30,7 +31,7 @@
       />
     </CenteredCard.Main>
     <CenteredCard.Action>
-      <Button size="lg" class="w-full" href={ROUTES.MAIN}>
+      <Button size="lg" class="w-full" href={resolve(ROUTES.MAIN)}>
         {m["errorPages.action"]()}
       </Button>
     </CenteredCard.Action>

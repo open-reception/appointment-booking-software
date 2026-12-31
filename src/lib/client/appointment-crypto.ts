@@ -47,17 +47,20 @@
  * ```
  */
 
-import type { BootstrapChallengeResponse, BootstrapVerifyResponse } from "$lib/types/appointment";
-import { OptimizedArgon2 } from "$lib/crypto/hashing";
+import type {
+  BootstrapChallengeResponse,
+  BootstrapVerifyResponse,
+} from "#lib/types/appointment.ts";
+import { OptimizedArgon2 } from "#lib/crypto/hashing.ts";
 import {
   AESCrypto,
   BufferUtils,
   encryptedDataToString,
   KyberCrypto,
   ShamirSecretSharing,
-} from "$lib/crypto/utils";
-import type { ClientTunnelResponse } from "$lib/server/services/appointment-service";
-import { pinThrottleStore } from "$lib/stores/pin-throttle";
+} from "#lib/crypto/utils.ts";
+import type { ClientTunnelResponse } from "#lib/server/services/appointment-service.ts";
+import { pinThrottleStore } from "#lib/stores/pin-throttle.ts";
 
 // Type definitions for unified cryptography
 interface ClientKeyPair {
@@ -879,7 +882,7 @@ export class UnifiedAppointmentCrypto {
       encrypted.set(authTag, ciphertext.length);
 
       const decrypted = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: appointmentIv },
+        { name: "AES-GCM", iv: new Uint8Array(appointmentIv) },
         tunnelKey,
         encrypted,
       );
@@ -982,7 +985,7 @@ export class UnifiedAppointmentCrypto {
    */
   private async getPRFOutputFromSession(staffId: string, passkeyId: string): Promise<ArrayBuffer> {
     // Import auth store dynamically to avoid circular dependencies
-    const { auth } = await import("$lib/stores/auth");
+    const { auth } = await import("#lib/stores/auth.ts");
 
     // Get PRF output from session storage (set during login)
     const passkeyAuthData = auth.getPasskeyAuthData();
@@ -1535,7 +1538,7 @@ export class UnifiedAppointmentCrypto {
       const { sharedSecret, encapsulatedSecret } = KyberCrypto.encapsulate(staffPublicKeyBytes);
 
       // Use the first 32 bytes of shared secret as AES key (same as decryption)
-      const aesKeyBytes = sharedSecret.slice(0, 32);
+      const aesKeyBytes = new Uint8Array(sharedSecret.slice(0, 32));
 
       // Import as CryptoKey for Web Crypto API
       const aesKey = await crypto.subtle.importKey("raw", aesKeyBytes, { name: "AES-GCM" }, false, [
@@ -1543,7 +1546,7 @@ export class UnifiedAppointmentCrypto {
       ]);
 
       // Generate IV for AES-GCM
-      const iv = BufferUtils.randomBytes(12);
+      const iv = new Uint8Array(BufferUtils.randomBytes(12));
 
       // Encrypt tunnel key with AES-GCM
       const encrypted = await crypto.subtle.encrypt(
@@ -1587,7 +1590,7 @@ export class UnifiedAppointmentCrypto {
     const { sharedSecret, encapsulatedSecret } = KyberCrypto.encapsulate(clientPublicKeyBytes);
 
     // Use the first 32 bytes of shared secret as AES key
-    const aesKeyBytes = sharedSecret.slice(0, 32);
+    const aesKeyBytes = new Uint8Array(sharedSecret.slice(0, 32));
 
     // Import as CryptoKey for Web Crypto API
     const aesKey = await crypto.subtle.importKey("raw", aesKeyBytes, { name: "AES-GCM" }, false, [
@@ -1595,7 +1598,7 @@ export class UnifiedAppointmentCrypto {
     ]);
 
     // Generate IV for AES-GCM
-    const iv = BufferUtils.randomBytes(12);
+    const iv = new Uint8Array(BufferUtils.randomBytes(12));
 
     // Encrypt tunnel key with AES-GCM
     const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, tunnelKeyArray);

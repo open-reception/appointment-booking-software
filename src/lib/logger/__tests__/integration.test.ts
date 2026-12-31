@@ -29,7 +29,7 @@ describe("UniversalLogger Integration - Client Error Forwarding", () => {
     vi.spyOn(console, "error").mockImplementation(mockConsole.error);
 
     // Mock browser environment
-    vi.doMock("$app/environment", () => ({
+    vi.doMock("$app/env", () => ({
       browser: true,
     }));
 
@@ -148,7 +148,7 @@ describe("UniversalLogger Integration - Client Error Forwarding", () => {
   describe("Server-side API Integration", () => {
     it("should process forwarded client errors correctly", async () => {
       // Mock server environment
-      vi.doMock("$app/environment", () => ({
+      vi.doMock("$app/env", () => ({
         browser: false,
       }));
 

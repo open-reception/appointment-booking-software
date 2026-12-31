@@ -1,13 +1,13 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { m } from "$i18n/messages.js";
-  import { getLocale } from "$i18n/runtime.js";
-  import { Button } from "$lib/components/ui/button";
-  import * as Form from "$lib/components/ui/form";
-  import type { EventReporter } from "$lib/components/ui/form/form-root.svelte";
-  import { Input } from "$lib/components/ui/input";
-  import { Passkey } from "$lib/components/ui/passkey";
-  import { ROUTES } from "$lib/const/routes";
+  import { m } from "#i18n/messages.js";
+  import { getLocale } from "#i18n/runtime.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Form from "#lib/components/ui/form/index.ts";
+  import type { EventReporter } from "#lib/components/ui/form/form-root.svelte";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Passkey } from "#lib/components/ui/passkey/index.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { onMount } from "svelte";
   import { toast } from "svelte-sonner";
   import { writable, type Writable } from "svelte/store";
@@ -15,11 +15,11 @@
   import { zod4Client as zodClient } from "sveltekit-superforms/adapters";
   import { superForm } from "sveltekit-superforms/client";
   import { baseSchema, formSchema, type FormSchema } from "./schema";
-  import { Text } from "$lib/components/ui/typography";
-  import { Label } from "$lib/components/ui/label";
-  import type { PasskeyState } from "$lib/components/ui/passkey/state.svelte";
-  import { arrayBufferToBase64, fetchChallenge, generatePasskey } from "$lib/utils/passkey";
-  import logger from "$lib/logger";
+  import { Text } from "#lib/components/ui/typography/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import type { PasskeyState } from "#lib/components/ui/passkey/state.svelte";
+  import { arrayBufferToBase64, fetchChallenge, generatePasskey } from "#lib/utils/passkey.ts";
+  import logger from "#lib/logger/index.ts";
   import { resolve } from "$app/paths";
 
   let {

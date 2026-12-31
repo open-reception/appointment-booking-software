@@ -1,10 +1,14 @@
-import { json } from "@sveltejs/kit";
-import { ScheduleService, type TimeSlot } from "$lib/server/services/schedule-service";
-import { BackendError, InternalError, logError, ValidationError } from "$lib/server/utils/errors";
+import { ScheduleService, type TimeSlot } from "#lib/server/services/schedule-service.ts";
+import {
+  BackendError,
+  InternalError,
+  logError,
+  ValidationError,
+} from "#lib/server/utils/errors.ts";
 import type { RequestHandler } from "@sveltejs/kit";
-import { registerOpenAPIRoute } from "$lib/server/openapi";
-import logger from "$lib/logger";
-import { ensureItemIsWithinDeadlines } from "$lib/utils/deadlines";
+import { registerOpenAPIRoute } from "#lib/server/openapi.ts";
+import logger from "#lib/logger/index.ts";
+import { ensureItemIsWithinDeadlines } from "#lib/utils/deadlines.ts";
 
 // Register OpenAPI documentation for GET
 registerOpenAPIRoute("/tenants/{id}/schedule", "GET", {
@@ -248,7 +252,7 @@ export const GET: RequestHandler = async ({ params, url }) => {
       endDate: endDate.toISOString(),
     });
 
-    return json(result);
+    return Response.json(result);
   } catch (error) {
     logError(log)("Error getting schedule", error, undefined, params.id);
 

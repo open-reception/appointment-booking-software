@@ -1,20 +1,21 @@
-import { ROUTES } from "$lib/const/routes.js";
-import logger from "$lib/logger";
+import { ROUTES } from "#lib/const/routes.js";
+import logger from "#lib/logger/index.ts";
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { zod4 as zod } from "sveltekit-superforms/adapters";
 import { formSchema as addFormSchema } from "./(components)/add-agent-form";
 import { formSchema as editFormSchema } from "./(components)/edit-agent-form";
 import { formSchema as deleteFormSchema } from "./(components)/delete-agent-form";
-import type { TAgent } from "$lib/types/agent";
-import { removeEmptyTranslations } from "$lib/utils/localizations";
+import type { TAgent } from "#lib/types/agent.ts";
+import { removeEmptyTranslations } from "#lib/utils/localizations.ts";
+import { resolve } from "$app/paths";
 
 const log = logger.setContext(import.meta.filename);
 
 export const load = async (event) => {
   if (!event.locals.user?.tenantId) {
     log.error("User trying to access agents, but has no tenantId");
-    redirect(302, ROUTES.LOGOUT);
+    redirect(302, resolve(ROUTES.LOGOUT));
   }
 
   const list = event
@@ -28,7 +29,7 @@ export const load = async (event) => {
     .then(async (res) => {
       // Logout if session expired
       if (res.status === 401) {
-        redirect(302, ROUTES.LOGOUT);
+        redirect(302, resolve(ROUTES.LOGOUT));
       }
 
       try {
@@ -61,7 +62,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to add an agent, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(`/api/tenants/${event.locals.user?.tenantId}/agents`, {
@@ -106,7 +107,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to edit an agent, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(
@@ -154,7 +155,7 @@ export const actions: Actions = {
 
     if (!event.locals.user?.tenantId) {
       log.error("User trying to delete an agent, but has no tenantId");
-      redirect(302, ROUTES.LOGOUT);
+      redirect(302, resolve(ROUTES.LOGOUT));
     }
 
     const resp = await event.fetch(

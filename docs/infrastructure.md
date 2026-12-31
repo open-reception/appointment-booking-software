@@ -204,7 +204,7 @@ Create `src/routes/health/+server.js`:
 
 ```javascript
 import { json } from "@sveltejs/kit";
-import { pool } from "$lib/database.js";
+import { pool } from "#lib/database.js";
 
 export async function GET() {
   try {

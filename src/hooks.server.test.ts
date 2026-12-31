@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { handle } from "./hooks.server";
-import { mockCookies } from "$lib/tests/const";
+import { mockCookies } from "#lib/tests/const.ts";
 import { RATE_LIMIT_MAX_REQUESTS } from "./server-hooks/rateLimitHandle";
 
 // Mock the sequence function to avoid the request store issue
@@ -26,24 +26,24 @@ vi.mock("@sveltejs/kit/hooks", () => ({
 }));
 
 // Mock the startup service
-vi.mock("$lib/server/services/startup-service", () => ({
+vi.mock("#lib/server/services/startup-service.ts", () => ({
   StartupService: {
     initialize: vi.fn(() => Promise.resolve()),
   },
 }));
 
 // Mock auth services
-vi.mock("$lib/server/auth/session-service", () => ({
+vi.mock("#lib/server/auth/session-service.ts", () => ({
   SessionService: {
     validateSession: vi.fn(),
   },
 }));
 
-vi.mock("$lib/server/auth/jwt-utils", () => ({
+vi.mock("#lib/server/auth/jwt-utils.ts", () => ({
   verifyAccessToken: vi.fn(),
 }));
 
-vi.mock("$lib/server/auth/authorization-service", () => ({
+vi.mock("#lib/server/auth/authorization-service.ts", () => ({
   AuthorizationService: {
     hasRole: vi.fn(),
     hasAnyRole: vi.fn(),
