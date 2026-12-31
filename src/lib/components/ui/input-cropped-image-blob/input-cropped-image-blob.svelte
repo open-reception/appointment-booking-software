@@ -39,22 +39,40 @@
     detail: Matrix;
   }>;
 
-  type Props = Omit<HTMLInputAttributes, "type" | "files"> & {
-    FallbackIcon: Component;
-    value?: string;
-    aspectRatio?: number;
-    width?: number;
-    height?: number;
-  };
+  // Either a fixed output size, or only an aspect ratio (output keeps the source resolution).
+  type CropSize =
+    | { width: number; height: number; aspectRatio?: never }
+    | { aspectRatio: number; width?: never; height?: never }
+    | { width?: never; height?: never; aspectRatio?: never };
+
+  type Props = Omit<HTMLInputAttributes, "type" | "files" | "width" | "height"> &
+    CropSize & {
+      FallbackIcon: Component;
+      value?: string;
+    };
+
+  const DEFAULT_SIZE = 300;
+  const QUALITIES = [0.92, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3];
+  const DOWNSCALE_FACTOR = 0.85;
+  const MAX_DOWNSCALE_STEPS = 8;
 
   let {
     FallbackIcon,
     value = $bindable(),
-    aspectRatio = 1,
-    width = 300,
-    height = 300,
+    width,
+    height,
+    aspectRatio,
     ...restProps
   }: Props = $props();
+
+  const outputSize = $derived(
+    width && height
+      ? { width, height }
+      : aspectRatio
+        ? null
+        : { width: DEFAULT_SIZE, height: DEFAULT_SIZE },
+  );
+  const ratio = $derived(outputSize ? outputSize.width / outputSize.height : aspectRatio!);
 
   let fileInput: HTMLInputElement;
   let imageElement: HTMLDivElement;
@@ -96,7 +114,7 @@
   <cropper-image style="width: 100%;" rotatable scalable skewable translatable></cropper-image>
   <cropper-shade theme-color="rgba(0, 0, 0, 0.35)"></cropper-shade>
   <cropper-handle action="select" plain></cropper-handle>
-  <cropper-selection width="${width}" height="${height}" initial-coverage="0.5" aspect-ratio=${aspectRatio} movable resizable keyboard>
+  <cropper-selection initial-coverage="0.5" aspect-ratio=${ratio} movable resizable keyboard>
     <cropper-grid role="grid" bordered covered theme-color="rgba(0, 0, 0, 0.5)"></cropper-grid>
     <cropper-crosshair centered theme-color="rgba(0, 0, 0, 0.5)"></cropper-crosshair>
     <cropper-handle action="move" theme-color="rgba(255, 255, 255, 0)"></cropper-handle>
@@ -181,13 +199,65 @@
   };
 
   const handleCrop = async () => {
+    if (!cropperSelection || !cropperImage) return;
+
+    let size = outputSize;
+    if (!size) {
+      // Keep the source resolution: convert the displayed selection size back to image pixels.
+      // @ts-expect-error types are not available
+      const [scale] = cropperImage.$getTransform() as Matrix;
+      // @ts-expect-error types are not available
+      size = { width: Math.round(cropperSelection.width / scale), height: 0 };
+    }
     // @ts-expect-error types are not here
-    const canvas = await cropperSelection?.$toCanvas({ width, height });
-    canvas.toBlob(async (blob: Blob) => {
-      if (!blob) return;
-      value = await blobToBase64(blob);
-      dialogOpen = false;
+    const canvas: HTMLCanvasElement = await cropperSelection.$toCanvas({
+      width: size.width,
+      height: size.height || undefined,
     });
+
+    const encoded = await encodeWithinLimit(canvas, !!outputSize);
+    if (!encoded) return;
+    value = encoded;
+    dialogOpen = false;
+  };
+
+  const canvasToBlob = (canvas: HTMLCanvasElement, type: string, quality: number) =>
+    new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+
+  const scaleCanvas = (source: HTMLCanvasElement, factor: number, background?: string) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(source.width * factor));
+    canvas.height = Math.max(1, Math.round(source.height * factor));
+    const context = canvas.getContext("2d")!;
+    if (background) {
+      context.fillStyle = background;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  };
+
+  const dataUrlLength = (blob: Blob) => Math.ceil(blob.size / 3) * 4 + blob.type.length + 13;
+
+  const encodeWithinLimit = async (source: HTMLCanvasElement, keepSize: boolean) => {
+    const supportsWebp = (await canvasToBlob(source, "image/webp", 0.9))?.type === "image/webp";
+    const type = supportsWebp ? "image/webp" : "image/jpeg";
+    let canvas = supportsWebp ? source : scaleCanvas(source, 1, "#fff");
+    let smallest: Blob | null = null;
+
+    for (let step = 0; step <= (keepSize ? 0 : MAX_DOWNSCALE_STEPS); step++) {
+      if (step > 0)
+        canvas = scaleCanvas(canvas, DOWNSCALE_FACTOR, supportsWebp ? undefined : "#fff");
+      for (const quality of QUALITIES) {
+        const blob = await canvasToBlob(canvas, type, quality);
+        if (!blob) continue;
+        if (dataUrlLength(blob) <= 100_000) return blobToBase64(blob);
+        if (!smallest || blob.size < smallest.size) smallest = blob;
+      }
+    }
+
+    // Nothing fit the limit; return the smallest result and let the server validation report it.
+    return smallest ? blobToBase64(smallest) : null;
   };
 
   function blobToBase64(blob: Blob): Promise<string | null> {
