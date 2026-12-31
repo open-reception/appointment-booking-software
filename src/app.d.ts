@@ -20,7 +20,15 @@ declare global {
       locale?: Locale;
     }
     // interface PageData {}
-    // interface PageState {}
+    interface PageState {
+      email?: string;
+      id?: string;
+      appointmentId?: string;
+      tenantId?: string;
+      date?: string;
+      isNavigatingOnCalendarPage?: boolean;
+      action?: "add";
+    }
     // interface Platform {}
   }
   interface PageState {

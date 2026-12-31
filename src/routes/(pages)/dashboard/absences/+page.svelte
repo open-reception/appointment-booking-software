@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { invalidate } from "$app/navigation";
   import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
@@ -15,6 +14,10 @@
   import { ROUTES } from "#lib/const/routes.ts";
   import { agents as agentsStore } from "#lib/stores/agents.ts";
   import { type TAbsence } from "#lib/types/absence.ts";
+  import { goto, invalidate } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
+  import { RefreshCw } from "@lucide/svelte";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import PlusIcon from "@lucide/svelte/icons/plus";
   import DeleteIcon from "@lucide/svelte/icons/trash-2";
@@ -25,16 +28,19 @@
   import EditAbsenceForm from "./(components)/edit-absence-form/edit-absence-form.svelte";
   import { reasons } from "./(components)/utils";
   import { renderAbsenceTimespan } from "./utils";
-  import { RefreshCw } from "@lucide/svelte";
 
   const { data } = $props();
   const agents = $derived($agentsStore.agents ?? []);
   let curItem: TAbsence | null = $state(null);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.ABSENCES), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 

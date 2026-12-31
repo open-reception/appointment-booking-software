@@ -41,13 +41,3 @@ export const ROUTES = {
     },
   },
 } as const;
-
-export const getChannelRoute = (
-  channelRoute:
-    | typeof ROUTES.DASHBOARD.CHANNEL
-    | typeof ROUTES.DASHBOARD.CHANNEL_SLOTS
-    | typeof ROUTES.DASHBOARD.CHANNEL_PUBLIC_BOOKING,
-  channelId: string,
-): string => {
-  return channelRoute.replace("[channelId]", channelId);
-};

@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
-  import { resolve } from "$app/paths";
   import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
@@ -14,11 +12,14 @@
     closeDialog,
     openDialog,
   } from "#lib/components/ui/responsive-dialog/index.ts";
-  import { ROUTES, getChannelRoute } from "#lib/const/routes.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { channels } from "#lib/stores/channels.ts";
   import { tenants } from "#lib/stores/tenants.ts";
   import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
   import { getCurrentTranslation } from "#lib/utils/localizations.ts";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import PauseIcon from "@lucide/svelte/icons/pause";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import PlayIcon from "@lucide/svelte/icons/play";
@@ -35,9 +36,13 @@
   let curItem: TChannelWithFullAgents | null = $state(null);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.CHANNELS), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 </script>
@@ -89,12 +94,13 @@
                     label: m["edit"](),
                     isMainAction: true,
                     onClick: () => {
-                      goto(
-                        resolve(
-                          // @ts-expect-error disabled, due to no better option to fix this type issue
-                          getChannelRoute(ROUTES.DASHBOARD.CHANNEL, item.id),
-                        ),
-                      );
+                      if (item.id) {
+                        goto(
+                          resolve(ROUTES.DASHBOARD.CHANNEL, {
+                            channelId: item.id,
+                          }),
+                        );
+                      }
                     },
                   },
                   {

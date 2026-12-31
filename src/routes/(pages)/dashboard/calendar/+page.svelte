@@ -55,54 +55,41 @@
   let isCalendarScrollableRight = $state(false);
 
   $effect(() => {
-    if (calendar && history.state["sveltekit:states"]?.appointmentId) {
+    const appointmentId = page.state.appointmentId;
+    if (calendar && appointmentId) {
       // Wait 100ms to ensure that the calendar items are rendered
       setTimeout(() => {
-        openAppointmentById(
-          calendar,
-          channels,
-          history.state["sveltekit:states"].appointmentId,
-          () => {
-            goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
-          },
-        );
+        openAppointmentById(calendar, channels, appointmentId, () => {
+          goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
+        });
       }, 100);
     }
   });
 
   // Navigating to appointment, if calendar is already mounted
   $effect(() => {
-    if (
-      "isNavigatingOnCalendarPage" in page.state &&
-      "date" in page.state &&
-      "appointmentId" in page.state
-    ) {
+    if (page.state.isNavigatingOnCalendarPage && page.state.date && page.state.appointmentId) {
       shownAppointments = "all";
 
       // navigate to date
-      const date = convertDate(page.state.date as string);
+      const date = convertDate(page.state.date);
       if (date.toString() !== selectedDate.toString()) {
         selectedDate = date;
       }
 
       // open appointment
-      if (calendar) {
-        openAppointmentById(
-          calendar,
-          channels,
-          history.state["sveltekit:states"].appointmentId,
-          () => {
-            goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
-          },
-        );
+      const appointmentId = page.state.appointmentId;
+      if (calendar && appointmentId) {
+        openAppointmentById(calendar, channels, appointmentId, () => {
+          goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true });
+        });
       }
     }
   });
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.date) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { date, ...rest } = history.state["sveltekit:states"];
+    const { date, ...rest } = page.state;
+    if (date) {
       goto(resolve(ROUTES.DASHBOARD.CALENDAR), { shallow: true, replace: true, state: rest });
     }
   });

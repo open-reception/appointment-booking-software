@@ -1,5 +1,6 @@
 import { ROUTES } from "#lib/const/routes.js";
 import { UserService } from "#lib/server/services/user-service.ts";
+import { resolve } from "$app/paths";
 import { redirect } from "@sveltejs/kit";
 
 export const load = async () => {
@@ -7,6 +8,6 @@ export const load = async () => {
   // If not, redirect to setup page
   const adminExists = await UserService.adminExists();
   if (!adminExists) {
-    redirect(302, ROUTES.SETUP.MAIN);
+    redirect(302, resolve(ROUTES.SETUP.MAIN));
   }
 };

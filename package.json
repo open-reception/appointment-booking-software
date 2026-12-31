@@ -63,7 +63,7 @@
     "@types/nodemailer": "^8.0.2",
     "bits-ui": "^2.19.0",
     "clsx": "^2.1.1",
-    "drizzle-kit": "^0.31.1",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9.29.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-svelte": "^3.24.1",

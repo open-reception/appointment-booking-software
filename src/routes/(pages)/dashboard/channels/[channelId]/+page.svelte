@@ -11,7 +11,7 @@
     openDialog,
     ResponsiveDialog,
   } from "#lib/components/ui/responsive-dialog/index.ts";
-  import { getChannelRoute, ROUTES } from "#lib/const/routes.ts";
+  import { ROUTES } from "#lib/const/routes.ts";
   import { channels } from "#lib/stores/channels.ts";
   import { tenants } from "#lib/stores/tenants.ts";
   import { type TChannelWithFullAgents } from "#lib/types/channel.ts";
@@ -26,6 +26,7 @@
   } from "../(components)/edit-channel-form";
   import { PauseChannelForm } from "../(components)/pause-channel-form";
   import ChannelNotFound from "./(components)/channel-not-found.svelte";
+  import { page } from "$app/state";
 
   const { data } = $props();
   let channel: TChannelWithFullAgents | undefined = $state(undefined);
@@ -49,7 +50,9 @@
     },
     {
       label: channel ? getCurrentTranslation(channel?.names ?? {}) : "...",
-      href: getChannelRoute(ROUTES.DASHBOARD.CHANNEL, channel?.id || ""),
+      href: page.params.channelId
+        ? resolve(ROUTES.DASHBOARD.CHANNEL, { channelId: page.params.channelId })
+        : "#",
     },
   ]}
 >
@@ -127,13 +130,21 @@
             badges={channel.slotTemplates.length === 0
               ? [{ variant: "destructive", label: m["required"]() }]
               : undefined}
-            href={getChannelRoute(ROUTES.DASHBOARD.CHANNEL_SLOTS, channel?.id)}
+            href={page.params.channelId
+              ? resolve(ROUTES.DASHBOARD.CHANNEL_SLOTS, {
+                  channelId: page.params.channelId as string,
+                })
+              : "#"}
           />
           <GroupItem
             title={m["channels.edit.publicBooking.title"]()}
             description={m["channels.edit.publicBooking.description"]()}
             Icon={SquarePen}
-            href={getChannelRoute(ROUTES.DASHBOARD.CHANNEL_PUBLIC_BOOKING, channel?.id)}
+            href={page.params.channelId
+              ? resolve(ROUTES.DASHBOARD.CHANNEL_PUBLIC_BOOKING, {
+                  channelId: page.params.channelId as string,
+                })
+              : "#"}
           />
           <GroupItem
             title={m["channels.edit.notifications.title"]()}

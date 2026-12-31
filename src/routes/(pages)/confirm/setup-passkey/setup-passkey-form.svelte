@@ -19,6 +19,7 @@
   import { UnifiedAppointmentCrypto } from "#lib/client/appointment-crypto.ts";
   import { resolve } from "$app/paths";
   import { getPasskeyFormData } from "#lib/utils/passkey.ts";
+  import { page } from "$app/state";
 
   let {
     data,
@@ -88,7 +89,7 @@
   };
 
   onMount(() => {
-    const navState = history.state["sveltekit:states"];
+    const navState = page.state;
     if (navState?.id && navState?.email) {
       $formData = {
         ...$formData,
@@ -96,7 +97,11 @@
         email: navState.email,
       };
       tenantId = navState.tenantId;
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.SETUP_PASSKEY), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 

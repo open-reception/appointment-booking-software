@@ -13,7 +13,12 @@
   } from "#lib/components/ui/responsive-dialog/index.ts";
   import { ROUTES } from "#lib/const/routes.ts";
   import { agents } from "#lib/stores/agents.ts";
+  import { channels } from "#lib/stores/channels.ts";
+  import { tenants } from "#lib/stores/tenants.ts";
   import { type TAgent } from "#lib/types/agent.ts";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import PlusIcon from "@lucide/svelte/icons/plus";
   import DeleteIcon from "@lucide/svelte/icons/trash-2";
@@ -22,16 +27,18 @@
   import { AddAgentForm } from "./(components)/add-agent-form";
   import { DeleteAgentForm } from "./(components)/delete-agent-form";
   import { EditAgentForm } from "./(components)/edit-agent-form";
-  import { channels } from "#lib/stores/channels.ts";
-  import { tenants } from "#lib/stores/tenants.ts";
 
   const { data } = $props();
   let curItem: TAgent | null = $state(null);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.AGENTS), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 </script>

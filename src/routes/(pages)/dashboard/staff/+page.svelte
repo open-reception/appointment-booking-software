@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { invalidate } from "$app/navigation";
   import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
@@ -16,6 +15,10 @@
   import { auth } from "#lib/stores/auth.ts";
   import { tenants } from "#lib/stores/tenants.ts";
   import type { TStaff } from "#lib/types/users.js";
+  import { goto, invalidate } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
+  import { MailPlus } from "@lucide/svelte";
   import AccessIcon from "@lucide/svelte/icons/key-round";
   import EditIcon from "@lucide/svelte/icons/pencil";
   import PlusIcon from "@lucide/svelte/icons/plus";
@@ -26,9 +29,8 @@
   import { DeleteStaffMemberForm } from "./(components)/delete-staff-member-form";
   import { EditStaffMemberForm } from "./(components)/edit-staff-member-form";
   import { GrantAccessForm } from "./(components)/grant-access-form";
-  import { roles } from "./(components)/utils";
-  import { MailPlus } from "@lucide/svelte";
   import { ResendInviteForm } from "./(components)/resend-invite-form";
+  import { roles } from "./(components)/utils";
 
   const { data } = $props();
   let curItem: TStaff | null = $state(null);
@@ -36,9 +38,13 @@
   const tenantId = $derived($auth.user?.tenantId);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.STAFF), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 </script>

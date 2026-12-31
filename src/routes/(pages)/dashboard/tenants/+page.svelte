@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invalidate } from "$app/navigation";
+  import { goto, invalidate } from "$app/navigation";
   import { m } from "#i18n/messages.js";
   import { MaxPageWidth } from "#lib/components/layouts/max-page-width/index.ts";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
@@ -25,14 +25,20 @@
   import DeleteTenantForm from "./(components)/delete-tenant-form/delete-tenant-form.svelte";
   import EditTenantForm from "./(components)/edit-tenant-form/edit-tenant-form.svelte";
   import { GlobeIcon } from "@lucide/svelte";
+  import { page } from "$app/state";
+  import { resolve } from "$app/paths";
 
   const { data } = $props();
   let curItem: TTenant | null = $state(null);
 
   onMount(() => {
-    if (history.state["sveltekit:states"]?.action === "add") {
+    if (page.state.action === "add") {
       openDialog("add");
-      history.replaceState({}, "");
+      goto(resolve(ROUTES.DASHBOARD.TENANTS), {
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     }
   });
 </script>
