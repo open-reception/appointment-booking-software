@@ -88,7 +88,7 @@
             size="lg"
             class="w-full"
             onclick={() => {
-              if (confirmation?.success) {
+              if (confirmation?.success && confirmation.tenantId) {
                 goto(resolve(ROUTES.SETUP_PASSKEY), {
                   state: {
                     id: confirmation.id,

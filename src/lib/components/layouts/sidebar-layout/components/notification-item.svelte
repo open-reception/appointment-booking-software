@@ -124,14 +124,14 @@
         goto(resolve(ROUTES.DASHBOARD.CALENDAR), {
           state: {
             isNavigatingOnCalendarPage: true,
-            date: appointment.appointmentDate,
+            date: appointment.appointmentDate.toISOString(),
             appointmentId: appointment.id,
           },
         });
       } else {
         goto(resolve(ROUTES.DASHBOARD.CALENDAR), {
           state: {
-            date: appointment.appointmentDate,
+            date: appointment.appointmentDate.toISOString(),
             appointmentId: appointment.id,
           },
         });
