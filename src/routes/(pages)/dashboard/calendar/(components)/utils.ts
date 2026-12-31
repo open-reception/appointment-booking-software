@@ -18,9 +18,9 @@ import {
   timeUTCToLocalWithoutOffset,
 } from "#lib/utils/datetime.ts";
 import {
+  fromDate,
   getLocalTimeZone,
   parseAbsoluteToLocal,
-  fromDate,
   toCalendarDate,
   type CalendarDate,
 } from "@internationalized/date";
@@ -208,7 +208,9 @@ export const getOperatingHours = (channels: TChannel[], calendar: TCalendar | un
       Array.from(
         Object.values(day.channels)
           .map((it) =>
-            it.appointments.map((a) => fromDate(a.appointmentDate, getLocalTimeZone()).hour),
+            it.appointments.map(
+              (a) => fromDate(new Date(a.appointmentDate), getLocalTimeZone()).hour,
+            ),
           )
           .flat(),
       ),
@@ -222,7 +224,9 @@ export const getOperatingHours = (channels: TChannel[], calendar: TCalendar | un
           .map((it) =>
             it.appointments.map(
               (a) =>
-                fromDate(a.appointmentDate, getLocalTimeZone()).add({ minutes: a.duration }).hour,
+                fromDate(new Date(a.appointmentDate), getLocalTimeZone()).add({
+                  minutes: a.duration,
+                }).hour,
             ),
           )
           .flat(),

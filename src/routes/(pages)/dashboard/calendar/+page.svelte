@@ -1,7 +1,4 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
-  import { resolve } from "$app/paths";
-  import { page } from "$app/state";
   import { m } from "#i18n/messages.js";
   import { SidebarLayout } from "#lib/components/layouts/sidebar-layout/index.ts";
   import { Button } from "#lib/components/ui/button/index.ts";
@@ -13,6 +10,9 @@
   import { sidebar } from "#lib/stores/sidebar.ts";
   import type { TAppointmentFilter, TCalendarMode } from "#lib/types/calendar.ts";
   import { getCurrentTranslation } from "#lib/utils/localizations.ts";
+  import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import { getLocalTimeZone, today, type CalendarDate } from "@internationalized/date";
   import { SlidersHorizontal } from "@lucide/svelte";
   import { createQuery, useQueryClient } from "@tanstack/svelte-query";
@@ -24,12 +24,12 @@
   import CalendarHeader from "./(components)/CalendarHeader.svelte";
   import CalendarLegend from "./(components)/CalendarLegend.svelte";
   import CalendarLines from "./(components)/CalendarLines.svelte";
+  import CalendarScrollArea from "./(components)/CalendarScrollArea.svelte";
   import CalendarWeek from "./(components)/CalendarWeek.svelte";
   import MoveAppointment from "./(components)/MoveAppointment.svelte";
   import { calendarMonthQuery } from "./(components)/queries";
   import { convertDate, getOperatingHours, openAppointmentById } from "./(components)/utils";
   import type { CalendarView } from "./types";
-  import CalendarScrollArea from "./(components)/CalendarScrollArea.svelte";
 
   const queryClient = useQueryClient();
   const tenantId = $derived($auth.user?.tenantId);
@@ -37,9 +37,7 @@
   const curItem = $derived($calendarStore.curItem);
   const channels = $derived($channelsStore.channels);
   let selectedDate: CalendarDate = $state(
-    "date" in page.state
-      ? convertDate(history?.state["sveltekit:states"].date)
-      : today(getLocalTimeZone()),
+    page.state.date ? convertDate(page.state.date.toString()) : today(getLocalTimeZone()),
   );
   const query = createQuery(() => calendarMonthQuery(tenantId as string, selectedDate));
   const calendar = $derived(query.data);
@@ -50,6 +48,7 @@
     mode: "VIEW",
   });
   let view: CalendarView = $state(page.data.calendarView);
+  // this is somehow broken
   let hours = $derived.by(() => getOperatingHours(channels, calendar));
   let scale = $state(page.data.calendarZoom);
   let isCalendarScrollableRight = $state(false);
