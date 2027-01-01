@@ -16,7 +16,7 @@ import { ERRORS } from "#lib/errors.ts";
 registerOpenAPIRoute("/admin/init", "POST", {
   summary: "Register an initial admin account",
   description:
-    "Creates an initial admin account that requires email confirmation. Authentication can be set up using either a WebAuthn passkey or a passphrase. Only works if no global admin account exists yet.",
+    "Creates an initial admin account that is active immediately. Authentication can be set up using either a WebAuthn passkey or a passphrase. Only works if no global admin account exists yet.",
   tags: ["Admin"],
   requestBody: {
     description: "Admin registration data",
@@ -77,8 +77,7 @@ registerOpenAPIRoute("/admin/init", "POST", {
             required: ["message", "adminId", "email"],
           },
           example: {
-            message:
-              "Admin account created successfully. Please check your email for confirmation.",
+            message: "Admin account created successfully. You can sign in now.",
             adminId: "01234567-89ab-cdef-0123-456789abcdef",
             email: "admin@example.com",
           },
@@ -206,7 +205,7 @@ export const POST: RequestHandler = async ({ request, cookies, url }) => {
 
     return Response.json(
       {
-        message: "Admin account created successfully. Please check your email for confirmation.",
+        message: "Admin account created successfully. You can sign in now.",
         adminId: admin.id,
         email: admin.email,
       },

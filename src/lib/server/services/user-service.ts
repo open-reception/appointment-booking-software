@@ -145,7 +145,7 @@ export class UserService {
     };
 
     if (userData.role === "GLOBAL_ADMIN") {
-      userDataForDb.confirmationState = "ACCESS_GRANTED"; // Admin account is active immediately after email confirmation
+      userDataForDb.confirmationState = "ACCESS_GRANTED"; // Admin accounts are active immediately
       userDataForDb.isActive = true;
     } else if (userData.tenantId) {
       const appointmentService = await AppointmentService.forTenant(userData.tenantId);

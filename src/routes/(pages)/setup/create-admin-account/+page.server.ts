@@ -112,6 +112,6 @@ export const actions: Actions = {
       });
     }
 
-    return { form };
+    return { form, accountCreated: true };
   },
 };

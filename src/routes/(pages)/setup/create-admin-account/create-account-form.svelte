@@ -40,9 +40,13 @@
     onResult: async (event) => {
       if (event.result.type === "success") {
         toast.success(m["setup.create_admin_account.success"]());
-        await goto(resolve(ROUTES.SETUP.CHECK_EMAIL), {
-          state: { email: event.result.data?.form.data.email },
-        });
+        if (event.result.data?.accountCreated) {
+          await goto(resolve(ROUTES.LOGIN));
+        } else {
+          await goto(resolve(ROUTES.SETUP.CHECK_EMAIL), {
+            state: { email: event.result.data?.form.data.email },
+          });
+        }
       }
 
       onEvent({ isSubmitting: false });
