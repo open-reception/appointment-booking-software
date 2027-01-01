@@ -600,6 +600,20 @@ export class TenantAdminService {
         updatedAdmins: updatedGlobalAdmins.map((u) => ({ id: u.id, email: u.email, role: u.role })),
       });
 
+      // Remove tenant invitations before deleting users to avoid FK violations on createdUserId
+      const deletedInvites = await centralDb
+        .delete(centralSchema.userInvite)
+        .where(eq(centralSchema.userInvite.tenantId, this.tenantId))
+        .returning({
+          id: centralSchema.userInvite.id,
+          email: centralSchema.userInvite.email,
+        });
+
+      log.info("Deleted tenant user invitations", {
+        tenantId: this.tenantId,
+        deletedCount: deletedInvites.length,
+      });
+
       // Then, delete non-global-admin users (TENANT_ADMIN, STAFF)
       const deletedUsers = await centralDb
         .delete(centralSchema.user)

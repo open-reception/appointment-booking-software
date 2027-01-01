@@ -33,6 +33,7 @@ vi.mock("$app/env/private", () => ({
 }));
 
 // Import the service after mocks are set up
+import * as centralSchema from "../../db/central-schema";
 import { TenantAdminService } from "../tenant-admin-service";
 
 describe("TenantAdminService", () => {
@@ -450,6 +451,8 @@ describe("TenantAdminService", () => {
         databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
       };
 
+      const mockDeletedInvites = [{ id: "invite-1", email: "staff@test.com" }];
+
       const mockDeletedUsers = [
         { id: "user-1", email: "admin@test.com", role: "TENANT_ADMIN" },
         { id: "user-2", email: "staff@test.com", role: "STAFF" },
@@ -477,6 +480,11 @@ describe("TenantAdminService", () => {
         set: vi.fn().mockReturnThis(),
         where: vi.fn().mockReturnThis(),
         returning: vi.fn().mockResolvedValue(mockUpdatedGlobalAdmins),
+      };
+
+      const mockDeleteInviteBuilder = {
+        where: vi.fn().mockReturnThis(),
+        returning: vi.fn().mockResolvedValue(mockDeletedInvites),
       };
 
       const mockDeleteUserBuilder = {
@@ -509,8 +517,9 @@ describe("TenantAdminService", () => {
       mockCentralDb.select.mockReturnValue(mockSelectBuilder);
       mockCentralDb.update.mockReturnValue(mockUpdateBuilder);
 
-      // First delete call for users, second for configs, third for tenant
+      // Delete calls: invitations, users, configs, then tenant
       mockCentralDb.delete
+        .mockReturnValueOnce(mockDeleteInviteBuilder)
         .mockReturnValueOnce(mockDeleteUserBuilder)
         .mockReturnValueOnce(mockDeleteConfigBuilder)
         .mockReturnValueOnce(mockDeleteTenantBuilder);
@@ -536,8 +545,14 @@ describe("TenantAdminService", () => {
         updatedAt: expect.any(Date),
       });
 
+      // Verify invitation cleanup happens before user deletion
+      expect(mockCentralDb.delete).toHaveBeenCalledTimes(4);
+      expect(mockCentralDb.delete).toHaveBeenNthCalledWith(1, centralSchema.userInvite);
+      expect(mockDeleteInviteBuilder.where).toHaveBeenCalled();
+      expect(mockDeleteInviteBuilder.returning).toHaveBeenCalled();
+
       // Verify user deletions (non-global-admins)
-      expect(mockCentralDb.delete).toHaveBeenCalledTimes(3);
+      expect(mockCentralDb.delete).toHaveBeenNthCalledWith(2, centralSchema.user);
       expect(mockDeleteUserBuilder.where).toHaveBeenCalled();
       expect(mockDeleteUserBuilder.returning).toHaveBeenCalled();
 
@@ -569,6 +584,80 @@ describe("TenantAdminService", () => {
         deletedUsers: mockDeletedUsers,
         updatedGlobalAdmins: mockUpdatedGlobalAdmins,
       });
+    });
+
+    it("should delete invitations before users so createdUserId references do not block tenant deletion", async () => {
+      const tenantId = "tenant-123";
+      const mockTenant = {
+        id: tenantId,
+        shortName: "test-clinic",
+        longName: "Test Clinic",
+        databaseUrl: "postgresql://test:test@localhost:5432/test-clinic",
+      };
+
+      const mockSelectBuilder = {
+        from: vi.fn().mockReturnThis(),
+        where: vi.fn().mockReturnThis(),
+        limit: vi.fn().mockResolvedValue([mockTenant]),
+      };
+      const mockUpdateBuilder = {
+        set: vi.fn().mockReturnThis(),
+        where: vi.fn().mockReturnThis(),
+        returning: vi.fn().mockResolvedValue([]),
+      };
+      const mockAdminClient = {
+        unsafe: vi.fn().mockResolvedValue([]),
+        end: vi.fn().mockResolvedValue(undefined),
+      };
+
+      vi.doMock("postgres", () => ({
+        default: vi.fn(() => mockAdminClient),
+      }));
+
+      mockTenantConfig.create.mockResolvedValue({ setConfig: vi.fn() });
+      mockCentralDb.select.mockReturnValue(mockSelectBuilder);
+      mockCentralDb.update.mockReturnValue(mockUpdateBuilder);
+
+      let invitationsDeleted = false;
+      mockCentralDb.delete.mockImplementation((table: unknown) => ({
+        where: vi.fn().mockReturnThis(),
+        returning: vi.fn().mockImplementation(async () => {
+          if (table === centralSchema.userInvite) {
+            invitationsDeleted = true;
+            return [{ id: "invite-1", email: "staff@test.com" }];
+          }
+          if (table === centralSchema.user) {
+            if (!invitationsDeleted) {
+              throw new Error(
+                'update or delete on table "user" violates foreign key constraint "user_invite_created_user_id_user_id_fk" on table "user_invite"',
+              );
+            }
+            return [{ id: "user-2", email: "staff@test.com", role: "STAFF" }];
+          }
+          if (table === centralSchema.tenant) {
+            return [mockTenant];
+          }
+          return [];
+        }),
+      }));
+
+      mockTenantMigrationService.parseDatabaseUrl.mockReturnValue({
+        host: "localhost",
+        port: 5432,
+        database: "test-clinic",
+        username: "user",
+        password: "pass",
+      });
+
+      const service = await TenantAdminService.getTenantById(tenantId);
+      (service as any)["#tenant"] = mockTenant;
+
+      const result = await service.deleteTenant();
+
+      expect(invitationsDeleted).toBe(true);
+      expect(result.tenantId).toBe(tenantId);
+      expect(mockCentralDb.delete).toHaveBeenNthCalledWith(1, centralSchema.userInvite);
+      expect(mockCentralDb.delete).toHaveBeenNthCalledWith(2, centralSchema.user);
     });
 
     it("should throw NotFoundError when tenant does not exist during deletion", async () => {
@@ -637,6 +726,7 @@ describe("TenantAdminService", () => {
       mockCentralDb.select.mockReturnValue(mockSelectBuilder);
       mockCentralDb.update.mockReturnValue(mockUpdateBuilder);
       mockCentralDb.delete
+        .mockReturnValueOnce(mockDeleteBuilder) // invitations
         .mockReturnValueOnce(mockDeleteBuilder) // users
         .mockReturnValueOnce(mockDeleteBuilder) // configs
         .mockReturnValueOnce(mockDeleteTenantBuilder); // tenant
@@ -700,6 +790,7 @@ describe("TenantAdminService", () => {
       mockCentralDb.select.mockReturnValue(mockSelectBuilder);
       mockCentralDb.update.mockReturnValue(mockUpdateBuilder);
       mockCentralDb.delete
+        .mockReturnValueOnce(mockDeleteBuilder) // invitations
         .mockReturnValueOnce(mockDeleteBuilder) // users
         .mockReturnValueOnce(mockDeleteBuilder) // configs
         .mockReturnValueOnce(mockDeleteTenantBuilder); // tenant
