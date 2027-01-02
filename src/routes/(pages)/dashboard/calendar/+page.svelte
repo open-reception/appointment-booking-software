@@ -48,7 +48,6 @@
     mode: "VIEW",
   });
   let view: CalendarView = $state(page.data.calendarView);
-  // this is somehow broken
   let hours = $derived.by(() => getOperatingHours(channels, calendar));
   let scale = $state(page.data.calendarZoom);
   let isCalendarScrollableRight = $state(false);
